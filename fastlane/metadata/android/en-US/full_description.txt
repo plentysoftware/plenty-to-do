@@ -1,0 +1,41 @@
+<p>Just to-do lists. Plenty To Do is a free, open-source to-do list app that keeps everything on your phone, works with no signal, and syncs with Home Assistant if you have it.</p>
+
+<p><b>Simple lists</b></p>
+<ul>
+<li>As many lists as you like. Type and press Enter to add, tick to finish, Undo if you slip.</li>
+<li>Two looks: Sticky notes (bright notes on a clean board) or Planner (calm cards in plum and lavender).</li>
+<li>Your own note and top bar colours, and the app icon follows. Light, dark or the same as your phone, with true black.</li>
+</ul>
+
+<p><b>Dates, reminders and repeats</b></p>
+<ul>
+<li>Today, tomorrow, this weekend or any day, with a time if you like.</li>
+<li>Reminders work with the app closed and no internet, with Done and "In 1 hour" right on the notification.</li>
+<li>Repeating to-dos come back on their next day when you tick them.</li>
+<li>Today shows what's overdue, today and the week ahead across every list, with search.</li>
+</ul>
+
+<p><b>Shopping</b></p>
+<ul>
+<li>Mark a list as a shopping list and a Shopping tab appears: a plain tick-off list. Type "milk, bread, eggs" to add three at once.</li>
+</ul>
+
+<p><b>Home Assistant</b></p>
+<ul>
+<li>Link Home Assistant and its to-do lists show up in the app. Add, tick, edit or remove on either side and it turns up on the other.</li>
+<li>Sync all lists is on by default, so a new list you make in Home Assistant appears by itself. Or pick just some.</li>
+<li>Due dates and notes go both ways. Reminders and repeats stay on each phone.</li>
+<li>Home and away addresses. A notification when someone else adds something while the app is closed.</li>
+<li>The token is sealed in Android's key store and only sent to your own Home Assistant.</li>
+</ul>
+
+<p><b>Share between phones</b></p>
+<ul>
+<li>Scan a QR code and the lists you pick keep in step between two phones on the same Wi-Fi. No internet, no account, no server, sealed end to end.</li>
+</ul>
+
+<p><b>Your data</b></p>
+<ul>
+<li>Automatic daily backups in Documents/Plenty To Do, plus export and import.</li>
+<li>No account, no ads, no tracking. No Google Play services.</li>
+</ul>

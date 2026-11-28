@@ -1,0 +1,1 @@
+Simple to-do lists that stay on your phone. Syncs with Home Assistant.

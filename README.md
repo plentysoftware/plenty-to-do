@@ -18,6 +18,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/d-plenty/plenty-to-do/releases/latest/download/plenty-to-do.apk"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
+  <a href="https://d-plenty.github.io/plenty-to-do/"><img alt="Get it from Plenty To Do's own F-Droid repo" src="docs/badge-fdroid-repo.svg" height="54"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/d-plenty/plenty-to-do"><img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="62"></a>
+</p>
+
+<p align="center">
   <a href="#get-it">Get it</a> ·
   <a href="#what-it-does">What it does</a> ·
   <a href="#home-assistant">Home Assistant</a> ·
@@ -27,9 +33,24 @@
   <a href="PRIVACY.md">Privacy</a>
 </p>
 
+| | | | |
+|:-:|:-:|:-:|:-:|
+| <img src="docs/screenshots/1-lists.png" width="200" alt="Lists as sticky notes"> | <img src="docs/screenshots/2-house.png" width="200" alt="The House list"> | <img src="docs/screenshots/3-todo.png" width="200" alt="Editing a to-do: date, time, reminder and repeat"> | <img src="docs/screenshots/4-shopping.png" width="200" alt="The Shopping tab"> |
+| Your lists | A list | Dates, reminders, repeats | Shopping |
+| <img src="docs/screenshots/5-today.png" width="200" alt="Today across every list"> | <img src="docs/screenshots/6-planner.png" width="200" alt="The Planner look"> | <img src="docs/screenshots/7-dark.png" width="200" alt="Dark mode, true black"> | <img src="docs/screenshots/8-home-assistant.png" width="200" alt="Home Assistant settings"> |
+| Today | The Planner look | Dark mode | Home Assistant |
+
+<sub>Screenshots with made-up lists.</sub>
+
 ## Get it
 
-Download the APK from the [latest release](https://github.com/d-plenty/plenty-to-do/releases/latest) and open it on your phone (Android will ask you to allow installing from your browser or files app the first time). Android 8.0 or newer. No Google Play services needed.
+Three ways, all the same APK signed with the same key, so you can switch between them:
+
+- **GitHub:** [download plenty-to-do.apk](https://github.com/d-plenty/plenty-to-do/releases/latest/download/plenty-to-do.apk) and open it on your phone (Android asks you to allow installing from your browser or files app the first time).
+- **F-Droid:** add [Plenty To Do's own F-Droid repo](https://d-plenty.github.io/plenty-to-do/) (it works in F-Droid, Droid-ify and Neo Store), then search for Plenty To Do. Updates come through F-Droid.
+- **Obtainium:** [add it to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/d-plenty/plenty-to-do) and it installs each new GitHub release as it comes out.
+
+Android 8.0 or newer. No Google Play services needed.
 
 An iPhone and iPad version will follow once the Android one is settled.
 
