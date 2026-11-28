@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">@color/bar_charcoal</item>
+        <item name="colorPrimaryDark">@color/bar_charcoal</item>
+        <item name="colorAccent">@color/bar_charcoal</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+    </style>
+
+    <!-- No loading screen of the app's own: Android 12+ shows its usual short one (the icon on the
+         bar colour) and the app opens straight into Welcome or your lists. -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/bar_charcoal</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_fg_yellow_charcoal</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+        <item name="android:windowBackground">@color/bar_charcoal</item>
+    </style>
+</resources>

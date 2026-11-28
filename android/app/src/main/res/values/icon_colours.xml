@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/make-icons.mjs. -->
+<resources>
+    <color name="bar_charcoal">#2A2823</color>
+    <color name="bar_navy">#1F2A44</color>
+    <color name="bar_plum">#2F2550</color>
+    <color name="bar_forest">#1F3B2D</color>
+</resources>

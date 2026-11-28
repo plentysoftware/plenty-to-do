@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain http has to be possible for Home Assistant at home (http://192.168.1.20:8123 and the like).
+     The app's own code (HomeAssistant.java) only ever allows it to an address on the home network or
+     on Tailscale; everywhere else it insists on https with the certificate checked. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

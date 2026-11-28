@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tools/make-icons.mjs. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.74" android:scaleY="0.74" android:pivotX="54" android:pivotY="54">
+        <group android:translateX="4" android:translateY="4">
+            <group android:rotation="-6" android:pivotX="50" android:pivotY="50">
+                <path android:fillColor="#4FC3C7" android:pathData="M24,22h52v40L62,76H24z" />
+                <path android:fillColor="#3E989B" android:pathData="M76,62L62,76V62z" />
+                <path android:fillColor="#73FFFFFF" android:pathData="M42.5,17h15a1.5,1.5 0,0 1,1.5 1.5v6a1.5,1.5 0,0 1,-1.5 1.5h-15a1.5,1.5 0,0 1,-1.5 -1.5v-6a1.5,1.5 0,0 1,1.5 -1.5z" />
+                <path android:strokeColor="#1F3B2D" android:strokeWidth="7" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M36,47l9,9 18,-20" />
+            </group>
+        </group>
+    </group>
+</vector>
