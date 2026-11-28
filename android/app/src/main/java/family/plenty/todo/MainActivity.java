@@ -17,6 +17,13 @@ public class MainActivity extends BridgeActivity {
         Foreground.open = true;
     }
 
+    /** You've left the app (Home or the app switcher, not a picker the app opened): a new icon can go on now. */
+    @Override
+    public void onUserLeaveHint() {
+        super.onUserLeaveHint();
+        AppIcons.applyQueued(this);
+    }
+
     @Override
     public void onPause() {
         Foreground.open = false;

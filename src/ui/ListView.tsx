@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { bucket, todayKey } from '../lib/dates';
 import { syncNow, useHaStatus } from '../lib/ha';
-import { addTodo, clearDone, deleteList, editList, liveLists, liveTodos, NOTE_COLOURS, openCount, restoreTodos, setHa, useData } from '../lib/store';
+import { addTodo, clearDone, deleteList, editList, liveTodos, NOTE_COLOURS, restoreTodos, setHa, useData } from '../lib/store';
 import type { Data, Todo, TodoList } from '../lib/types';
 import { Banner, Confirm, Icon, Sheet, showToast, SwitchRow } from './components';
 import { TodoRow } from './TodoRow';
@@ -28,14 +28,13 @@ export function whereWords(l: TodoList, d: Data, okAt?: number): { icon: string;
 
 const sortTodos = (a: Todo, b: Todo) => (a.due ?? '9999').localeCompare(b.due ?? '9999') || a.order - b.order || a.createdAt - b.createdAt;
 
-export function ListView({ listId, onBack, onSwitch, inShoppingTab }: { listId: string; onBack?: () => void; onSwitch?: (id: string) => void; inShoppingTab?: boolean }) {
+export function ListView({ listId, onBack }: { listId: string; onBack?: () => void }) {
   const d = useData();
   const ha = useHaStatus();
   const l = d.lists.find((x) => x.id === listId && !x.deleted);
   const [text, setText] = useState('');
   const [open, setOpen] = useState<Todo | 'new'>();
   const [menu, setMenu] = useState(false);
-  const [change, setChange] = useState(false);
   const [showDone, setShowDone] = useState(false);
   const todos = useMemo(() => liveTodos(d, listId), [d, listId]);
   if (!l) {
@@ -72,23 +71,14 @@ export function ListView({ listId, onBack, onSwitch, inShoppingTab }: { listId: 
     <div className="page">
       <Banner
         title={l.name}
-        sub={where.text}
-        subIcon={where.icon}
         back={onBack}
         actions={
-          <>
-            {liveLists(d).filter((x) => (inShoppingTab ? x.kind === 'shopping' : true)).length > 1 && (
-              <button className="pill-btn" onClick={() => setChange(true)} aria-label="Change list">
-                Change <Icon name="down" size={16} />
-              </button>
-            )}
-            <button className="ibtn" aria-label="List options" onClick={() => setMenu(true)}>
-              <Icon name="more" size={20} />
-            </button>
-          </>
+          <button className="ibtn" aria-label={`${l.name} options`} onClick={() => setMenu(true)}>
+            <Icon name="more" size={20} />
+          </button>
         }
       />
-      <div className="scroll">
+      <main className="scroll">
         <div className="body">
           <div className="quick">
             <label className="sr" htmlFor="quick-add">
@@ -106,6 +96,10 @@ export function ListView({ listId, onBack, onSwitch, inShoppingTab }: { listId: 
               <Icon name="plus" size={22} stroke={2.4} />
             </button>
           </div>
+          <span className="small muted" style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+            <Icon name={where.icon} size={15} />
+            {where.text}
+          </span>
           {!openTodos.length && !done.length && (
             <div className="empty">
               <Icon name={shopping ? 'cart' : 'note'} size={40} />
@@ -165,37 +159,9 @@ export function ListView({ listId, onBack, onSwitch, inShoppingTab }: { listId: 
             </button>
           )}
         </div>
-      </div>
+      </main>
       {open && <TodoSheet todo={open === 'new' ? undefined : open} listId={l.id} defaultDue={open === 'new' && !shopping ? todayKey() : undefined} onClose={() => setOpen(undefined)} />}
       {menu && <ListMenu l={l} onClose={() => setMenu(false)} onGone={onBack} />}
-      {change && (
-        <Sheet title="Change list" onClose={() => setChange(false)}>
-          <div className="card">
-            {liveLists(d)
-              .filter((x) => (inShoppingTab ? x.kind === 'shopping' : true))
-              .map((x) => (
-                <button
-                  key={x.id}
-                  className="row"
-                  onClick={() => {
-                    setChange(false);
-                    onSwitch?.(x.id);
-                  }}
-                  aria-current={x.id === l.id ? 'true' : undefined}
-                >
-                  <span className="row-icon" style={{ background: NOTE_COLOURS[x.colour % NOTE_COLOURS.length], color: '#23211C' }}>
-                    <Icon name={x.source === 'ha' ? 'home' : x.kind === 'shopping' ? 'cart' : 'note'} size={18} />
-                  </span>
-                  <span className="grow">
-                    <span className="label">{x.name}</span>
-                    <span className="small value">{openCount(x.id, d)} to do</span>
-                  </span>
-                  {x.id === l.id && <Icon name="check" size={20} color="var(--strong)" />}
-                </button>
-              ))}
-          </div>
-        </Sheet>
-      )}
     </div>
   );
 }
@@ -209,10 +175,25 @@ function ListMenu({ l, onClose, onGone }: { l: TodoList; onClose: () => void; on
   return (
     <Sheet title="List options" onClose={onClose}>
       {!isHa ? (
-        <label className="field">
-          <span>Name</span>
-          <input className="input" value={name} onChange={(e) => setName(e.target.value)} onBlur={() => name.trim() && name.trim() !== l.name && editList(l.id, { name: name.trim() })} />
-        </label>
+        <div className="field">
+          <label htmlFor="list-name" className="small muted t-strong">
+            Name
+          </label>
+          <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <input id="list-name" className="input" value={name} onChange={(e) => setName(e.target.value)} />
+            <button
+              className="btn small"
+              style={{ minHeight: '3rem' }}
+              disabled={!name.trim() || name.trim() === l.name}
+              onClick={() => {
+                editList(l.id, { name: name.trim() });
+                showToast('Renamed');
+              }}
+            >
+              Save
+            </button>
+          </div>
+        </div>
       ) : (
         <div className="info-box">
           <Icon name="home" size={18} />

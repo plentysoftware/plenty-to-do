@@ -87,8 +87,8 @@ export function DevicesScreen({ onBack }: { onBack: () => void }) {
   if (mode !== 'list') {
     return (
       <div className="page">
-        <Banner title="Share with a device" sub="Phone to phone · same Wi-Fi" subIcon="wifi" back={() => setMode('list')} />
-        <div className="scroll">
+        <Banner title="Share with a device" back={() => setMode('list')} />
+        <main className="scroll">
           <div className="body">
             <div role="tablist" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.25rem', background: 'var(--chip)', borderRadius: '0.75rem', padding: '0.25rem' }}>
               {(['show', 'scan'] as const).map((m) => (
@@ -137,7 +137,7 @@ export function DevicesScreen({ onBack }: { onBack: () => void }) {
               <ListTicks value={lists} onChange={setLists} />
             </section>
           </div>
-        </div>
+        </main>
         {scanning && (
           <Scanner
             title="Scan the other phone's code"
@@ -152,8 +152,8 @@ export function DevicesScreen({ onBack }: { onBack: () => void }) {
 
   return (
     <div className="page">
-      <Banner title="Share with a device" sub={lan.ip ? `On Wi-Fi · ${lan.ip}` : 'Phone to phone · same Wi-Fi'} subIcon="wifi" back={onBack} />
-      <div className="scroll">
+      <Banner title="Share with a device" back={onBack} />
+      <main className="scroll">
         <div className="body">
           <p className="p">
             Share lists with another phone or tablet on the same Wi-Fi, no internet or account needed.{' '}
@@ -165,6 +165,11 @@ export function DevicesScreen({ onBack }: { onBack: () => void }) {
             </Info>
           </p>
           {!isNative() && <div className="info-box">Sharing works in the phone app.</div>}
+          {isNative() && (
+            <span className="small muted" style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+              <Icon name="wifi" size={15} /> {lan.ip ? `On Wi-Fi (${lan.ip})` : 'Not on Wi-Fi. Both phones need to be on the same Wi-Fi.'}
+            </span>
+          )}
           <div className="btn-col">
             <button className="btn" onClick={() => setMode('show')}>
               <Icon name="qr" size={18} /> Show my code
@@ -208,7 +213,7 @@ export function DevicesScreen({ onBack }: { onBack: () => void }) {
             </section>
           )}
         </div>
-      </div>
+      </main>
       {edit && <PeerSheet p={d.peers.find((x) => x.id === edit.id) ?? edit} onClose={() => setEdit(undefined)} />}
     </div>
   );

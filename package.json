@@ -1,7 +1,7 @@
 {
   "name": "plenty-to-do",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Plenty To Do: simple, free, open-source to-do lists that stay on your phone. Works offline, syncs with Home Assistant if you have it, and shares lists phone to phone over Wi-Fi.",
   "license": "GPL-3.0-only",

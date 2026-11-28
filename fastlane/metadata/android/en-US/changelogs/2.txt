@@ -1,0 +1,1 @@
+0.2.0: shopping lists as notes, cleaner top bars, settings search, reminders at a set time, backups to cloud folders and Nextcloud, import and export with choices, the full policy in the app, accessibility to WCAG 2.2 AA (text sizes, high contrast, spacing and more), and changing colours no longer closes the app.

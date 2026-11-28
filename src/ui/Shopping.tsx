@@ -1,48 +1,42 @@
 import { useState } from 'react';
 import { setSettings, shoppingLists, useData } from '../lib/store';
 import { Banner, Icon } from './components';
+import { Group, NewList } from './Lists';
 import { ListView } from './ListView';
-import { NewList } from './Lists';
 
-let picked: string | undefined;
-
-/** The Shopping tab: shopping lists as plain tick-off lists (Home Assistant's Shopping List too). */
+/**
+ * The Shopping tab: one shopping list opens straight away; several show as notes (or Planner
+ * cards), like the Lists screen, and a tap opens one.
+ */
 export function ShoppingScreen() {
   const d = useData();
   const lists = shoppingLists(d);
-  const [id, setId] = useState(picked);
   const [adding, setAdding] = useState(false);
-  const show = lists.find((l) => l.id === id) ?? lists[0];
-  if (!show) {
-    return (
-      <div className="page">
-        <Banner title="Shopping" sub="Tick things off as you go" subIcon="cart" />
-        <div className="body">
-          <div className="empty">
-            <Icon name="cart" size={44} />
-            <span>No shopping list yet. Make one here, or mark any list as a shopping list in its options.</span>
-          </div>
-          <div className="btn-col">
-            <button className="btn" onClick={() => setAdding(true)}>
-              <Icon name="plus" size={18} /> Make a shopping list
-            </button>
-            <button className="btn white" onClick={() => setSettings({ shoppingTab: false })}>
-              Hide the Shopping tab
-            </button>
-          </div>
-        </div>
-        {adding && <NewList kind="shopping" onClose={() => setAdding(false)} />}
-      </div>
-    );
-  }
+  if (lists.length === 1) return <ListView listId={lists[0].id} />;
   return (
-    <ListView
-      listId={show.id}
-      inShoppingTab
-      onSwitch={(x) => {
-        picked = x;
-        setId(x);
-      }}
-    />
+    <div className="page">
+      <Banner title="Shopping" />
+      <main className="scroll">
+        <div className="body">
+          {lists.length ? (
+            <Group title="Your shopping lists" lists={lists} d={d} planner={d.settings.look === 'planner'} />
+          ) : (
+            <>
+              <div className="empty">
+                <Icon name="cart" size={44} />
+                <span>No shopping list yet. Make one here, or turn any list into a shopping list from its options.</span>
+              </div>
+              <button className="btn white" onClick={() => setSettings({ shoppingTab: false })}>
+                Hide the Shopping tab
+              </button>
+            </>
+          )}
+          <button className="add-dashed" onClick={() => setAdding(true)}>
+            <Icon name="plus" size={18} /> New shopping list
+          </button>
+        </div>
+      </main>
+      {adding && <NewList kind="shopping" onClose={() => setAdding(false)} />}
+    </div>
   );
 }

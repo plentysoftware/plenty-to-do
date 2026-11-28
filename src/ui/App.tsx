@@ -5,7 +5,7 @@ import { applyIcon, applyTheme } from '../lib/theme';
 import { Icon, Sheet, showToast, ToastHost, useBack } from './components';
 import { ListView } from './ListView';
 import { ListsScreen } from './Lists';
-import { goTab, openList, pop, useNav, type Tab } from './nav';
+import { goTab, pop, useNav, type Tab } from './nav';
 import { SettingsPageView, SettingsScreen } from './Settings';
 import { Setup } from './Setup';
 import { ShoppingScreen } from './Shopping';
@@ -41,7 +41,7 @@ export function App() {
   const showShopping = shoppingLists(d).length > 0 || s.shoppingTab;
   const tab: Tab = nav.tab === 'shopping' && !showShopping ? 'lists' : nav.tab;
   let screen: React.ReactNode;
-  if (top?.p === 'list') screen = <ListView key={top.id} listId={top.id} onBack={pop} onSwitch={(id) => openList(id)} />;
+  if (top?.p === 'list') screen = <ListView key={top.id} listId={top.id} onBack={pop} />;
   else if (top?.p === 'settings') screen = <SettingsPageView key={top.s} s={top.s} />;
   else if (tab === 'today') screen = <TodayScreen />;
   else if (tab === 'shopping') screen = <ShoppingScreen />;

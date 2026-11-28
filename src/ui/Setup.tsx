@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react';
-import { readBackup, restoreReplace } from '../lib/backup';
+import { readBackup, type Incoming } from '../lib/backup';
 import { pairWith, readCode } from '../lib/lan';
 import { setSettings, update, useData } from '../lib/store';
-import type { Data } from '../lib/types';
-import { Banner, Field, Icon, Logo, Sheet, showToast, SwitchRow, useBack } from './components';
+import { Banner, Field, Icon, Logo, Sheet, showToast, useBack } from './components';
 import { HaConnect } from './HomeAssistant';
 import { Scanner } from './Scanner';
-import { AgreementText, LookChoice, pickLook } from './Settings';
+import { ImportSheet } from './ImportSheet';
+import { AccessibilityOptions, AgreementText, LookChoice, PolicyText, pickLook } from './Settings';
 
 type Way = 'setup' | 'restore' | 'join';
 type Step = 'welcome' | 'agree' | 'name' | 'look' | 'ha' | 'ha-link' | 'restore' | 'join';
@@ -23,6 +23,7 @@ export function Setup() {
   const [step, setStep] = useState<Step>('welcome');
   const [way, setWay] = useState<Way>('setup');
   const [a11y, setA11y] = useState(false);
+  const [policy, setPolicy] = useState(false);
   const back: Partial<Record<Step, Step>> = { agree: 'welcome', name: 'agree', look: 'name', ha: 'look', 'ha-link': 'ha', restore: 'look', join: 'look' };
   useBack(step === 'welcome' ? undefined : () => setStep(back[step] ?? 'welcome'));
   const go = (w: Way) => {
@@ -41,10 +42,10 @@ export function Setup() {
   if (step === 'welcome') {
     return (
       <div className="welcome">
-        <button className="a11y-btn" aria-label="Accessibility" onClick={() => setA11y(true)}>
-          Aa
+        <button className="a11y-btn" onClick={() => setA11y(true)}>
+          <Icon name="text" size={18} /> Accessibility
         </button>
-        <div className="welcome-top">
+        <main className="welcome-top">
           <div className="logo-pop">
             <Logo size={148} />
           </div>
@@ -55,7 +56,7 @@ export function Setup() {
           </h1>
           <p>Simple to-do lists that stay on your phone. Works with Home Assistant if you have it.</p>
           <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#F5C842' }}>Free · No ads · No account</span>
-        </div>
+        </main>
         <div className="welcome-bottom btn-col">
           <button className="btn" onClick={() => go('setup')}>
             Set up
@@ -69,23 +70,7 @@ export function Setup() {
         </div>
         {a11y && (
           <Sheet title="Accessibility" onClose={() => setA11y(false)}>
-            <div className="choices" role="group" aria-label="Text size">
-              {(
-                [
-                  ['normal', 'Normal text'],
-                  ['large', 'Large'],
-                  ['larger', 'Larger'],
-                ] as const
-              ).map(([v, label]) => (
-                <button key={v} className="choice" aria-pressed={d.settings.textSize === v} onClick={() => setSettings({ textSize: v })}>
-                  {label}
-                </button>
-              ))}
-            </div>
-            <div className="card">
-              <SwitchRow label="Bold text" checked={d.settings.boldText} onChange={(v) => setSettings({ boldText: v })} />
-              <SwitchRow label="Less movement" checked={d.settings.reduceMotion} onChange={(v) => setSettings({ reduceMotion: v })} />
-            </div>
+            <AccessibilityOptions s={d.settings} />
             <button className="btn" onClick={() => setA11y(false)}>
               Done
             </button>
@@ -99,9 +84,17 @@ export function Setup() {
     return (
       <Step title="The short version" sub="Before you start" icon="shield" dots={dots} back={() => setStep('welcome')}>
         <AgreementText />
-        <a className="link" href="https://github.com/d-plenty/plenty-to-do/blob/main/PRIVACY.md" target="_blank" rel="noreferrer">
+        <button className="link" onClick={() => setPolicy(true)}>
           Read the full agreement and privacy policy <Icon name="right" size={14} />
-        </a>
+        </button>
+        {policy && (
+          <Sheet title="Agreement and privacy" onClose={() => setPolicy(false)}>
+            <PolicyText />
+            <button className="btn" onClick={() => setPolicy(false)}>
+              Close
+            </button>
+          </Sheet>
+        )}
         <div style={{ marginTop: 'auto' }}>
           <button
             className="btn"
@@ -162,17 +155,18 @@ export function Setup() {
   return <JoinStep dots={dots} onBack={() => setStep('look')} />;
 }
 
-function Step({ title, sub, icon, dots, back, children }: { title: string; sub: string; icon: string; dots: React.ReactNode; back: () => void; children: React.ReactNode }) {
+function Step({ title, sub, dots, back, children }: { title: string; sub?: string; icon?: string; dots: React.ReactNode; back: () => void; children: React.ReactNode }) {
   return (
     <div className="page">
-      <Banner title={title} sub={sub} subIcon={icon} back={back}>
+      <Banner title={title} back={back}>
         {dots}
       </Banner>
-      <div className="scroll" style={{ display: 'flex', flexDirection: 'column' }}>
+      <main className="scroll" style={{ display: 'flex', flexDirection: 'column' }}>
         <div className="body" style={{ flex: 1 }}>
+          {sub && <p className="p muted small">{sub}</p>}
           {children}
         </div>
-      </div>
+      </main>
     </div>
   );
 }
@@ -209,41 +203,20 @@ function NameStep({ dots, onBack, onNext }: { dots: React.ReactNode; onBack: () 
 
 function RestoreStep({ dots, onBack }: { dots: React.ReactNode; onBack: () => void }) {
   const file = useRef<HTMLInputElement>(null);
-  const [found, setFound] = useState<Data>();
+  const [found, setFound] = useState<Incoming>();
   const [error, setError] = useState<string>();
   return (
     <Step title="Restore from a backup" sub="Pick a Plenty To Do backup file" icon="file" dots={dots} back={onBack}>
-      <p className="p muted">Automatic backups are in Documents/Plenty To Do on your phone, or pick one you saved or were sent.</p>
-      {error && <div className="warn-box">{error}</div>}
-      {found && (
-        <div className="card pad">
-          <span className="t-strong">Backup found</span>
-          <span className="small muted">
-            {found.lists.filter((l) => !l.deleted).length} lists and {found.todos.filter((t) => !t.deleted).length} to-dos
-          </span>
+      <p className="p muted">Automatic backups are in Documents/Plenty To Do on your phone, or in the cloud folder you picked. Android's file picker shows both.</p>
+      {error && (
+        <div className="warn-box" role="alert">
+          {error}
         </div>
       )}
       <div className="btn-col" style={{ marginTop: 'auto' }}>
-        {found ? (
-          <button
-            className="btn"
-            onClick={() => {
-              restoreReplace(found);
-              showToast(found.ha.enabled ? 'Restored. Link Home Assistant again in Settings to keep syncing.' : 'Restored');
-            }}
-          >
-            Restore
-          </button>
-        ) : (
-          <button className="btn" onClick={() => file.current?.click()}>
-            <Icon name="file" size={18} /> Pick the backup file
-          </button>
-        )}
-        {found && (
-          <button className="btn white" onClick={() => file.current?.click()}>
-            Pick a different file
-          </button>
-        )}
+        <button className="btn" onClick={() => file.current?.click()}>
+          <Icon name="file" size={18} /> Pick the backup file
+        </button>
       </div>
       <input
         ref={file}
@@ -262,6 +235,15 @@ function RestoreStep({ dots, onBack }: { dots: React.ReactNode; onBack: () => vo
           }
         }}
       />
+      {found && (
+        <ImportSheet
+          incoming={found}
+          onClose={() => setFound(undefined)}
+          onDone={() => {
+            if (found.data.ha.home) showToast('Restored. Link Home Assistant again in Settings to keep syncing.');
+          }}
+        />
+      )}
     </Step>
   );
 }

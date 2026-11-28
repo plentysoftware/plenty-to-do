@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { bucket, dueWords, repeatWords } from '../lib/dates';
+import { hasReminder } from '../lib/reminders';
 import { listById, restoreTodos, toggleDone, useData } from '../lib/store';
 import type { Todo } from '../lib/types';
 import { Icon, showToast } from './components';
@@ -22,7 +23,7 @@ export function TodoRow({ t, onOpen, showList, simple }: { t: Todo; onOpen: (t: 
   if (!simple && t.due)
     meta.push(
       <span key="due" className={late === 'overdue' || late === 'today' ? 'due' : undefined}>
-        <Icon name={t.remind !== undefined ? 'bell' : 'cal'} size={13} />
+        <Icon name={hasReminder(t) ? 'bell' : 'cal'} size={13} />
         {dueWords(t.due)}
       </span>,
     );

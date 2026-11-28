@@ -27,8 +27,20 @@ export const useNav = () =>
 export const goTab = (tab: Tab) => set({ tab, stack: [] });
 export const push = (p: Page) => set({ ...nav, stack: [...nav.stack, p] });
 export const pop = () => set({ ...nav, stack: nav.stack.slice(0, -1) });
-/** Opens a list from anywhere (a reminder, Today). */
-export const openList = (id: string) => set({ tab: nav.tab === 'shopping' ? 'lists' : nav.tab, stack: [...nav.stack.filter((x) => x.p !== 'list'), { p: 'list', id }] });
+/** Opens a list from anywhere (its note, a reminder, Today), over the tab you're on. */
+export const openList = (id: string) => set({ tab: nav.tab, stack: [...nav.stack.filter((x) => x.p !== 'list'), { p: 'list', id }] });
+
+/** The search button on Lists: Today, with the cursor in its search box. */
+let searchNext = false;
+export const searchEverything = () => {
+  searchNext = true;
+  goTab('today');
+};
+export const takeSearch = () => {
+  const s = searchNext;
+  searchNext = false;
+  return s;
+};
 export const openSettings = (s: SettingsPage) => push({ p: 'settings', s });
 /** Replaces the top page (Link → Pick lists). */
 export const replaceTop = (p: Page) => set({ ...nav, stack: [...nav.stack.slice(0, -1), p] });

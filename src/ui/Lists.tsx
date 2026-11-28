@@ -5,12 +5,13 @@ import { addList, liveLists, liveTodos, NOTE_COLOURS, openCount, useData } from 
 import type { Data, TodoList } from '../lib/types';
 import { Banner, Field, Icon, IconButton, Sheet } from './components';
 import { ago } from './ListView';
-import { goTab, openList, openSettings } from './nav';
+import { goTab, openList, openSettings, searchEverything } from './nav';
 
-export function syncLine(d: Data, okAt?: number): { icon: string; text: string } {
-  if (d.ha.enabled) return { icon: 'home', text: `Home Assistant · ${okAt ? `synced ${ago(okAt)}` : 'connecting'}` };
+/** A quiet line at the bottom of Lists: when Home Assistant last synced (tap to see more). */
+export function syncLine(d: Data, okAt?: number, error?: string): { icon: string; text: string } | undefined {
+  if (d.ha.enabled) return { icon: error ? 'alert' : 'home', text: error ? 'Home Assistant isn’t syncing. Tap to see why.' : `Home Assistant · ${okAt ? `synced ${ago(okAt)}` : 'connecting…'}` };
   if (d.peers.length) return { icon: 'wifi', text: `Shared with ${d.peers.length === 1 ? d.peers[0].name : `${d.peers.length} phones`}` };
-  return { icon: 'phone', text: 'Your lists, on this phone' };
+  return undefined;
 }
 
 function todayCounts(d: Data) {
@@ -23,7 +24,7 @@ export function ListsScreen() {
   const ha = useHaStatus();
   const [adding, setAdding] = useState(false);
   const lists = liveLists(d);
-  const line = syncLine(d, ha.okAt);
+  const line = syncLine(d, ha.okAt, ha.error);
   const planner = d.settings.look === 'planner';
   const name = d.settings.name.trim();
   const fromHa = lists.filter((l) => l.source === 'ha' || l.viaPeer);
@@ -32,8 +33,8 @@ export function ListsScreen() {
 
   return (
     <div className="page">
-      <Banner title={`${greeting()}${name ? `, ${name}` : ''}`} sub={line.text} subIcon={line.icon} actions={<IconButton name="search" label="Search" onClick={() => goTab('today')} />} />
-      <div className="scroll">
+      <Banner title={`${greeting()}${name ? `, ${name}` : ''}`} actions={<IconButton name="search" label="Search every list" onClick={searchEverything} />} />
+      <main className="scroll">
         <div className="body">
           <button className="card pad" style={{ flexDirection: 'row', alignItems: 'center', textAlign: 'left', color: 'var(--ink)' }} onClick={() => goTab('today')}>
             <Icon name="sun" size={24} color="var(--strong)" />
@@ -62,14 +63,20 @@ export function ListsScreen() {
           <button className="add-dashed" onClick={() => setAdding(true)}>
             <Icon name="plus" size={18} /> New list
           </button>
+          {line && (
+            <button className="sync-line" onClick={() => openSettings(d.ha.enabled ? 'ha' : 'devices')}>
+              <Icon name={line.icon} size={15} color={ha.error && d.ha.enabled ? 'var(--due)' : undefined} />
+              {line.text}
+            </button>
+          )}
         </div>
-      </div>
+      </main>
       {adding && <NewList onClose={() => setAdding(false)} />}
     </div>
   );
 }
 
-function Group({ title, lists, d, planner }: { title: string; lists: TodoList[]; d: Data; planner: boolean }) {
+export function Group({ title, lists, d, planner }: { title: string; lists: TodoList[]; d: Data; planner: boolean }) {
   return (
     <section style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
       <h2 className="h2">{title}</h2>
@@ -103,7 +110,7 @@ function StickyNote({ l, d }: { l: TodoList; d: Data }) {
   const b = badge(l, d);
   const preview = open.sort((a, c) => (a.due ?? '9999').localeCompare(c.due ?? '9999') || a.order - c.order).slice(0, 3);
   return (
-    <button className="note" style={{ background: NOTE_COLOURS[l.colour % NOTE_COLOURS.length] }} onClick={() => openList(l.id)} aria-label={`${l.name}, ${open.length} to do`}>
+    <button className="note" style={{ background: NOTE_COLOURS[l.colour % NOTE_COLOURS.length] }} onClick={() => openList(l.id)}>
       <span className="top">
         <span>
           <Icon name={b.icon} size={13} />

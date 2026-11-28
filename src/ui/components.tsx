@@ -77,7 +77,11 @@ export function Logo({ size = 96, note = '#F5C842', bar = '#2A2823' }: { size?: 
   );
 }
 
-export function Banner({ title, sub, subIcon, actions, back, children }: { title: string; sub?: ReactNode; subIcon?: string; actions?: ReactNode; back?: () => void; children?: ReactNode }) {
+/**
+ * The top bar: the screen's name in white (and `extra` after it, same white, a little smaller), with
+ * round buttons on the right. No second line: where a list lives shows on the screen itself.
+ */
+export function Banner({ title, extra, actions, back, children }: { title: string; extra?: string; actions?: ReactNode; back?: () => void; children?: ReactNode }) {
   return (
     <header className="banner">
       {back && (
@@ -88,15 +92,10 @@ export function Banner({ title, sub, subIcon, actions, back, children }: { title
         </div>
       )}
       <div className="banner-row">
-        <div style={{ minWidth: 0 }}>
-          <h1>{title}</h1>
-          {sub && (
-            <div className="sub">
-              {subIcon && <Icon name={subIcon} size={15} />}
-              <span>{sub}</span>
-            </div>
-          )}
-        </div>
+        <h1>
+          {title}
+          {extra && <span className="banner-extra"> – {extra}</span>}
+        </h1>
         {actions && <div className="banner-actions">{actions}</div>}
       </div>
       {children}
@@ -114,10 +113,18 @@ export function IconButton({ name, label, onClick, plain }: { name: string; labe
 
 export function Sheet({ title, onClose, children, actions }: { title?: string; onClose: () => void; children: ReactNode; actions?: ReactNode }) {
   useBack(onClose);
+  const ref = useRef<HTMLDivElement>(null);
+  // TalkBack and keyboards start inside the sheet, and go back where they were when it closes (WCAG 2.4.3).
+  useEffect(() => {
+    const was = document.activeElement as HTMLElement | null;
+    const el = ref.current;
+    if (el && !el.contains(document.activeElement)) el.focus({ preventScroll: true });
+    return () => was?.focus?.({ preventScroll: true });
+  }, []);
   return (
     <>
-      <div className="scrim" onClick={onClose} />
-      <div className="sheet" role="dialog" aria-modal="true" aria-label={title}>
+      <div className="scrim" onClick={onClose} aria-hidden="true" />
+      <div className="sheet" role="dialog" aria-modal="true" aria-label={title} ref={ref} tabIndex={-1}>
         <div className="sheet-head">
           <div className="grab" aria-hidden="true" />
           {title && (
@@ -192,7 +199,7 @@ export function Info({ title, children }: { title: string; children: ReactNode }
           e.stopPropagation();
           setOpen(true);
         }}
-        style={{ border: 'none', background: 'none', padding: '0.25rem', color: 'var(--muted)', display: 'inline-flex' }}
+        className="info-btn"
       >
         <Icon name="info" size={17} />
       </button>
@@ -220,7 +227,13 @@ interface Toast {
 let toast: Toast | undefined;
 const toastSubs = new Set<() => void>();
 let toastTimer: ReturnType<typeof setTimeout> | undefined;
-export function showToast(text: string, action?: Toast['action'], ms = 4500) {
+let longer = () => false;
+/** Accessibility → Messages stay longer. */
+export function setLongerMessages(fn: () => boolean) {
+  longer = fn;
+}
+export function showToast(text: string, action?: Toast['action'], base = 4500) {
+  const ms = longer() ? base * 3 : base;
   toast = { id: Date.now(), text, action };
   toastSubs.forEach((f) => f());
   if (toastTimer) clearTimeout(toastTimer);
@@ -282,7 +295,26 @@ export function handleBack(): boolean {
 }
 
 /** A question with two answers, as a sheet. */
-export function Confirm({ title, text, yes, no = 'Cancel', danger, onYes, onClose }: { title: string; text?: ReactNode; yes: string; no?: string; danger?: boolean; onYes: () => void; onClose: () => void }) {
+export function Confirm({
+  title,
+  text,
+  yes,
+  no = 'Cancel',
+  danger,
+  onYes,
+  onNo,
+  onClose,
+}: {
+  title: string;
+  text?: ReactNode;
+  yes: string;
+  no?: string;
+  danger?: boolean;
+  onYes: () => void;
+  /** The second button does something besides closing (Leave without saving). */
+  onNo?: () => void;
+  onClose: () => void;
+}) {
   return (
     <Sheet title={title} onClose={onClose}>
       {text && <p className="p muted">{text}</p>}
@@ -296,7 +328,13 @@ export function Confirm({ title, text, yes, no = 'Cancel', danger, onYes, onClos
         >
           {yes}
         </button>
-        <button className="btn white" onClick={onClose}>
+        <button
+          className="btn white"
+          onClick={() => {
+            onClose();
+            onNo?.();
+          }}
+        >
           {no}
         </button>
       </div>

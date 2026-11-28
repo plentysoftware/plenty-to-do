@@ -68,9 +68,12 @@ export function HaConnect({ onDone, onBack, inSetup }: { onDone: () => void; onB
   if (found) {
     return (
       <div className="page">
-        <Banner title="Pick your lists" sub={`Connected · Home Assistant ${found.version}`} subIcon="home" back={() => setFound(undefined)} />
-        <div className="scroll">
+        <Banner title="Pick your lists" back={() => setFound(undefined)} />
+        <main className="scroll">
           <div className="body">
+            <span className="small muted" style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+              <Icon name="check" size={15} color="var(--strong)" /> Connected to Home Assistant {found.version}
+            </span>
             <div className="card">
               <SwitchRow label="Sync all lists" sub="New lists you make in Home Assistant show up here by themselves." checked={syncAll} onChange={setSyncAll} />
             </div>
@@ -106,15 +109,15 @@ export function HaConnect({ onDone, onBack, inSetup }: { onDone: () => void; onB
               {busy ? 'Bringing your lists in…' : 'Done'}
             </button>
           </div>
-        </div>
+        </main>
       </div>
     );
   }
 
   return (
     <div className="page">
-      <Banner title="Home Assistant" sub={inSetup ? 'Optional · your lists stay on this phone' : 'Link your to-do lists'} subIcon="home" back={onBack} />
-      <div className="scroll">
+      <Banner title="Home Assistant" back={onBack} />
+      <main className="scroll">
         <div className="body">
           <p className="p">Link your Home Assistant and its to-do lists show up here. Add something on either side and it turns up on the other.</p>
           <Field label="Home address">
@@ -163,7 +166,7 @@ export function HaConnect({ onDone, onBack, inSetup }: { onDone: () => void; onB
             )}
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
@@ -184,9 +187,14 @@ export function HaSettings({ onBack, onChange }: { onBack: () => void; onChange:
   };
   return (
     <div className="page">
-      <Banner title="Home Assistant" sub={s.error ? 'Not syncing' : s.okAt ? `Synced ${ago(s.okAt)}${s.via === 'away' ? ' · away address' : ''}` : 'Connecting'} subIcon="home" back={onBack} />
-      <div className="scroll">
+      <Banner title="Home Assistant" back={onBack} />
+      <main className="scroll">
         <div className="body">
+          {!s.error && (
+            <span className="small muted" style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+              <Icon name="home" size={15} /> {s.okAt ? `Synced ${ago(s.okAt)}${s.via === 'away' ? ', through the away address' : ''}` : 'Connecting…'}
+            </span>
+          )}
           {s.error && (
             <div className="warn-box">
               <Icon name="alert" size={18} color="var(--due)" />
@@ -250,7 +258,7 @@ export function HaSettings({ onBack, onChange }: { onBack: () => void; onChange:
             </button>
           </div>
         </div>
-      </div>
+      </main>
       {unlink && (
         <Sheet title="Unlink Home Assistant?" onClose={() => setUnlink(false)}>
           <p className="p muted">Your lists stay in Home Assistant either way. What should happen to them on this phone?</p>

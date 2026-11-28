@@ -1,4 +1,4 @@
-<p>Just to-do lists. Plenty To Do is a free, open-source to-do list app that keeps everything on your phone, works with no signal, and syncs with Home Assistant if you have it.</p>
+<p>Just to-do lists. Free, no ads, no account. Plenty To Do is a free, open-source to-do list app that keeps everything on your phone, works with no signal, and syncs with Home Assistant if you have it.</p>
 
 <p><b>Simple lists</b></p>
 <ul>
@@ -34,8 +34,13 @@
 <li>Scan a QR code and the lists you pick keep in step between two phones on the same Wi-Fi. No internet, no account, no server, sealed end to end.</li>
 </ul>
 
+<p><b>Accessibility</b></p>
+<ul>
+<li>Built to WCAG 2.2 AA: four text sizes, bold text, high contrast, easier reading spacing, underlined links, bigger buttons, less motion and longer messages. Works with TalkBack.</li>
+</ul>
+
 <p><b>Your data</b></p>
 <ul>
-<li>Automatic daily backups in Documents/Plenty To Do, plus export and import.</li>
+<li>Automatic daily backups in Documents/Plenty To Do, a cloud folder (Google Drive, OneDrive, Dropbox, Nextcloud) or Nextcloud/WebDAV directly, plus export and import with a tick list.</li>
 <li>No account, no ads, no tracking. No Google Play services.</li>
 </ul>

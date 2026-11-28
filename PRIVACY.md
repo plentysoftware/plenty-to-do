@@ -1,46 +1,73 @@
-# Privacy policy and agreement
+# Privacy policy
 
-Plenty To Do is free, open-source software by D Plenty, licensed under the GPL-3.0.
+Plenty To Do is free, open-source software by D Plenty. This is what happens to your information. The same text is in the app (Settings → Privacy and agreement). See also the [agreement](TERMS.md).
+
+_Last updated 29 November 2026._
 
 ## The short version
 
-- **Your lists stay on your phone.** No account, no ads, no tracking, no analytics. Nothing is ever sent to the developer.
-- **You choose where they go.** Only to your own Home Assistant, and to phones you pair with on your own Wi-Fi.
-- **Provided as is.** There's no warranty. Keep a backup of anything important.
+Your lists stay on your phone. Plenty To Do has no account, no ads, no tracking and no analytics, and nothing is ever sent to the developer.
 
-## What's kept, and where
+Your lists only go where you send them: your own Home Assistant, phones you pair with on your Wi-Fi, and backup places you set up.
 
-- Your lists, to-dos, reminders and settings are saved in the app's private storage on your phone.
-- If automatic backups are on (they are by default), a copy is saved each day your lists change in **Documents/Plenty To Do** on your phone, keeping the newest few. These stay if you uninstall the app. Delete them in your files app whenever you like.
-- Nothing of the app's is included in Android's own cloud backup or phone-to-phone transfer.
+## What the app keeps, and where
+
+Your lists, to-dos, reminders, repeats and settings are saved in the app's private storage on this phone.
+
+Automatic backups (on unless you turn them off) are saved in Documents/Plenty To Do on this phone, once a day when your lists change, keeping the newest few. They stay if you uninstall the app; delete them in your files app whenever you like.
+
+If you pick a backup folder (for example in Google Drive, OneDrive, Dropbox or Nextcloud), backups are also saved there. That service then holds a copy under its own privacy policy.
+
+Nothing of the app's is included in Android's own cloud backup or in a phone-to-phone transfer.
 
 ## Home Assistant (optional)
 
-- The app talks only to the Home Assistant addresses you type, using the long-lived access token you paste.
-- The token is sealed with a key kept in Android's key store on your phone. It's never in backups, exports, or anything sent to another phone.
-- Plain http is only used for addresses on your home network or on Tailscale; anything else must be https, with its certificate checked.
-- To-dos, ticks, due dates and notes go to and from Home Assistant. Reminders and repeats don't.
+The app talks only to the Home Assistant addresses you type, with the long-lived access token you paste.
+
+The token is sealed with a key in Android's key store on this phone. It's never in backups or exports, and never sent to another phone.
+
+Plain http is only used for addresses on your home network or on Tailscale. Anything else must be https, with its certificate checked.
+
+What goes to and from Home Assistant: to-dos, whether they are ticked, due dates and notes. Reminders and repeats stay on this phone.
+
+While the app is closed, it checks your Home Assistant about every 15 minutes for new items, to tell you about them.
+
+## Nextcloud and WebDAV (optional)
+
+Signing in with Nextcloud gives the app an app password of its own; it never sees your main password. A WebDAV password you type is used the same way.
+
+Either is sealed in Android's key store and only sent to the server you set up. Unlinking asks Nextcloud to delete the app password.
+
+Only backup files the app makes (named plenty-to-do-backup-…) are written or removed there.
 
 ## Sharing with another device (optional)
 
-- Lists you choose go directly from one phone to another over your local Wi-Fi. Nothing goes over the internet.
-- Messages are sealed with a key the two phones share (made when one scans the other's QR code), so nobody else on the network can read or change them.
-- The other phone sees the name you entered (for example "Emily's phone").
+Lists you pick go directly from one phone to another over your own Wi-Fi. Nothing goes over the internet.
+
+Messages are sealed with a key only the two phones have (made when one scans the other’s code), so no one else on the network can read or change them.
+
+The other phone sees the name you entered (for example “Sam’s phone”).
 
 ## Permissions
 
-Each is asked the first time it's needed:
+Each is asked for the first time it’s needed, and you can say no:
 
-- **Notifications**: reminders, and "someone added to a list".
-- **Alarms and reminders** (Android 12+): so reminders go off on time.
-- **Camera**: only to scan another phone's pairing code. Nothing is recorded or saved.
-- **Network**: Home Assistant and phones on your Wi-Fi.
-- **Storage** (Android 9 and 10 only): backups into Documents.
+- Notifications: reminders, and “someone added to a list”.
 
-## Agreement
+- Alarms and reminders (Android 12 and later): so reminders go off on time.
 
-By using Plenty To Do you agree that it's provided as is, without warranty of any kind, and that the developer isn't liable for any loss (missed reminders included). See the [GPL-3.0](LICENSE) for the full terms.
+- Camera: only to scan another phone’s pairing code. Nothing is recorded or saved.
 
-## Contact
+- Network: Home Assistant, Nextcloud and phones on your Wi-Fi.
 
-Questions or problems: [github.com/d-plenty/plenty-to-do/issues](https://github.com/d-plenty/plenty-to-do/issues).
+- Storage (Android 8 and 9 only): backups into Documents.
+
+## Children
+
+The app collects nothing about anyone, children included.
+
+## Changes and contact
+
+If this policy changes, the new one comes with an app update and is on GitHub, with its date.
+
+Questions: github.com/d-plenty/plenty-to-do/issues

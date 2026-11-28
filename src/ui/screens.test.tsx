@@ -158,6 +158,80 @@ describe('lists and to-dos', () => {
   });
 });
 
+describe('0.2.0', () => {
+  it('several shopping lists show as notes, one opens straight in, and lists have no Change button', () => {
+    load(ready());
+    addList('Groceries', 'shopping');
+    render();
+    click('Shopping');
+    expect(el.querySelector('#quick-add')).toBeTruthy();
+    addList('Hardware', 'shopping');
+    act(() => goTab('lists'));
+    click('Shopping');
+    expect(el.querySelectorAll('.note').length).toBe(2);
+    click(/^Shopping.*Hardware|Hardware, 0 to do/);
+    expect(el.querySelector('#quick-add')?.getAttribute('placeholder')).toBe('Add to Hardware');
+    expect(text()).not.toContain('Change');
+  });
+  it('no yellow line under titles; Today shows the date beside it', () => {
+    load(ready());
+    render();
+    expect(el.querySelector('.banner .sub')).toBeFalsy();
+    click('Today');
+    expect(el.querySelector('.banner h1')?.textContent).toMatch(/^Today – \w+day \d+ \w+$/);
+  });
+  it('settings search finds pages by other words', () => {
+    load(ready());
+    render();
+    click('Settings');
+    type(el.querySelector<HTMLInputElement>('.search-bar input')!, 'onedrive');
+    expect(text()).toContain('Backups');
+    expect(text()).not.toContain('Your name');
+    expect(el.querySelector('.banner')?.textContent).not.toContain('0.');
+  });
+  it('the first screen says Accessibility and its sheet has every option', () => {
+    load(emptyData());
+    render();
+    click('Accessibility');
+    for (const x of ['Largest', 'Bold text', 'High contrast', 'Easier reading spacing', 'Underline links', 'Bigger buttons', 'Less motion', 'Messages stay longer']) expect(text()).toContain(x);
+  });
+  it('the agreement link opens the full policy in the app', () => {
+    load(emptyData());
+    render();
+    click('Set up');
+    click(/Read the full agreement/);
+    expect(text()).toContain('Privacy policy');
+    expect(text()).toContain('No warranty');
+  });
+  it('a to-do can remind at a set time the day before', () => {
+    load(ready());
+    const l = addList('House');
+    addTodo(l.id, { title: 'Bins out' });
+    render();
+    click(/Phone/);
+    click(/^Bins out/);
+    click('Tomorrow');
+    click('At a set time');
+    click('The day before');
+    type(el.querySelector<HTMLInputElement>('input[aria-label="Reminder time"]')!, '18:00');
+    click('Save');
+    expect(getData().todos[0]).toMatchObject({ remindTime: '18:00', remindDays: 1, remind: undefined });
+  });
+  it('closing a changed to-do asks first', () => {
+    load(ready());
+    const l = addList('House');
+    addTodo(l.id, { title: 'Bins out' });
+    render();
+    click(/Phone/);
+    click(/^Bins out/);
+    type(el.querySelector<HTMLInputElement>('#todo-title')!, 'Bins out tonight');
+    click('Close');
+    expect(text()).toContain('Save your changes?');
+    click('Leave without saving');
+    expect(getData().todos[0].title).toBe('Bins out');
+  });
+});
+
 describe('settings', () => {
   it('every page opens', () => {
     load(ready());

@@ -11,7 +11,9 @@ import { getData, onChange } from './lib/store';
 import { applyTheme } from './lib/theme';
 import './styles.css';
 import { App } from './ui/App';
-import { handleBack } from './ui/components';
+import { handleBack, setLongerMessages } from './ui/components';
+import { wireKeyboard } from './lib/keyboard';
+import { Native } from './lib/native';
 import { openList } from './ui/nav';
 
 async function boot() {
@@ -24,6 +26,8 @@ async function boot() {
   );
 
   setReminderOpener(openList);
+  setLongerMessages(() => getData().settings.longerMessages);
+  wireKeyboard();
   void startReminders();
   startHa();
 
@@ -43,7 +47,11 @@ async function boot() {
 
   if (isNative()) {
     await CapApp.addListener('backButton', () => {
-      if (!handleBack()) void CapApp.minimizeApp();
+      if (!handleBack()) {
+        // Leaving the app: a new icon (Look and colours) can go on now.
+        void flush().then(() => Native.applyIconNow().catch(() => undefined));
+        void CapApp.minimizeApp();
+      }
     });
     await CapApp.addListener('appStateChange', ({ isActive }) => {
       haForeground(isActive);

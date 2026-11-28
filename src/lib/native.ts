@@ -29,7 +29,16 @@ export interface PlentyNative {
   lanStop(o: { key: string }): Promise<void>;
   addListener(event: 'lanMessage', fn: (e: { key: string; conn: string; from: string; data: string }) => void): Promise<PluginListenerHandle>;
   addListener(event: 'lanEnded', fn: (e: { key: string; conn: string }) => void): Promise<PluginListenerHandle>;
+  /** Queues the launcher icon: Android switches it when you leave the app. */
   setIcon(o: { id: string }): Promise<{ ok: boolean }>;
+  applyIconNow(): Promise<void>;
+  showKeyboard(): Promise<void>;
+  pickFolder(): Promise<{ uri: string; name: string }>;
+  writeBackup(o: { target: 'documents' | 'folder' | 'dav'; uri?: string; name: string; json: string; keep: number }): Promise<void>;
+  davSetup(o: { url: string; user: string; pass: string }): Promise<{ folder: string }>;
+  nextcloudSignin(o: { server: string }): Promise<{ folder: string; user: string; server: string }>;
+  nextcloudCancel(): Promise<void>;
+  davForget(): Promise<void>;
   /** Opens Android's settings page for this app's alarms and reminders, or battery. */
   openSettings(o: { page: 'alarms' | 'battery' | 'app' }): Promise<void>;
 }
@@ -92,6 +101,22 @@ const web: PlentyNative = {
   async setIcon() {
     return { ok: false };
   },
+  async applyIconNow() {},
+  async showKeyboard() {},
+  async pickFolder() {
+    throw new Error('Picking a folder works in the phone app only.');
+  },
+  async writeBackup(o) {
+    localStorage.setItem(`ptd-backup-${o.target}`, o.json);
+  },
+  async davSetup(o) {
+    return { folder: `${o.url.replace(/\/$/, '')}/Plenty%20To%20Do/` };
+  },
+  async nextcloudSignin() {
+    throw new Error('Nextcloud sign-in works in the phone app only.');
+  },
+  async nextcloudCancel() {},
+  async davForget() {},
   async openSettings() {},
 };
 

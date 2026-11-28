@@ -1,16 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { addDays, bucket, dayWords, dueDay, todayKey } from '../lib/dates';
 import { liveLists, liveTodos, useData } from '../lib/store';
 import type { Todo } from '../lib/types';
 import { Banner, Icon } from './components';
 import { TodoRow } from './TodoRow';
 import { TodoSheet } from './TodoSheet';
+import { takeSearch } from './nav';
 
 /** Today: what's overdue, what's on today and the week ahead, across every list. And search. */
 export function TodayScreen() {
   const d = useData();
   const [q, setQ] = useState('');
-  const [open, setOpen] = useState<Todo | 'new'>();
+  const [open, setOpen] = useState<Todo | 'new' | { title: string }>();
+  const searchBox = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (takeSearch()) searchBox.current?.focus();
+  }, []);
   const today = todayKey();
   const week = addDays(today, 7);
   const open_ = liveTodos(d).filter((t) => !t.done && liveLists(d).some((l) => l.id === t.listId));
@@ -28,8 +33,7 @@ export function TodayScreen() {
     <div className="page">
       <Banner
         title="Today"
-        sub={new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}
-        subIcon="sun"
+        extra={new Date().toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '')}
         actions={
           firstList && (
             <button className="ibtn" aria-label="Add a to-do for today" onClick={() => setOpen('new')}>
@@ -38,14 +42,14 @@ export function TodayScreen() {
           )
         }
       />
-      <div className="scroll">
+      <main className="scroll">
         <div className="body">
           <div className="quick">
             <Icon name="search" size={18} color="var(--muted)" />
             <label className="sr" htmlFor="search">
               Search every list
             </label>
-            <input id="search" type="search" placeholder="Search every list" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input ref={searchBox} id="search" type="search" enterKeyHint="search" placeholder="Search every list" value={q} onChange={(e) => setQ(e.target.value)} />
             {q && (
               <button className="ibtn plain" aria-label="Clear search" onClick={() => setQ('')}>
                 <Icon name="x" size={18} />
@@ -60,7 +64,14 @@ export function TodayScreen() {
                 ))}
               </div>
             ) : (
-              <div className="empty">Nothing matches “{q.trim()}”.</div>
+              <div className="empty">
+                <span>Nothing matches “{q.trim()}”.</span>
+                {firstList && (
+                  <button className="btn small" onClick={() => setOpen({ title: q.trim() })}>
+                    <Icon name="plus" size={16} /> Add “{q.trim()}”
+                  </button>
+                )}
+              </div>
             )
           ) : (
             <>
@@ -83,8 +94,16 @@ export function TodayScreen() {
             </>
           )}
         </div>
-      </div>
-      {open && firstList && <TodoSheet todo={open === 'new' ? undefined : open} listId={open === 'new' ? firstList.id : open.listId} defaultDue={today} onClose={() => setOpen(undefined)} />}
+      </main>
+      {open && firstList && (
+        <TodoSheet
+          todo={open !== 'new' && 'id' in open ? open : undefined}
+          title={open !== 'new' && !('id' in open) ? open.title : undefined}
+          listId={open !== 'new' && 'id' in open ? open.listId : firstList.id}
+          defaultDue={open === 'new' ? today : undefined}
+          onClose={() => setOpen(undefined)}
+        />
+      )}
     </div>
   );
 }

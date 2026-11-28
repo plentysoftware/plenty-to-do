@@ -16,7 +16,7 @@ export interface Snapshot {
   /** The Home Assistant lists this phone keeps in step itself. */
   haEntities: string[];
   lists: TodoList[];
-  todos: Omit<Todo, 'remind' | 'dirty'>[];
+  todos: Omit<Todo, 'remind' | 'remindTime' | 'remindDays' | 'dirty'>[];
 }
 
 const haSelf = (d: Data) => (d.ha.enabled ? d.lists.filter((l) => l.source === 'ha' && !l.deleted && l.entityId).map((l) => l.entityId!) : []);
@@ -30,7 +30,7 @@ export function snapshotFor(d: Data, listIds: string[], name: string, peerHa: st
   const todos = d.todos
     .filter((t) => sent.has(t.listId))
     .map((t) => {
-      const { remind: _r, dirty: _d, ...rest } = t;
+      const { remind: _r, remindTime: _rt, remindDays: _rd, dirty: _d, ...rest } = t;
       return rest;
     });
   return { deviceId: d.deviceId, name, haEntities: haSelf(d), lists, todos };
@@ -81,7 +81,7 @@ export function mergeSnapshot(d: Data, s: Snapshot): { data: Data; listIds: stri
       continue;
     }
     if (newer(inc, had, s.deviceId, d.deviceId)) {
-      todos.set(inc.id, { ...inc, remind: had.remind, haUid: inc.haUid ?? had.haUid, dirty: haHere(inc.listId) ? true : undefined });
+      todos.set(inc.id, { ...inc, remind: had.remind, remindTime: had.remindTime, remindDays: had.remindDays, haUid: inc.haUid ?? had.haUid, dirty: haHere(inc.listId) ? true : undefined });
     } else if (!had.haUid && inc.haUid) {
       todos.set(inc.id, { ...had, haUid: inc.haUid });
     }

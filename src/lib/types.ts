@@ -42,6 +42,9 @@ export interface Todo {
    * Kept on this phone only: never sent to Home Assistant or other phones.
    */
   remind?: number;
+  /** Remind me at a set time instead: "18:00", on the due day or `remindDays` before it. This phone only. */
+  remindTime?: string;
+  remindDays?: number;
   /** Home Assistant's own id for the item, once it's there. */
   haUid?: string;
   /** Who added it ("Home Assistant", "Emily's phone"), when it wasn't this phone. */
@@ -56,7 +59,7 @@ export interface Todo {
 
 export type Look = 'sticky' | 'planner';
 export type DarkMode = 'system' | 'light' | 'dark';
-export type TextSize = 'normal' | 'large' | 'larger';
+export type TextSize = 'normal' | 'large' | 'larger' | 'largest';
 
 export interface Settings {
   name: string;
@@ -72,6 +75,15 @@ export interface Settings {
   textSize: TextSize;
   boldText: boolean;
   reduceMotion: boolean;
+  /** Stronger colours and borders. */
+  highContrast: boolean;
+  /** More space between letters, words and lines (can help with dyslexia). */
+  easierReading: boolean;
+  underlineLinks: boolean;
+  /** Every button and tick box at least 56 px. */
+  biggerButtons: boolean;
+  /** Messages and their Undo stay three times as long. */
+  longerMessages: boolean;
   /** "09:00": when a reminder for a to-do with only a day goes off. */
   dayReminderTime: string;
   /** Turned on by the first reminder; off stops them all. */
@@ -81,6 +93,10 @@ export interface Settings {
   /** Keep a copy in Documents/Plenty To Do each day the lists change. */
   autoBackup: boolean;
   backupsKept: number;
+  /** A folder picked with Android's folder picker (Google Drive, OneDrive, Dropbox, Nextcloud…). */
+  backupFolder?: { uri: string; name: string };
+  /** Nextcloud or any WebDAV server, straight from the app (the password is in Android's key store). */
+  dav?: { url: string; user: string };
   /** When to next remind about backups (ms); 0 = not yet decided. */
   backupNudgeAt: number;
   /** Shows the Shopping tab even with no shopping list yet. */
@@ -144,5 +160,7 @@ export interface Data {
   haLists: Record<string, HaListState>;
   peers: Peer[];
   lastBackupAt?: number;
+  /** The last problem with a backup place, in words ("folder", "dav", "documents"). */
+  backupErrors?: Partial<Record<'documents' | 'folder' | 'dav', string>>;
   changedAt: number;
 }

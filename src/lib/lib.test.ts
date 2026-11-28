@@ -101,7 +101,7 @@ describe('backups', () => {
     const text = backupText(d);
     expect(text).not.toContain(d.peers[0].key);
     const b = readBackup(text);
-    expect(b.todos.map((t) => t.id)).toEqual(['1']);
+    expect(b.data.todos.map((t) => t.id)).toEqual(['1']);
     expect(() => readBackup('{"hello":1}')).toThrow();
   });
   it('tidies an odd file', () => {

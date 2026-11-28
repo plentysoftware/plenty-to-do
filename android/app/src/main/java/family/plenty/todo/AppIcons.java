@@ -12,6 +12,32 @@ import android.content.pm.PackageManager;
 final class AppIcons {
     private AppIcons() {}
 
+    private static final String PREFS = "ptd-icon";
+
+    /**
+     * 0.2.0: Android closes an app whose launcher icon is switched while it's on screen, so the app
+     * only queues the new icon; it's switched when you leave the app (applyQueued).
+     */
+    static boolean queue(Context context, String id) {
+        String[] p = id == null ? new String[0] : id.split("_");
+        if (p.length != 2 || !known(NOTES, p[0]) || !known(BARS, p[1])) return false;
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("next", id).apply();
+        return true;
+    }
+
+    /** Switches to the queued icon, if there is one (you've just left the app). */
+    static void applyQueued(Context context) {
+        android.content.SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        String id = prefs.getString("next", null);
+        if (id == null) return;
+        prefs.edit().remove("next").commit();
+        try {
+            set(context, id);
+        } catch (Exception ignored) {
+            // the launcher didn't take it: the old icon stays
+        }
+    }
+
     static final String[] NOTES = { "yellow", "orange", "coral", "pink", "green", "teal", "blue", "lavender" };
     static final String[] BARS = { "charcoal", "navy", "plum", "forest" };
 

@@ -5,13 +5,13 @@
 <h1 align="center">Plenty To Do</h1>
 
 <p align="center">
-  <strong>Just to-do lists.</strong><br>
+  <strong>Just to-do lists. Free · No ads · No account.</strong><br>
   A free, open-source Android app for simple to-do lists that stay on your phone.<br>
   Works offline, syncs with Home Assistant if you have it, and shares lists phone to phone over Wi-Fi.
 </p>
 
 <p align="center">
-  <img alt="Beta 0.1.0" src="https://img.shields.io/badge/status-beta%200.1.0-F5C842">
+  <img alt="Beta 0.2.0" src="https://img.shields.io/badge/status-beta%200.2.0-F5C842">
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-2A2823">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-2A2823">
   <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
@@ -28,17 +28,22 @@
   <a href="#what-it-does">What it does</a> ·
   <a href="#home-assistant">Home Assistant</a> ·
   <a href="#sharing-between-phones">Sharing between phones</a> ·
+  <a href="#backups">Backups</a> ·
+  <a href="#accessibility">Accessibility</a> ·
   <a href="#questions">Questions</a> ·
   <a href="BUILD.md">Build it</a> ·
-  <a href="PRIVACY.md">Privacy</a>
+  <a href="PRIVACY.md">Privacy</a> ·
+  <a href="TERMS.md">Agreement</a>
 </p>
 
-| | | | |
-|:-:|:-:|:-:|:-:|
-| <img src="docs/screenshots/1-lists.png" width="200" alt="Lists as sticky notes"> | <img src="docs/screenshots/2-house.png" width="200" alt="The House list"> | <img src="docs/screenshots/3-todo.png" width="200" alt="Editing a to-do: date, time, reminder and repeat"> | <img src="docs/screenshots/4-shopping.png" width="200" alt="The Shopping tab"> |
-| Your lists | A list | Dates, reminders, repeats | Shopping |
-| <img src="docs/screenshots/5-today.png" width="200" alt="Today across every list"> | <img src="docs/screenshots/6-planner.png" width="200" alt="The Planner look"> | <img src="docs/screenshots/7-dark.png" width="200" alt="Dark mode, true black"> | <img src="docs/screenshots/8-home-assistant.png" width="200" alt="Home Assistant settings"> |
-| Today | The Planner look | Dark mode | Home Assistant |
+| | | |
+|:-:|:-:|:-:|
+| <img src="docs/screenshots/1-lists.png" width="240" alt="Lists as sticky notes"> | <img src="docs/screenshots/2-house.png" width="240" alt="The House list"> | <img src="docs/screenshots/3-todo.png" width="240" alt="Editing a to-do: date, time, reminder and repeat"> |
+| Your lists | A list | Dates, reminders, repeats |
+| <img src="docs/screenshots/4-shopping.png" width="240" alt="Shopping lists as notes"> | <img src="docs/screenshots/5-groceries.png" width="240" alt="A shopping list"> | <img src="docs/screenshots/6-today.png" width="240" alt="Today across every list"> |
+| Shopping | A shopping list | Today |
+| <img src="docs/screenshots/7-planner.png" width="240" alt="The Planner look"> | <img src="docs/screenshots/8-dark.png" width="240" alt="Dark mode, true black"> | <img src="docs/screenshots/9-backups.png" width="240" alt="Backups to Documents, a cloud folder or Nextcloud"> |
+| The Planner look | Dark mode | Backups |
 
 <sub>Screenshots with made-up lists.</sub>
 
@@ -59,12 +64,11 @@ An iPhone and iPad version will follow once the Android one is settled.
 - **Lists, simply.** Make as many as you like. Type and press Enter to add; tick to finish; Undo if you slip.
 - **Two looks.** *Sticky notes* (the default: bright notes on a clean board) or *Planner* (calm cards in plum and lavender). Pick in setup, change any time.
 - **Your colours.** Change the note colour and the top bar colour; the app icon follows. Light, dark or the same as the phone, with true black on by default.
-- **Due dates, reminders and repeats.** Today, tomorrow, this weekend or any day, with a time if you like. Reminders work with the app closed and no internet, with Done and "In 1 hour" right on the notification. Repeating to-dos come back on their next day when ticked.
+- **Due dates, reminders and repeats.** Today, tomorrow, this weekend or any day, with a time if you like. Reminders work with the app closed and no internet: at the time, a while before, or at a set time of your choosing (on the day or the day before), with Done and "In 1 hour" right on the notification. Repeating to-dos come back on their next day when ticked.
 - **Today.** What's overdue, what's on today and the week ahead, across every list. And search.
-- **Shopping.** Mark a list as a shopping list (or sync Home Assistant's) and a Shopping tab appears: a plain tick-off list. Type `milk, bread, eggs` to add three at once.
-- **Backups.** A copy in Documents/Plenty To Do each day your lists change (it survives uninstalling), plus export and import, either replacing what's there or adding alongside it.
+- **Shopping.** Mark a list as a shopping list (or sync Home Assistant's) and a Shopping tab appears, with your shopping lists as notes: plain tick-off lists. Type `milk, bread, eggs` to add three at once.
+- **Settings you can search.** Type "dark", "backup" or "token" in the Settings bar.
 - **Local first.** Everything is on your phone and works with no signal. Home Assistant and other phones are optional extras that keep in step when they can.
-- **Accessibility.** Larger text, bold text and less movement, from the Aa button on the first screen or Settings → Accessibility. TalkBack works throughout.
 
 ## Home Assistant
 
@@ -83,11 +87,34 @@ Settings → Share with a device. One phone shows a QR code, the other scans it,
 
 If both phones are linked to Home Assistant, they already share its lists through it. A phone without Home Assistant can get them through one that has it.
 
+## Backups
+
+Backups happen once a day when your lists change, to every place you set up, each keeping the newest few:
+
+- **Documents/Plenty To Do** on the phone: on from the start, nothing to set up, and it stays if the app is uninstalled.
+- **A cloud folder**: Android's folder picker shows Google Drive, OneDrive, Dropbox, Nextcloud and others when their apps are installed.
+- **Nextcloud or WebDAV**, straight from the app: sign in with Nextcloud once (the app gets an app password of its own, never yours), or type a WebDAV address, user name and password.
+
+**Export** and **import** show a tick list: pick the lists, your settings and Home Assistant's address. Importing always goes alongside what's on the phone, unless you tick "Clear this phone first and start fresh". Backups never hold the Home Assistant token, the Nextcloud password or paired phones' keys.
+
+## Accessibility
+
+Plenty To Do is built to **WCAG 2.2 level AA**, the standard the Australian Government's Digital Service Standard and the Australian Human Rights Commission's guidance under the Disability Discrimination Act point to. Accessibility is a button on the very first screen and a page in Settings:
+
+- **Text size** on top of your phone's own: Normal, Large, Larger, Largest. Nothing gets cut off.
+- **Bold text**, **High contrast**, **Easier reading spacing** (more space between letters, words and lines, which can help with dyslexia) and **Underline links**.
+- **Bigger buttons**: every button and tick box finger-sized or bigger.
+- **Less motion**: no tilted notes, sliding or popping (also when your phone asks for less motion).
+- **Messages stay longer**: messages and their Undo stay three times as long.
+- Your own colours are adjusted where needed so words and ticks always have enough contrast.
+- Works with **TalkBack** and your phone's own display settings. Every button says what it does, and colour is never the only way something is shown.
+- **Checked with an automatic audit** (axe) on every screen for each release, in light and dark, both looks and odd custom colours. An automatic audit doesn't catch everything, so if something is hard to use, please [say so](https://github.com/d-plenty/plenty-to-do/issues).
+
 ## Questions
 
 **Does it need the internet?** No. Home Assistant needs your network (or its away address), sharing needs the same Wi-Fi, and everything else works offline.
 
-**Where's my data?** On your phone, in the app's own storage, and in Documents/Plenty To Do if automatic backups are on. See [PRIVACY.md](PRIVACY.md).
+**Where's my data?** On your phone, in the app's own storage, and in your backup places. See the [privacy policy](PRIVACY.md) and the [agreement](TERMS.md).
 
 **Something's wrong, or you'd like something added?** [Open an issue](https://github.com/d-plenty/plenty-to-do/issues).
 

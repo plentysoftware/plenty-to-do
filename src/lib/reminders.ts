@@ -1,5 +1,5 @@
 import { LocalNotifications, type ActionPerformed } from '@capacitor/local-notifications';
-import { dueAt, dueWords } from './dates';
+import { dueAt, dueDay, dueWords } from './dates';
 import { isNative } from './native';
 import { getData, listById, onChange, toggleDone } from './store';
 import type { Todo } from './types';
@@ -19,9 +19,18 @@ export function noteId(todoId: string, extra = 0): number {
 
 /** When a to-do's reminder goes off, or undefined. */
 export function remindAt(t: Todo, dayTime: string): Date | undefined {
-  if (t.remind === undefined || !t.due || t.done || t.deleted) return undefined;
+  if (!t.due || t.done || t.deleted) return undefined;
+  if (t.remindTime) {
+    // At a set time: on the due day, or a day or more before it.
+    const at = dueAt(dueDay(t.due), t.remindTime);
+    at.setDate(at.getDate() - (t.remindDays ?? 0));
+    return at;
+  }
+  if (t.remind === undefined) return undefined;
   return new Date(dueAt(t.due, dayTime).getTime() - t.remind * 60_000);
 }
+
+export const hasReminder = (t: Todo) => !!t.due && (t.remind !== undefined || !!t.remindTime);
 
 export function upcoming(todos: Todo[], dayTime: string, now = Date.now()): { t: Todo; at: Date }[] {
   return todos

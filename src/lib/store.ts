@@ -25,6 +25,11 @@ export const DEFAULT_SETTINGS: Settings = {
   textSize: 'normal',
   boldText: false,
   reduceMotion: false,
+  highContrast: false,
+  easierReading: false,
+  underlineLinks: false,
+  biggerButtons: false,
+  longerMessages: false,
   dayReminderTime: '09:00',
   reminders: true,
   notifyOthers: true,
@@ -100,6 +105,7 @@ export function tidy(raw: unknown): Data {
     haLists: d.haLists && typeof d.haLists === 'object' ? d.haLists : {},
     peers: Array.isArray(d.peers) ? d.peers.filter((p) => p && typeof p.id === 'string' && typeof p.key === 'string') : [],
     lastBackupAt: typeof d.lastBackupAt === 'number' ? d.lastBackupAt : undefined,
+    backupErrors: d.backupErrors && typeof d.backupErrors === 'object' ? d.backupErrors : undefined,
     changedAt: typeof d.changedAt === 'number' ? d.changedAt : now,
   };
 }
