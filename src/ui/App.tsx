@@ -9,6 +9,7 @@ import { goTab, pop, useNav, type Tab } from './nav';
 import { SettingsPageView, SettingsScreen } from './Settings';
 import { Setup } from './Setup';
 import { ShoppingScreen } from './Shopping';
+import { ArchivePage } from './Notes';
 import { TodayScreen } from './Today';
 
 export function App() {
@@ -42,6 +43,7 @@ export function App() {
   const tab: Tab = nav.tab === 'shopping' && !showShopping ? 'lists' : nav.tab;
   let screen: React.ReactNode;
   if (top?.p === 'list') screen = <ListView key={top.id} listId={top.id} onBack={pop} />;
+  else if (top?.p === 'archive') screen = <ArchivePage onBack={pop} />;
   else if (top?.p === 'settings') screen = <SettingsPageView key={top.s} s={top.s} />;
   else if (tab === 'today') screen = <TodayScreen />;
   else if (tab === 'shopping') screen = <ShoppingScreen />;

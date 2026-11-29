@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { addDays, bucket, dayWords, dueDay, todayKey } from '../lib/dates';
-import { liveLists, liveTodos, useData } from '../lib/store';
+import { liveTodos, useData } from '../lib/store';
+import { FILTERS, search, visibleLists, type Filter } from '../lib/search';
 import type { Todo } from '../lib/types';
 import { Banner, Icon } from './components';
 import { TodoRow } from './TodoRow';
@@ -12,20 +13,26 @@ export function TodayScreen() {
   const d = useData();
   const [q, setQ] = useState('');
   const [open, setOpen] = useState<Todo | 'new' | { title: string }>();
+  const [filters, setFilters] = useState<Filter[]>([]);
+  const [focused, setFocused] = useState(false);
   const searchBox = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (takeSearch()) searchBox.current?.focus();
   }, []);
   const today = todayKey();
   const week = addDays(today, 7);
-  const open_ = liveTodos(d).filter((t) => !t.done && liveLists(d).some((l) => l.id === t.listId));
+  const lists = visibleLists(d);
+  const shown = new Set(lists.map((l) => l.id));
+  const open_ = liveTodos(d).filter((t) => !t.done && shown.has(t.listId));
   const sorted = (xs: Todo[]) => xs.sort((a, b) => (a.due ?? '').localeCompare(b.due ?? '') || a.order - b.order);
   const overdue = sorted(open_.filter((t) => bucket(t.due) === 'overdue'));
   const now = sorted(open_.filter((t) => bucket(t.due) === 'today'));
   const soon = sorted(open_.filter((t) => t.due && dueDay(t.due) > today && dueDay(t.due) <= week));
   const words = q.trim().toLowerCase();
-  const found = words ? liveTodos(d).filter((t) => liveLists(d).some((l) => l.id === t.listId) && (t.title.toLowerCase().includes(words) || t.notes?.toLowerCase().includes(words))) : [];
-  const firstList = liveLists(d).find((l) => l.kind !== 'shopping') ?? liveLists(d)[0];
+  const searching = !!words || filters.length > 0;
+  const found = searching ? search(d, q, filters) : [];
+  const firstList = lists.find((l) => l.kind !== 'shopping') ?? lists[0];
+  const flip = (f: Filter) => setFilters((xs) => (xs.includes(f) ? xs.filter((x) => x !== f) : [...xs, f]));
   const byDay = new Map<string, Todo[]>();
   for (const t of soon) byDay.set(dueDay(t.due!), [...(byDay.get(dueDay(t.due!)) ?? []), t]);
 
@@ -49,14 +56,23 @@ export function TodayScreen() {
             <label className="sr" htmlFor="search">
               Search every list
             </label>
-            <input ref={searchBox} id="search" type="search" enterKeyHint="search" placeholder="Search every list" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input ref={searchBox} id="search" type="search" enterKeyHint="search" placeholder="Search every list" value={q} onFocus={() => setFocused(true)} onChange={(e) => setQ(e.target.value)} />
             {q && (
               <button className="ibtn plain" aria-label="Clear search" onClick={() => setQ('')}>
                 <Icon name="x" size={18} />
               </button>
             )}
           </div>
-          {words ? (
+          {(focused || searching) && (
+            <div className="chips" role="group" aria-label="Filters">
+              {FILTERS.map((f) => (
+                <button key={f.id} className="chip-btn" aria-pressed={filters.includes(f.id)} onClick={() => flip(f.id)}>
+                  <Icon name={f.icon} size={14} /> {f.label}
+                </button>
+              ))}
+            </div>
+          )}
+          {searching ? (
             found.length ? (
               <div className="card">
                 {found.slice(0, 80).map((t) => (
@@ -65,8 +81,13 @@ export function TodayScreen() {
               </div>
             ) : (
               <div className="empty">
-                <span>Nothing matches “{q.trim()}”.</span>
-                {firstList && (
+                <span>{words ? `Nothing matches “${q.trim()}”${filters.length ? ' with those filters' : ''}.` : 'Nothing matches those filters.'}</span>
+                {filters.length > 0 && (
+                  <button className="link" onClick={() => setFilters([])}>
+                    Clear filters
+                  </button>
+                )}
+                {firstList && words && (
                   <button className="btn small" onClick={() => setOpen({ title: q.trim() })}>
                     <Icon name="plus" size={16} /> Add “{q.trim()}”
                   </button>

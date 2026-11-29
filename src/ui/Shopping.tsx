@@ -1,25 +1,38 @@
 import { useState } from 'react';
-import { setSettings, shoppingLists, useData } from '../lib/store';
-import { Banner, Icon } from './components';
-import { Group, NewList } from './Lists';
-import { ListView } from './ListView';
+import { archivedLists, setSettings, shoppingLists, useData } from '../lib/store';
+import { Banner, Icon, IconButton, useBack } from './components';
+import { NewList } from './Lists';
+import { NotesBoard, SortSheet } from './Notes';
+import { openArchive, searchEverything } from './nav';
 
 /**
- * The Shopping tab: one shopping list opens straight away; several show as notes (or Planner
- * cards), like the Lists screen, and a tap opens one.
+ * The Shopping tab: your shopping lists as notes (or Planner cards), the same as Lists, even
+ * when there's only one. Shopping lists only show here, never twice.
  */
 export function ShoppingScreen() {
   const d = useData();
   const lists = shoppingLists(d);
   const [adding, setAdding] = useState(false);
-  if (lists.length === 1) return <ListView listId={lists[0].id} />;
+  const [sorting, setSorting] = useState(false);
+  const [arranging, setArranging] = useState(false);
+  useBack(arranging ? () => setArranging(false) : undefined);
   return (
     <div className="page">
-      <Banner title="Shopping" />
+      <Banner
+        title={arranging ? 'Arrange notes' : 'Shopping'}
+        actions={
+          arranging ? undefined : (
+            <>
+              <IconButton name="search" label="Search every list" onClick={searchEverything} />
+              <IconButton name="sort" label="Sort and view" onClick={() => setSorting(true)} />
+            </>
+          )
+        }
+      />
       <main className="scroll">
         <div className="body">
           {lists.length ? (
-            <Group title="Your shopping lists" lists={lists} d={d} planner={d.settings.look === 'planner'} />
+            <NotesBoard lists={lists} arranging={arranging} setArranging={setArranging} />
           ) : (
             <>
               <div className="empty">
@@ -31,12 +44,15 @@ export function ShoppingScreen() {
               </button>
             </>
           )}
-          <button className="add-dashed" onClick={() => setAdding(true)}>
-            <Icon name="plus" size={18} /> New shopping list
-          </button>
+          {!arranging && (
+            <button className="add-dashed" onClick={() => setAdding(true)}>
+              <Icon name="plus" size={18} /> New shopping list
+            </button>
+          )}
         </div>
       </main>
       {adding && <NewList kind="shopping" onClose={() => setAdding(false)} />}
+      {sorting && <SortSheet onClose={() => setSorting(false)} onArrange={() => setArranging(true)} archived={archivedLists(d).length} onArchive={openArchive} />}
     </div>
   );
 }

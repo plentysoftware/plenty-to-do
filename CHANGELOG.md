@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.3.0 (beta)
+
+**Lists and Shopping**
+- Shopping lists only show in the Shopping tab, never twice. Turning a list into a shopping list (or back) moves it and says so; a new shopping list opens in Shopping.
+- The Shopping tab always shows notes, even with one shopping list.
+- One grid of notes on Lists. The Home Assistant badge stays on each note; the "From Home Assistant" and "Only on this phone" headings are gone.
+- A pin at the top right of every note. Pinned notes stay at the top.
+- A sort button beside search: Custom (your own order, the default), A to Z (tap again for Z to A), Due date, Most to do and Recently changed. Grid or list view is in there too.
+- Hold a note to arrange: the notes jiggle, and you drag one where you want it (or use its arrows). Tap notes to select several, then pin, recolour, archive or delete them together. Done or Back finishes.
+- Archive: lists you want out of the way. They keep syncing and their reminders still go off. Find them under the sort button, or Settings → Lists and to-dos.
+
+**To-dos**
+- No more "From Home Assistant" under every to-do. "Added by" still shows when a person on another phone added it.
+- A list can be in due-date order or your own order (List options). Hold a to-do to move it: drag it, or use its arrows.
+- Settings → Lists and to-dos: new to-dos at the top or the bottom, and whether ticked ones move to the bottom or stay where they are, crossed out.
+- New to-dos from Home Assistant come in in Home Assistant's order.
+
+**Search**
+- Today's search has filters: Overdue, Has a date, Reminder, Repeats, Shopping, Home Assistant and Done. They work with or without words typed.
+
 ## 0.2.0 (beta)
 
 **Looks and feel**

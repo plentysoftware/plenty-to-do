@@ -37,6 +37,10 @@ export const DEFAULT_SETTINGS: Settings = {
   backupsKept: 5,
   backupNudgeAt: 0,
   shoppingTab: false,
+  listSort: 'custom',
+  listView: 'grid',
+  newItemsAt: 'top',
+  tickedToBottom: true,
 };
 
 export const DEFAULT_HA: HaConfig = { enabled: false, home: '', away: '', syncAll: true, picked: [] };
@@ -166,7 +170,10 @@ export const liveLists = (d: Data = data) => d.lists.filter((l) => !l.deleted).s
 export const listById = (id: string, d: Data = data) => d.lists.find((l) => l.id === id && !l.deleted);
 export const liveTodos = (d: Data = data, listId?: string) => d.todos.filter((t) => !t.deleted && (!listId || t.listId === listId));
 export const openCount = (listId: string, d: Data = data) => d.todos.reduce((n, t) => n + (!t.deleted && !t.done && t.listId === listId ? 1 : 0), 0);
-export const shoppingLists = (d: Data = data) => liveLists(d).filter((l) => l.kind === 'shopping');
+export const shoppingLists = (d: Data = data) => liveLists(d).filter((l) => l.kind === 'shopping' && !l.archived);
+/** The Lists tab: everything but shopping lists and archived ones. */
+export const todoLists = (d: Data = data) => liveLists(d).filter((l) => l.kind !== 'shopping' && !l.archived);
+export const archivedLists = (d: Data = data) => liveLists(d).filter((l) => l.archived);
 
 // ---------- changing ----------
 
@@ -189,7 +196,7 @@ export function addList(name: string, kind: 'todo' | 'shopping' = 'todo'): TodoL
   return l;
 }
 
-export function editList(id: string, patch: Partial<Pick<TodoList, 'name' | 'kind' | 'colour' | 'order'>>) {
+export function editList(id: string, patch: Partial<Pick<TodoList, 'name' | 'kind' | 'colour' | 'order' | 'itemSort'>>) {
   update((d) => ({ ...d, lists: d.lists.map((l) => (l.id === id ? { ...l, ...patch, updatedAt: Date.now() } : l)) }), 'lists', [id]);
 }
 
@@ -216,7 +223,7 @@ export function addTodo(listId: string, fields: Partial<Omit<Todo, 'id' | 'listI
     done: false,
     createdAt: now,
     updatedAt: now,
-    order: mine.length ? Math.min(...mine.map((x) => x.order)) - 1 : 0,
+    order: !mine.length ? 0 : data.settings.newItemsAt === 'bottom' ? Math.max(...mine.map((x) => x.order)) + 1 : Math.min(...mine.map((x) => x.order)) - 1,
     ...fields,
     title: fields.title.trim(),
     dirty: isHa(listId) ? true : undefined,
@@ -315,4 +322,61 @@ export function setSettings(patch: Partial<Settings>) {
 
 export function setHa(patch: Partial<HaConfig>) {
   update((d) => ({ ...d, ha: { ...d.ha, ...patch } }), 'settings');
+}
+
+// ---------- this phone's own arranging (never sent to Home Assistant or other phones) ----------
+
+const ownPatch = (ids: string[], patch: Partial<TodoList>) =>
+  update((d) => ({ ...d, lists: d.lists.map((l) => (ids.includes(l.id) ? { ...l, ...patch } : l)) }), 'settings');
+
+export const setPinned = (ids: string[], pinned: boolean) => ownPatch(ids, { pinned: pinned || undefined });
+/** Archiving also unpins (like Google Keep); the list still syncs, it's just out of the way. */
+export const setArchived = (ids: string[], archived: boolean) => ownPatch(ids, archived ? { archived: true, pinned: undefined } : { archived: undefined });
+export const setColour = (ids: string[], colour: number) => ownPatch(ids, { colour });
+
+/** Your own order of notes: the ids in the order you arranged them (the rest keep theirs, after). */
+export function arrangeLists(ids: string[]) {
+  const at = new Map(ids.map((id, i) => [id, i]));
+  update((d) => {
+    const rest = d.lists.filter((l) => !at.has(l.id)).sort((a, b) => a.order - b.order);
+    const restAt = new Map(rest.map((l, i) => [l.id, ids.length + i]));
+    return { ...d, lists: d.lists.map((l) => ({ ...l, order: at.get(l.id) ?? restAt.get(l.id) ?? l.order })) };
+  }, 'settings');
+}
+
+/** Your own order of to-dos in a list. Kept on this phone (Home Assistant's API can't reorder). */
+export function arrangeTodos(listId: string, ids: string[]) {
+  const at = new Map(ids.map((id, i) => [id, i]));
+  update((d) => ({ ...d, todos: d.todos.map((t) => (t.listId === listId && at.has(t.id) ? { ...t, order: at.get(t.id)! } : t)) }), 'settings');
+}
+
+/** When a list's soonest open to-do is due ("9999" when nothing is). */
+export function soonestDue(listId: string, d: Data = data): string {
+  let best = '9999';
+  for (const t of d.todos) if (t.listId === listId && !t.deleted && !t.done && t.due && t.due < best) best = t.due;
+  return best;
+}
+
+/** Notes in the order Lists and Shopping show them: pinned first, then by the chosen sort. */
+export function sortLists(lists: TodoList[], d: Data = data): TodoList[] {
+  const s = d.settings.listSort;
+  const name = (l: TodoList) => l.name.toLocaleLowerCase();
+  const changed = (l: TodoList) => Math.max(l.updatedAt, ...d.todos.filter((t) => t.listId === l.id).map((t) => t.updatedAt));
+  const by = (a: TodoList, b: TodoList): number => {
+    switch (s) {
+      case 'az':
+        return name(a).localeCompare(name(b));
+      case 'za':
+        return name(b).localeCompare(name(a));
+      case 'due':
+        return soonestDue(a.id, d).localeCompare(soonestDue(b.id, d)) || name(a).localeCompare(name(b));
+      case 'count':
+        return openCount(b.id, d) - openCount(a.id, d) || name(a).localeCompare(name(b));
+      case 'recent':
+        return changed(b) - changed(a);
+      default:
+        return a.order - b.order || a.createdAt - b.createdAt;
+    }
+  };
+  return [...lists].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || by(a, b));
 }

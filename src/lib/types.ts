@@ -24,6 +24,12 @@ export interface TodoList {
   deleted?: boolean;
   /** This list came from another phone's Home Assistant (that phone keeps it in step with Home Assistant). */
   viaPeer?: string;
+  /** Pinned to the top of Lists or Shopping. This phone only. */
+  pinned?: boolean;
+  /** Tucked away in the Archive (still synced). This phone only. */
+  archived?: boolean;
+  /** Inside the list: by due date (the default) or your own order. This phone only. */
+  itemSort?: 'due' | 'custom';
 }
 
 export interface Todo {
@@ -58,6 +64,7 @@ export interface Todo {
 }
 
 export type Look = 'sticky' | 'planner';
+export type ListSort = 'custom' | 'az' | 'za' | 'due' | 'count' | 'recent';
 export type DarkMode = 'system' | 'light' | 'dark';
 export type TextSize = 'normal' | 'large' | 'larger' | 'largest';
 
@@ -101,6 +108,14 @@ export interface Settings {
   backupNudgeAt: number;
   /** Shows the Shopping tab even with no shopping list yet. */
   shoppingTab: boolean;
+  /** How the notes are ordered on Lists and Shopping (pinned ones always first). */
+  listSort: ListSort;
+  /** Two columns of notes, or one wide column. */
+  listView: 'grid' | 'list';
+  /** Where a new to-do goes in a list. */
+  newItemsAt: 'top' | 'bottom';
+  /** Ticked to-dos drop into a "done" fold at the bottom (or stay where they are, crossed out). */
+  tickedToBottom: boolean;
 }
 
 export interface HaConfig {

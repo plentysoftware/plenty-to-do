@@ -234,7 +234,11 @@ export async function syncList(t: Transport, entity: HaEntity, d: Data, now = Da
     const u = paired.get(x.id);
     if (u) here.set(u, { ...x, haUid: u });
   }
-  const order = Math.min(0, ...mine.map((x) => x.order));
+  // New ones from Home Assistant keep Home Assistant's order, above what's already here
+  // (the first time, the whole list comes in just as it is there).
+  const fresh = items.filter((h) => !here.has(h.uid)).length;
+  const live = mine.filter((x) => !x.deleted);
+  const order = live.length ? Math.min(...live.map((x) => x.order)) - fresh : 0;
   let n = 0;
   for (const h of items) {
     const x = here.get(h.uid);
@@ -253,7 +257,7 @@ export async function syncList(t: Transport, entity: HaEntity, d: Data, now = Da
         by: 'Home Assistant',
         createdAt: now,
         updatedAt: now,
-        order: order - ++n,
+        order: order + n++,
       };
       changes.push({ kind: 'add', todo: t2 });
       continue;

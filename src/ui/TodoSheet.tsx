@@ -16,7 +16,7 @@ const sameRemind = (a: Remind, b: Remind) => JSON.stringify(a) === JSON.stringif
 /** New to-do, or editing one: words, when, remind me, repeat, which list, notes. */
 export function TodoSheet({ todo, title: startTitle, listId, defaultDue, onClose }: { todo?: Todo; title?: string; listId: string; defaultDue?: string; onClose: () => void }) {
   const d = useData();
-  const lists = liveLists(d);
+  const lists = liveLists(d).filter((l) => !l.archived || l.id === (todo?.listId ?? listId));
   const [title, setTitle] = useState(todo?.title ?? startTitle ?? '');
   const [bad, setBad] = useState(false);
   const [list, setList] = useState(todo?.listId ?? listId);

@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img alt="Beta 0.2.0" src="https://img.shields.io/badge/status-beta%200.2.0-F5C842">
+  <img alt="Beta 0.3.0" src="https://img.shields.io/badge/status-beta%200.3.0-F5C842">
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-2A2823">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-2A2823">
   <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
@@ -44,6 +44,8 @@
 | Shopping | A shopping list | Today |
 | <img src="docs/screenshots/7-planner.png" width="240" alt="The Planner look"> | <img src="docs/screenshots/8-dark.png" width="240" alt="Dark mode, true black"> | <img src="docs/screenshots/9-backups.png" width="240" alt="Backups to Documents, a cloud folder or Nextcloud"> |
 | The Planner look | Dark mode | Backups |
+| <img src="docs/screenshots/10-arrange.png" width="240" alt="Hold a note to arrange or select several"> | <img src="docs/screenshots/11-sort.png" width="240" alt="Sort and view: your own order, A to Z, due date and more"> | |
+| Hold to arrange | Sort and view | |
 
 <sub>Screenshots with made-up lists.</sub>
 
@@ -65,8 +67,11 @@ An iPhone and iPad version will follow once the Android one is settled.
 - **Two looks.** *Sticky notes* (the default: bright notes on a clean board) or *Planner* (calm cards in plum and lavender). Pick in setup, change any time.
 - **Your colours.** Change the note colour and the top bar colour; the app icon follows. Light, dark or the same as the phone, with true black on by default.
 - **Due dates, reminders and repeats.** Today, tomorrow, this weekend or any day, with a time if you like. Reminders work with the app closed and no internet: at the time, a while before, or at a set time of your choosing (on the day or the day before), with Done and "In 1 hour" right on the notification. Repeating to-dos come back on their next day when ticked.
-- **Today.** What's overdue, what's on today and the week ahead, across every list. And search.
-- **Shopping.** Mark a list as a shopping list (or sync Home Assistant's) and a Shopping tab appears, with your shopping lists as notes: plain tick-off lists. Type `milk, bread, eggs` to add three at once.
+- **Notes your way.** Pin a note to keep it at the top. Sort by your own order, A to Z (or Z to A), due date, most to do or recently changed; grid or list. Hold a note and they jiggle: drag one where you want it, or tap several to pin, recolour, archive or delete them together.
+- **Archive.** Put a list out of the way without losing it. It keeps syncing and its reminders still go off.
+- **Your own order of to-dos.** A list can go by due date or your order: hold a to-do to move it.
+- **Today.** What's overdue, what's on today and the week ahead, across every list. And search, with filters (overdue, has a date, reminder, repeats, shopping, Home Assistant, done).
+- **Shopping.** Mark a list as a shopping list (or sync Home Assistant's) and a Shopping tab appears, with your shopping lists as notes (even just one): plain tick-off lists, kept in your own order. Shopping lists only show there, never twice. Type `milk, bread, eggs` to add three at once.
 - **Settings you can search.** Type "dark", "backup" or "token" in the Settings bar.
 - **Local first.** Everything is on your phone and works with no signal. Home Assistant and other phones are optional extras that keep in step when they can.
 

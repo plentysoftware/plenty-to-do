@@ -63,10 +63,11 @@ export function mergeSnapshot(d: Data, s: Snapshot): { data: Data; listIds: stri
       inc.source === 'ha' || inc.viaPeer
         ? { ...inc, source: 'local', viaPeer: inc.viaPeer ?? s.name, haFeatures: inc.haFeatures }
         : { ...inc };
-    if (!had) lists.set(inc.id, shaped);
+    // Pins, the archive and your own order are each phone's own.
+    if (!had) lists.set(inc.id, { ...shaped, pinned: undefined, archived: undefined, itemSort: undefined });
     else if (had.source === 'ha') {
       // Mine is Home Assistant's: keep it that way, take only a newer name (Home Assistant's wins anyway).
-    } else if (newer(inc, had, s.deviceId, d.deviceId)) lists.set(inc.id, { ...shaped, colour: had.colour, order: had.order });
+    } else if (newer(inc, had, s.deviceId, d.deviceId)) lists.set(inc.id, { ...shaped, colour: had.colour, order: had.order, pinned: had.pinned, archived: had.archived, itemSort: had.itemSort });
   }
   const haHere = (listId: string) => lists.get(listId)?.source === 'ha';
   const todos = new Map(d.todos.map((t) => [t.id, t]));

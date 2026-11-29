@@ -5,7 +5,7 @@ import { useHaStatus } from '../lib/ha';
 import { Native } from '../lib/native';
 import { POLICY_DATE, PRIVACY, TERMS } from '../lib/policy';
 import { askForNotifications, exactAllowed, notificationsAllowed, openExactSetting } from '../lib/reminders';
-import { emptyData, liveLists, load, LOOK_COLOURS, setSettings, update, useData } from '../lib/store';
+import { archivedLists, emptyData, liveLists, load, LOOK_COLOURS, setSettings, update, useData } from '../lib/store';
 import { ACCENTS, BARS, isHex } from '../lib/theme';
 import type { Data, Look } from '../lib/types';
 import { Banner, Confirm, Field, Icon, Info, Logo, NavRow, Sheet, showToast, SwitchRow, useBack } from './components';
@@ -13,7 +13,7 @@ import { DevicesScreen } from './Devices';
 import { HaConnect, HaSettings } from './HomeAssistant';
 import { ImportSheet } from './ImportSheet';
 import { ago } from './ListView';
-import { openSettings, pop, replaceTop, type SettingsPage } from './nav';
+import { openArchive, openSettings, pop, replaceTop, type SettingsPage } from './nav';
 
 /** Everything Settings can find: what it's called, other words people might search for, and where it is. */
 const INDEX: { label: string; words: string; page: SettingsPage; icon: string }[] = [
@@ -21,6 +21,8 @@ const INDEX: { label: string; words: string; page: SettingsPage; icon: string }[
   { label: 'Look and colours', words: 'look layout sticky notes planner colour color theme bar accent note icon app icon', page: 'look', icon: 'palette' },
   { label: 'Dark mode', words: 'dark light night black true black system theme', page: 'look', icon: 'palette' },
   { label: 'App icon', words: 'icon launcher home screen', page: 'look', icon: 'palette' },
+  { label: 'Lists and to-dos', words: 'lists to-dos todos new top bottom ticked done order sort grid list view notes pinned archive arrange', page: 'lists', icon: 'list' },
+  { label: 'Archive', words: 'archive archived hidden lists unarchive', page: 'lists', icon: 'archive' },
   { label: 'Notifications and reminders', words: 'notifications reminders alarms remind time 9 am day reminder', page: 'notifications', icon: 'bell' },
   { label: 'Home Assistant', words: 'home assistant ha sync token address away lists shopping list', page: 'ha', icon: 'home' },
   { label: 'Share with a device', words: 'share wifi wi-fi phone tablet qr code pair sync device', page: 'devices', icon: 'wifi' },
@@ -69,6 +71,7 @@ export function SettingsScreen() {
               <div className="card">
                 <NavRow icon="user" label="Your name" value={d.settings.name || 'Not set'} onClick={() => go('you')} />
                 <NavRow icon="palette" label="Look and colours" value={d.settings.look === 'planner' ? 'Planner' : 'Sticky notes'} onClick={() => go('look')} />
+                <NavRow icon="list" label="Lists and to-dos" onClick={() => go('lists')} />
                 <NavRow icon="bell" label="Notifications and reminders" onClick={() => go('notifications')} />
                 <NavRow icon="text" label="Accessibility" onClick={() => go('accessibility')} />
               </div>
@@ -109,6 +112,8 @@ export function SettingsPageView({ s }: { s: SettingsPage }) {
       return <LookPage />;
     case 'notifications':
       return <NotificationsPage />;
+    case 'lists':
+      return <ListsPage />;
     case 'ha':
       return <HaSettings onBack={pop} onChange={() => replaceTop({ p: 'settings', s: 'ha-link' })} />;
     case 'ha-link':
@@ -139,6 +144,47 @@ function Shell({ title, back = pop, children }: { title: string; back?: () => vo
         <div className="body">{children}</div>
       </main>
     </div>
+  );
+}
+
+function ListsPage() {
+  const d = useData();
+  const s = d.settings;
+  const archived = archivedLists(d).length;
+  return (
+    <Shell title="Lists and to-dos">
+      <h2 className="h2">New to-dos go</h2>
+      <div className="choices" role="group" aria-label="New to-dos go">
+        <button className="choice" aria-pressed={s.newItemsAt === 'top'} onClick={() => setSettings({ newItemsAt: 'top' })}>
+          At the top
+        </button>
+        <button className="choice" aria-pressed={s.newItemsAt === 'bottom'} onClick={() => setSettings({ newItemsAt: 'bottom' })}>
+          At the bottom
+        </button>
+      </div>
+      <span className="tiny muted">For lists in your own order and shopping lists. Lists by due date put them by their date.</span>
+      <div className="card">
+        <SwitchRow
+          label="Move ticked to-dos to the bottom"
+          sub={s.tickedToBottom ? 'They fold away under “done”.' : 'In lists in your own order, they stay where they are, crossed out.'}
+          checked={s.tickedToBottom}
+          onChange={(v) => setSettings({ tickedToBottom: v })}
+        />
+      </div>
+      <h2 className="h2">Notes on Lists and Shopping</h2>
+      <div className="choices" role="group" aria-label="Notes view">
+        <button className="choice" aria-pressed={s.listView === 'grid'} onClick={() => setSettings({ listView: 'grid' })}>
+          <Icon name="grid" size={15} /> Grid
+        </button>
+        <button className="choice" aria-pressed={s.listView === 'list'} onClick={() => setSettings({ listView: 'list' })}>
+          <Icon name="rows" size={15} /> List
+        </button>
+      </div>
+      <span className="tiny muted">Sort them with the button beside search. Hold a note to move it, or to pick several to pin, colour or archive.</span>
+      <div className="card">
+        <NavRow icon="archive" label="Archive" value={archived ? `${archived} archived` : 'Nothing archived'} onClick={openArchive} />
+      </div>
+    </Shell>
   );
 }
 

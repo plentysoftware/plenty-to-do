@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { bucket, todayKey } from '../lib/dates';
 import { syncNow, useHaStatus } from '../lib/ha';
-import { addTodo, clearDone, deleteList, editList, liveTodos, NOTE_COLOURS, restoreTodos, setHa, useData } from '../lib/store';
+import { addTodo, arrangeTodos, clearDone, deleteList, editList, liveTodos, NOTE_COLOURS, restoreTodos, setArchived, setHa, setPinned, useData } from '../lib/store';
 import type { Data, Todo, TodoList } from '../lib/types';
-import { Banner, Confirm, Icon, Sheet, showToast, SwitchRow } from './components';
+import { Banner, Confirm, Icon, Sheet, showToast, SwitchRow, useBack } from './components';
+import { useArrange } from './arrange';
 import { TodoRow } from './TodoRow';
 import { TodoSheet } from './TodoSheet';
 
@@ -26,6 +27,7 @@ export function whereWords(l: TodoList, d: Data, okAt?: number): { icon: string;
   return { icon: 'phone', text: 'On this phone' };
 }
 
+const byOwn = (a: Todo, b: Todo) => a.order - b.order || a.createdAt - b.createdAt;
 const sortTodos = (a: Todo, b: Todo) => (a.due ?? '9999').localeCompare(b.due ?? '9999') || a.order - b.order || a.createdAt - b.createdAt;
 
 export function ListView({ listId, onBack }: { listId: string; onBack?: () => void }) {
@@ -36,7 +38,32 @@ export function ListView({ listId, onBack }: { listId: string; onBack?: () => vo
   const [open, setOpen] = useState<Todo | 'new'>();
   const [menu, setMenu] = useState(false);
   const [showDone, setShowDone] = useState(false);
+  const [arranging, setArranging] = useState(false);
+  useBack(arranging ? () => setArranging(false) : undefined);
   const todos = useMemo(() => liveTodos(d, listId), [d, listId]);
+  const l0 = d.lists.find((x) => x.id === listId && !x.deleted);
+  // To-do lists go by due date unless you've put them in your own order; shopping lists are
+  // always in your own order (the aisle you walk).
+  const own = !!l0 && (l0.kind === 'shopping' || l0.itemSort === 'custom');
+  const inline = !d.settings.tickedToBottom;
+  const openTodos = todos.filter((t) => !t.done).sort(own ? byOwn : sortTodos);
+  const rows = inline ? todos.filter((t) => !t.done || own).sort(own ? byOwn : sortTodos) : openTodos;
+  const a = useArrange({
+    ids: (own ? rows : openTodos).map((t) => t.id),
+    arranging,
+    onHold: () => {
+      if (!own && l0) {
+        // Holding a to-do means you want to move it: the list switches to your own order,
+        // keeping whatever order it's in now.
+        arrangeTodos(listId, openTodos.map((t) => t.id));
+        editList(listId, { itemSort: 'custom' });
+        showToast('Now in your own order. Drag to-dos to move them.', { label: 'Undo', run: () => (editList(listId, { itemSort: 'due' }), setArranging(false)) });
+      }
+      setArranging(true);
+    },
+    onTap: () => {},
+    onCommit: (ids) => arrangeTodos(listId, ids),
+  });
   if (!l) {
     return (
       <div className="page">
@@ -47,8 +74,10 @@ export function ListView({ listId, onBack }: { listId: string; onBack?: () => vo
   }
   const shopping = l.kind === 'shopping';
   const where = whereWords(l, d, ha.okAt);
-  const openTodos = todos.filter((t) => !t.done).sort(sortTodos);
-  const done = todos.filter((t) => t.done).sort((a, b) => (b.doneAt ?? 0) - (a.doneAt ?? 0));
+  // Ticked ones fold away at the bottom, unless Settings → Lists and to-dos keeps them in place.
+  const done = inline && own ? [] : todos.filter((t) => t.done).sort((x, y) => (y.doneAt ?? 0) - (x.doneAt ?? 0));
+  const byId = new Map(todos.map((t) => [t.id, t]));
+  const ordered = arranging ? a.order.map((id) => byId.get(id)).filter((t): t is Todo => !!t) : own ? rows : openTodos;
   const add = () => {
     const words = text.trim();
     if (!words) return;
@@ -58,8 +87,8 @@ export function ListView({ listId, onBack }: { listId: string; onBack?: () => vo
     setText('');
   };
 
-  const sections: { key: string; title: string; items: Todo[] }[] = shopping
-    ? [{ key: 'all', title: '', items: openTodos }]
+  const sections: { key: string; title: string; items: Todo[] }[] = own
+    ? [{ key: 'all', title: '', items: ordered }]
     : [
         { key: 'overdue', title: 'Overdue', items: openTodos.filter((t) => bucket(t.due) === 'overdue') },
         { key: 'today', title: 'Today', items: openTodos.filter((t) => bucket(t.due) === 'today') },
@@ -70,12 +99,18 @@ export function ListView({ listId, onBack }: { listId: string; onBack?: () => vo
   return (
     <div className="page">
       <Banner
-        title={l.name}
-        back={onBack}
+        title={arranging ? `Arrange ${l.name}` : l.name}
+        back={arranging ? undefined : onBack}
         actions={
-          <button className="ibtn" aria-label={`${l.name} options`} onClick={() => setMenu(true)}>
-            <Icon name="more" size={20} />
-          </button>
+          arranging ? (
+            <button className="btn small" onClick={() => setArranging(false)}>
+              Done
+            </button>
+          ) : (
+            <button className="ibtn" aria-label={`${l.name} options`} onClick={() => setMenu(true)}>
+              <Icon name="more" size={20} />
+            </button>
+          )
         }
       />
       <main className="scroll">
@@ -100,26 +135,48 @@ export function ListView({ listId, onBack }: { listId: string; onBack?: () => vo
             <Icon name={where.icon} size={15} />
             {where.text}
           </span>
-          {!openTodos.length && !done.length && (
+          {!todos.length && (
             <div className="empty">
               <Icon name={shopping ? 'cart' : 'note'} size={40} />
               <span>{shopping ? 'Nothing on the list. Type above to add something.' : 'Nothing to do yet. Type above to add your first to-do.'}</span>
             </div>
           )}
-          {!openTodos.length && done.length > 0 && <div className="empty">All done. Nice work.</div>}
+          {!openTodos.length && todos.length > 0 && <div className="empty">All done. Nice work.</div>}
+          {arranging && <span className="small muted">Drag a to-do, or use its arrows. Tap Done when it's right.</span>}
           {sections
             .filter((s) => s.items.length)
             .map((s) => (
               <section key={s.key} style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 {s.title && <h2 className="h2" style={s.key === 'overdue' ? { color: 'var(--due)' } : undefined}>{s.title}</h2>}
-                <div className={shopping ? 'card shop' : 'card'}>
-                  {s.items.map((t) => (
-                    <TodoRow key={t.id} t={t} onOpen={setOpen} simple={shopping} />
+                <div className={`${shopping ? 'card shop' : 'card'}${arranging ? ' arranging-rows' : ''}`} role="list">
+                  {s.items.map((t, i) => (
+                    <div key={t.id} role="listitem" className={a.dragging === t.id ? 'arrange-row dragging' : 'arrange-row'} {...a.props(t.id)}>
+                      <TodoRow
+                        t={t}
+                        onOpen={arranging ? () => {} : setOpen}
+                        simple={shopping}
+                        tail={
+                          arranging ? (
+                            <span className="row-moves" data-no-arrange>
+                              <button className="move" aria-label={`Move ${t.title} up`} disabled={i === 0} onClick={() => a.move(t.id, -1)}>
+                                <Icon name="up" size={18} />
+                              </button>
+                              <button className="move" aria-label={`Move ${t.title} down`} disabled={i === s.items.length - 1} onClick={() => a.move(t.id, 1)}>
+                                <Icon name="down" size={18} />
+                              </button>
+                              <span className="grip" aria-hidden="true">
+                                <Icon name="grip" size={20} />
+                              </span>
+                            </span>
+                          ) : undefined
+                        }
+                      />
+                    </div>
                   ))}
                 </div>
               </section>
             ))}
-          {done.length > 0 && (
+          {done.length > 0 && !arranging && (
             <section style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
               <button className="btn white" style={{ justifyContent: 'space-between' }} onClick={() => setShowDone(!showDone)} aria-expanded={showDone}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
@@ -211,8 +268,33 @@ function ListMenu({ l, onClose, onGone }: { l: TodoList; onClose: () => void; on
         </div>
       </div>
       <div className="card">
-        <SwitchRow label="Shopping list" sub="Shows in the Shopping tab, as a plain tick-off list." checked={l.kind === 'shopping'} onChange={(v) => editList(l.id, { kind: v ? 'shopping' : 'todo' })} />
+        <SwitchRow
+          label="Shopping list"
+          sub="Shows in the Shopping tab, as a plain tick-off list."
+          checked={l.kind === 'shopping'}
+          onChange={(v) => {
+            editList(l.id, { kind: v ? 'shopping' : 'todo' });
+            showToast(v ? 'Moved to Shopping' : 'Moved to Lists');
+          }}
+        />
+        <SwitchRow label="Pinned" sub="Pinned notes stay at the top." checked={!!l.pinned} onChange={(v) => setPinned([l.id], v)} />
       </div>
+      {l.kind !== 'shopping' && (
+        <div className="field">
+          <span className="small muted t-strong" id="order-label">
+            To-dos in order of
+          </span>
+          <div className="choices" role="group" aria-labelledby="order-label">
+            <button className="choice" aria-pressed={l.itemSort !== 'custom'} onClick={() => editList(l.id, { itemSort: 'due' })}>
+              <Icon name="cal" size={15} /> Due date
+            </button>
+            <button className="choice" aria-pressed={l.itemSort === 'custom'} onClick={() => editList(l.id, { itemSort: 'custom' })}>
+              <Icon name="move" size={15} /> Your own order
+            </button>
+          </div>
+          <span className="tiny muted">Hold a to-do to move it.</span>
+        </div>
+      )}
       <div className="btn-col">
         {doneCount > 0 && (
           <button
@@ -226,6 +308,17 @@ function ListMenu({ l, onClose, onGone }: { l: TodoList; onClose: () => void; on
             <Icon name="check" size={18} /> Clear {doneCount} done
           </button>
         )}
+        <button
+          className="btn white"
+          onClick={() => {
+            setArchived([l.id], !l.archived);
+            showToast(l.archived ? `${l.name} is back` : `Archived ${l.name}`, l.archived ? undefined : { label: 'Undo', run: () => setArchived([l.id], false) });
+            onClose();
+            if (!l.archived) onGone?.();
+          }}
+        >
+          <Icon name="archive" size={18} /> {l.archived ? 'Unarchive list' : 'Archive list'}
+        </button>
         <button className="btn danger" onClick={() => setSure(true)}>
           <Icon name="trash" size={18} /> {isHa ? 'Stop syncing this list' : 'Delete list'}
         </button>

@@ -126,6 +126,7 @@ describe('lists and to-dos', () => {
     addList('Groceries', 'shopping');
     render();
     click('Shopping');
+    click(/Groceries/);
     const quick = el.querySelector<HTMLInputElement>('#quick-add')!;
     type(quick, 'milk, bread, eggs');
     act(() => quick.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })));
@@ -159,12 +160,13 @@ describe('lists and to-dos', () => {
 });
 
 describe('0.2.0', () => {
-  it('several shopping lists show as notes, one opens straight in, and lists have no Change button', () => {
+  it('shopping lists show as notes (even one), and lists have no Change button', () => {
     load(ready());
     addList('Groceries', 'shopping');
     render();
     click('Shopping');
-    expect(el.querySelector('#quick-add')).toBeTruthy();
+    expect(el.querySelector('#quick-add')).toBeFalsy();
+    expect(el.querySelectorAll('.note').length).toBe(1);
     addList('Hardware', 'shopping');
     act(() => goTab('lists'));
     click('Shopping');

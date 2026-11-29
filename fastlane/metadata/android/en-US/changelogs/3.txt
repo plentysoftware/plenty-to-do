@@ -1,0 +1,1 @@
+0.3.0: shopping lists only in Shopping (as notes, even one), pins, a sort button (your own order, A to Z, due date and more), hold a note to arrange them or select several, an archive, grid or list view, your own order of to-dos, search filters on Today, and no more "From Home Assistant" under every to-do.

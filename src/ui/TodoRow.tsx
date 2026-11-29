@@ -6,7 +6,7 @@ import type { Todo } from '../lib/types';
 import { Icon, showToast } from './components';
 
 /** One to-do: the tick, its words, and a line of when / repeats / reminder / who added it. */
-export function TodoRow({ t, onOpen, showList, simple }: { t: Todo; onOpen: (t: Todo) => void; showList?: boolean; simple?: boolean }) {
+export function TodoRow({ t, onOpen, showList, simple, tail }: { t: Todo; onOpen: (t: Todo) => void; showList?: boolean; simple?: boolean; tail?: React.ReactNode }) {
   const d = useData();
   const [pop, setPop] = useState(false);
   const late = t.due && !t.done ? bucket(t.due) : undefined;
@@ -41,11 +41,12 @@ export function TodoRow({ t, onOpen, showList, simple }: { t: Todo; onOpen: (t: 
         {list.name}
       </span>,
     );
-  if (t.by && !simple)
+  // Home Assistant lists already say where they live, so only a person who added it is named.
+  if (t.by && t.by !== 'Home Assistant' && !simple)
     meta.push(
       <span key="by">
         <Icon name="user" size={13} />
-        {t.by === 'Home Assistant' ? 'From Home Assistant' : `Added by ${t.by}`}
+        Added by {t.by}
       </span>,
     );
   if (t.notes && !simple)
@@ -57,13 +58,14 @@ export function TodoRow({ t, onOpen, showList, simple }: { t: Todo; onOpen: (t: 
     );
   return (
     <div className={t.done ? 'todo done' : 'todo'}>
-      <button className={`tick${t.done ? ' on' : ''}${pop ? ' pop' : ''}`} aria-label={t.done ? `Untick ${t.title}` : `Tick off ${t.title}`} aria-pressed={t.done} onClick={tick}>
+      <button data-no-arrange className={`tick${t.done ? ' on' : ''}${pop ? ' pop' : ''}`} aria-label={t.done ? `Untick ${t.title}` : `Tick off ${t.title}`} aria-pressed={t.done} onClick={tick}>
         {t.done && <Icon name="check" size={16} stroke={2.8} />}
       </button>
       <button className="todo-main" onClick={() => onOpen(t)}>
         <span className="todo-title">{t.title}</span>
         {meta.length > 0 && <span className="meta">{meta}</span>}
       </button>
+      {tail}
     </div>
   );
 }
