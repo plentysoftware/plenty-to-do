@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1 (beta)
+
+**Notifications**
+- Two switches in Settings → Notifications and reminders (and Home Assistant): "When someone changes a list" and "When a new list turns up". Both start on.
+- One notification per list that updates quietly instead of buzzing again: "2 new, 1 ticked on Shopping list". It counts new, ticked, changed and taken-off to-dos, and only things someone else did.
+- Opening the app clears them.
+- A new list in Home Assistant gets its own notification ("New list: Garage").
+- Tapping a notification opens that list, in Lists or Shopping. A list that's only just turned up opens as soon as it comes in. Reminders open their list the same way.
+- Android's own notification settings show the two kinds separately, so each can have its own sound.
+
 ## 0.3.0 (beta)
 
 **Lists and Shopping**

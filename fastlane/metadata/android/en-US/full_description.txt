@@ -29,7 +29,7 @@
 <li>Link Home Assistant and its to-do lists show up in the app. Add, tick, edit or remove on either side and it turns up on the other.</li>
 <li>Sync all lists is on by default, so a new list you make in Home Assistant appears by itself. Or pick just some.</li>
 <li>Due dates and notes go both ways. Reminders and repeats stay on each phone.</li>
-<li>Home and away addresses. A notification when someone else adds something while the app is closed.</li>
+<li>Home and away addresses. While the app is closed, one quiet notification per list when someone changes it, and one when a new list turns up. Tap it to open that list.</li>
 <li>The token is sealed in Android's key store and only sent to your own Home Assistant.</li>
 </ul>
 

@@ -1,0 +1,1 @@
+0.3.1: two notification switches (someone changed a list, a new list turned up), one quiet notification per list instead of a new buzz each time ("2 new, 1 ticked on Shopping list"), and tapping a notification opens that list.

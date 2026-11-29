@@ -10,7 +10,7 @@ import { ACCENTS, BARS, isHex } from '../lib/theme';
 import type { Data, Look } from '../lib/types';
 import { Banner, Confirm, Field, Icon, Info, Logo, NavRow, Sheet, showToast, SwitchRow, useBack } from './components';
 import { DevicesScreen } from './Devices';
-import { HaConnect, HaSettings } from './HomeAssistant';
+import { HaConnect, HaSettings, NotifySwitches } from './HomeAssistant';
 import { ImportSheet } from './ImportSheet';
 import { ago } from './ListView';
 import { openArchive, openSettings, pop, replaceTop, type SettingsPage } from './nav';
@@ -23,7 +23,7 @@ const INDEX: { label: string; words: string; page: SettingsPage; icon: string }[
   { label: 'App icon', words: 'icon launcher home screen', page: 'look', icon: 'palette' },
   { label: 'Lists and to-dos', words: 'lists to-dos todos new top bottom ticked done order sort grid list view notes pinned archive arrange', page: 'lists', icon: 'list' },
   { label: 'Archive', words: 'archive archived hidden lists unarchive', page: 'lists', icon: 'archive' },
-  { label: 'Notifications and reminders', words: 'notifications reminders alarms remind time 9 am day reminder', page: 'notifications', icon: 'bell' },
+  { label: 'Notifications and reminders', words: 'notifications reminders alarms remind time 9 am day reminder someone changes changed new list tell me', page: 'notifications', icon: 'bell' },
   { label: 'Home Assistant', words: 'home assistant ha sync token address away lists shopping list', page: 'ha', icon: 'home' },
   { label: 'Share with a device', words: 'share wifi wi-fi phone tablet qr code pair sync device', page: 'devices', icon: 'wifi' },
   { label: 'Backups', words: 'backup backups restore documents folder cloud google drive onedrive dropbox nextcloud webdav', page: 'data', icon: 'box' },
@@ -435,16 +435,15 @@ function NotificationsPage() {
           </span>
           <input type="time" className="input" style={{ width: '7.5rem' }} value={s.dayReminderTime} aria-label="Reminder time for a day" onChange={(e) => e.target.value && setSettings({ dayReminderTime: e.target.value })} />
         </label>
-        <SwitchRow
-          label="Tell me when someone adds to a list"
-          sub="From Home Assistant, while the app is closed."
-          checked={s.notifyOthers}
-          onChange={(v) => {
-            setSettings({ notifyOthers: v });
-            if (v) void askForNotifications().then(setAllowed);
-          }}
-        />
       </div>
+      {d.ha.enabled && (
+        <>
+          <h2 className="h2">Tell me, from Home Assistant</h2>
+          <div className="card">
+            <NotifySwitches after={setAllowed} />
+          </div>
+        </>
+      )}
       {exact === false && (
         <div className="info-box" style={{ flexDirection: 'column' }}>
           <span>Android may hold reminders back a few minutes to save battery. Allow “Alarms and reminders” for Plenty To Do to have them right on time.</span>

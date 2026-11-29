@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img alt="Beta 0.3.0" src="https://img.shields.io/badge/status-beta%200.3.0-F5C842">
+  <img alt="Beta 0.3.1" src="https://img.shields.io/badge/status-beta%200.3.1-F5C842">
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-2A2823">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-2A2823">
   <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
@@ -83,7 +83,7 @@ Link Home Assistant and its to-do lists (Local To-do, Shopping List, and any oth
 - Due dates (and times) and notes go both ways, where the Home Assistant list can keep them.
 - Reminders and repeats are kept on each phone. Tick a repeating to-do and Home Assistant just sees its date move on.
 - A home address and an optional away address (Nabu Casa, a Cloudflare tunnel, Tailscale…). It tries home first.
-- With the app closed, it checks about every 15 minutes and tells you when someone else adds something ("New on House: Mow the lawn").
+- With the app closed, it checks about every 15 minutes and tells you when someone else changes a list, in one notification per list that updates quietly ("2 new, 1 ticked on Shopping list"), and when a new list turns up. Each can be turned off, and tapping one opens that list.
 - It uses a long-lived access token (your name in Home Assistant → Security → Long-lived access tokens). The token is sealed in Android's key store, never put in backups, and only sent to the addresses you typed. Plain http is only allowed to addresses on your home network or Tailscale.
 
 ## Sharing between phones

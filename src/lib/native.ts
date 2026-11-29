@@ -19,6 +19,10 @@ export interface PlentyNative {
   haRequest(o: { method: 'GET' | 'POST'; path: string; body?: string; token?: string; home?: string; away?: string }): Promise<HaAnswer>;
   /** What the background check needs (lists to watch, what this phone has already seen). */
   bgConfig(o: { json: string }): Promise<void>;
+  /** Where a tapped notification asked to go ("list:<id>" or "page:<settings page>"), once. */
+  takeOpen(): Promise<{ open?: string }>;
+  /** The app's on screen: the "someone changed a list" notifications have done their job. */
+  bgSeen(): Promise<void>;
   /** This phone's address on the Wi-Fi (none when it isn't on Wi-Fi). */
   lanInfo(): Promise<{ ip?: string }>;
   lanDial(o: { host: string; port: number; timeoutMs?: number }): Promise<{ id: string }>;
@@ -80,6 +84,10 @@ const web: PlentyNative = {
     throw last instanceof Error ? last : new Error("Couldn't reach Home Assistant.");
   },
   async bgConfig() {},
+  async takeOpen() {
+    return {};
+  },
+  async bgSeen() {},
   async lanInfo() {
     return {};
   },

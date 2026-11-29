@@ -32,7 +32,8 @@ export const DEFAULT_SETTINGS: Settings = {
   longerMessages: false,
   dayReminderTime: '09:00',
   reminders: true,
-  notifyOthers: true,
+  notifyChanges: true,
+  notifyNewLists: true,
   autoBackup: true,
   backupsKept: 5,
   backupNudgeAt: 0,
@@ -104,7 +105,7 @@ export function tidy(raw: unknown): Data {
     agreedAt: typeof d.agreedAt === 'number' ? d.agreedAt : undefined,
     lists,
     todos,
-    settings: { ...DEFAULT_SETTINGS, ...d.settings },
+    settings: settingsFrom(d.settings),
     ha: { ...DEFAULT_HA, ...d.ha, picked: Array.isArray(d.ha?.picked) ? d.ha!.picked.filter((x) => typeof x === 'string') : [] },
     haLists: d.haLists && typeof d.haLists === 'object' ? d.haLists : {},
     peers: Array.isArray(d.peers) ? d.peers.filter((p) => p && typeof p.id === 'string' && typeof p.key === 'string') : [],
@@ -144,6 +145,14 @@ export function setSaver(fn: (d: Data) => void) {
 }
 
 /** Replaces everything (loading the file, a restore). */
+/** Saved settings over the defaults. 0.3.0's one "tell me" switch becomes both of 0.3.1's. */
+function settingsFrom(saved: Partial<Settings> & { notifyOthers?: boolean } = {}): Settings {
+  const { notifyOthers, ...rest } = saved;
+  const s = { ...DEFAULT_SETTINGS, ...rest };
+  if (notifyOthers === false && saved.notifyChanges === undefined) s.notifyChanges = false;
+  return s;
+}
+
 export function load(d: Data, save = false) {
   data = d;
   listeners.forEach((fn) => fn());

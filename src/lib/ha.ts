@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { Native } from './native';
-import { applyRound, dueToHa, HaError, syncRound, type HaEntity, type HaItem, type ItemFields, type Transport } from './haSync';
+import { applyRound, dueToHa, FEATURE, HaError, syncRound, type HaEntity, type HaItem, type ItemFields, type Transport } from './haSync';
 import { getData, onChange, setHa, uid, update } from './store';
 import type { HaStatus } from './types';
 
@@ -184,13 +184,36 @@ export function syncNow(manual = false): Promise<void> {
   return running;
 }
 
-/** What the background job needs: which lists, and the items this phone already knows about. */
-async function tellBackground() {
-  const d = getData();
+/**
+ * What the background check needs: the lists, each item as this phone has it now (so it only
+ * tells you about changes made since), and every list Home Assistant has (so a new one stands out).
+ * `at` changes with each sync: the check then measures from here rather than from what it last saw.
+ */
+export function backgroundConfig(d = getData(), entities = entitiesCache.map((e) => e.entityId), at = Date.now()) {
   const lists = d.lists
     .filter((l) => l.source === 'ha' && !l.deleted && l.entityId)
-    .map((l) => ({ entityId: l.entityId!, name: l.name, seen: Object.keys(d.haLists[l.entityId!]?.known ?? {}) }));
-  await Native.bgConfig({ json: JSON.stringify({ enabled: d.ha.enabled, notify: d.settings.notifyOthers, lists }) }).catch(() => undefined);
+    .map((l) => {
+      const f = l.haFeatures ?? 0;
+      const dueOk = !!(f & (FEATURE.DUE_DATE | FEATURE.DUE_DATETIME));
+      const notesOk = !!(f & FEATURE.DESCRIPTION);
+      const items: Record<string, string> = {};
+      for (const t of d.todos) {
+        // Something changed here but not sent yet isn't someone else's change.
+        if (t.listId !== l.id || t.deleted || !t.haUid || t.dirty) continue;
+        items[t.haUid] = bgPrint(t.done ? 'completed' : 'needs_action', t.title, dueOk ? t.due : undefined, notesOk ? t.notes : undefined);
+      }
+      return { entityId: l.entityId!, id: l.id, name: l.name, kind: l.kind, dueOk, notesOk, items };
+    });
+  return { enabled: d.ha.enabled, changes: d.settings.notifyChanges, newLists: d.settings.notifyNewLists, syncAll: d.ha.syncAll, at, entities, lists };
+}
+
+/** How the background check compares an item (HaCheckWorker.print does the same in Java). */
+export function bgPrint(status: string, title: string, due?: string, notes?: string): string {
+  return [status, title.replace(/\s+/g, ' ').trim(), (due ?? '').slice(0, 10), (notes ?? '').replace(/\s+/g, ' ').trim()].join('\u0001');
+}
+
+async function tellBackground() {
+  await Native.bgConfig({ json: JSON.stringify(backgroundConfig()) }).catch(() => undefined);
 }
 
 function soon(ms: number) {

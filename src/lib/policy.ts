@@ -55,7 +55,7 @@ export const PRIVACY: Section[] = [
     title: 'Permissions',
     lines: [
       'Each is asked for the first time it’s needed, and you can say no:',
-      'Notifications: reminders, and “someone added to a list”.',
+      'Notifications: reminders, “someone changed a list” and “a new list turned up”.',
       'Alarms and reminders (Android 12 and later): so reminders go off on time.',
       'Camera: only to scan another phone’s pairing code. Nothing is recorded or saved.',
       'Network: Home Assistant, Nextcloud and phones on your Wi-Fi.',

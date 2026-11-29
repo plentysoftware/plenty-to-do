@@ -27,7 +27,7 @@ export function HaConnect({ onDone, onBack, inSetup }: { onDone: () => void; onB
   const [found, setFound] = useState<{ version: string; entities: HaEntity[] }>();
   const [syncAll, setSyncAll] = useState(d.ha.syncAll);
   const [picked, setPicked] = useState<string[]>(d.ha.picked);
-  const [notify, setNotify] = useState(d.settings.notifyOthers);
+  const [notify, setNotify] = useState(d.settings.notifyChanges || d.settings.notifyNewLists);
   useEffect(() => {
     void Native.haHasToken().then((r) => setHasToken(r.has)).catch(() => undefined);
   }, []);
@@ -58,7 +58,7 @@ export function HaConnect({ onDone, onBack, inSetup }: { onDone: () => void; onB
   const finish = async () => {
     setBusy(true);
     if (notify) await askForNotifications();
-    setSettings({ notifyOthers: notify });
+    setSettings({ notifyChanges: notify, notifyNewLists: notify });
     await linkHa(home, away, undefined, syncAll, syncAll ? [] : picked);
     setBusy(false);
     showToast('Home Assistant linked');
@@ -103,7 +103,7 @@ export function HaConnect({ onDone, onBack, inSetup }: { onDone: () => void; onB
               {syncAll && found.entities.length > 0 && <span className="tiny muted">Turn off Sync all lists to pick just some.</span>}
             </section>
             <div className="card">
-              <SwitchRow label="Tell me when someone adds to a list" sub="A notification when something new turns up from Home Assistant." checked={notify} onChange={setNotify} />
+              <SwitchRow label="Tell me when someone changes a list" sub="Or when a new list turns up. You can pick in Settings later." checked={notify} onChange={setNotify} />
             </div>
             <button className="btn" disabled={busy || (!syncAll && !picked.length)} onClick={() => void finish()}>
               {busy ? 'Bringing your lists in…' : 'Done'}
@@ -235,15 +235,7 @@ export function HaSettings({ onBack, onChange }: { onBack: () => void; onChange:
             </section>
           )}
           <div className="card">
-            <SwitchRow
-              label="Tell me when someone adds to a list"
-              sub="Checks about every 15 minutes while the app is closed."
-              checked={d.settings.notifyOthers}
-              onChange={(v) => {
-                setSettings({ notifyOthers: v });
-                if (v) void askForNotifications();
-              }}
-            />
+            <NotifySwitches />
           </div>
           <div className="info-box">
             <Icon name="info" size={18} />
@@ -287,5 +279,33 @@ export function HaSettings({ onBack, onChange }: { onBack: () => void; onChange:
         </Sheet>
       )}
     </div>
+  );
+}
+
+/** The two "someone else" notifications, here and in Settings → Notifications and reminders. */
+export function NotifySwitches({ after }: { after?: (allowed: boolean) => void }) {
+  const d = useData();
+  const ask = () => void askForNotifications().then((ok) => after?.(ok));
+  return (
+    <>
+      <SwitchRow
+        label="When someone changes a list"
+        sub="One notification for each list, updated quietly: new, ticked, changed or taken off. Checked about every 15 minutes while the app is closed."
+        checked={d.settings.notifyChanges}
+        onChange={(v) => {
+          setSettings({ notifyChanges: v });
+          if (v) ask();
+        }}
+      />
+      <SwitchRow
+        label="When a new list turns up"
+        sub="A list someone makes in Home Assistant."
+        checked={d.settings.notifyNewLists}
+        onChange={(v) => {
+          setSettings({ notifyNewLists: v });
+          if (v) ask();
+        }}
+      />
+    </>
   );
 }

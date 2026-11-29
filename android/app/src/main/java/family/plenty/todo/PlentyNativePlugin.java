@@ -84,11 +84,28 @@ public class PlentyNativePlugin extends Plugin {
         try {
             JSONObject cfg = new JSONObject(json);
             getContext().getSharedPreferences(HaCheckWorker.PREFS, android.content.Context.MODE_PRIVATE).edit().putString("config", json).apply();
-            HaCheckWorker.schedule(getContext(), cfg.optBoolean("enabled") && cfg.optBoolean("notify"));
+            HaCheckWorker.schedule(getContext(), cfg.optBoolean("enabled") && (cfg.optBoolean("changes") || cfg.optBoolean("newLists")));
             call.resolve();
         } catch (Exception e) {
             call.reject("Bad settings for the background check.");
         }
+    }
+
+    /** Where a tapped notification asked to go, once. */
+    @PluginMethod
+    public void takeOpen(PluginCall call) {
+        JSObject r = new JSObject();
+        String where = MainActivity.pendingOpen;
+        MainActivity.pendingOpen = null;
+        if (where != null) r.put("open", where);
+        call.resolve(r);
+    }
+
+    /** The app's on screen: the "someone changed a list" notifications go. */
+    @PluginMethod
+    public void bgSeen(PluginCall call) {
+        HaCheckWorker.seen(getContext());
+        call.resolve();
     }
 
     // ---------- the icon and settings pages ----------

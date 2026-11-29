@@ -95,8 +95,10 @@ export interface Settings {
   dayReminderTime: string;
   /** Turned on by the first reminder; off stops them all. */
   reminders: boolean;
-  /** Tell me when someone else adds to a list (Home Assistant or another phone). */
-  notifyOthers: boolean;
+  /** While the app is closed: one quiet notification per list when someone changes it in Home Assistant. */
+  notifyChanges: boolean;
+  /** While the app is closed: a notification when a new list turns up in Home Assistant. */
+  notifyNewLists: boolean;
   /** Keep a copy in Documents/Plenty To Do each day the lists change. */
   autoBackup: boolean;
   backupsKept: number;
