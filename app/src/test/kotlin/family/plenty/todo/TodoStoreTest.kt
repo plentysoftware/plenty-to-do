@@ -130,4 +130,81 @@ class TodoStoreTest {
         val later = TodoItem(list = "a", title = "x", due = now + 3 * 86_400_000L)
         assertFalse(TodoText.isTodayOrLate(later))
     }
+
+    @Test
+    fun homeAssistantShoppingListIsAShoppingList() {
+        val s = store()
+        s.applyFromServer(emptyList(), emptySet(), 1, mapOf("todo.shopping_list" to "Shopping list", "todo.house" to "House"))
+        assertTrue(s.list("Shopping list")!!.isShopping)
+        assertFalse(s.list("House")!!.isShopping)
+    }
+
+    @Test
+    fun whatOthersChangedIsReported() {
+        val s = store()
+        val mine = s.addItem(TodoStore.DEFAULT_LIST, "mine")
+        s.markSent(mapOf(mine.id to 1L), emptySet())
+        // my own change coming back unchanged isn't news
+        val same = s.applyFromServer(listOf(s.item(mine.id)!!.copy(rev = 1)), emptySet(), 1, emptyMap())
+        assertTrue(same.changedLists.isEmpty())
+        val other = s.applyFromServer(listOf(s.item(mine.id)!!.copy(title = "changed by Emily", rev = 2), TodoItem(id = "n", list = "Emily", title = "x")), emptySet(), 2, emptyMap())
+        assertEquals(setOf(TodoStore.DEFAULT_LIST), other.changedLists)
+        assertEquals(setOf("Emily"), other.newLists)
+    }
+
+    @Test
+    fun tickingARepeatBringsTheNextOne() {
+        val s = store()
+        val day = TodoText.startOfDay(System.currentTimeMillis())
+        val item = s.addItem(TodoStore.DEFAULT_LIST, "Bins")
+        s.update(item.copy(due = day, dueDate = TodoText.dayString(day), repeat = "weekly"))
+        s.update(s.item(item.id)!!.copy(done = true))
+        val open = s.items().filter { !it.done }
+        assertEquals(1, open.size)
+        assertEquals("Bins", open[0].title)
+        assertEquals("weekly", open[0].repeat)
+        assertTrue(open[0].due!! >= day + 6 * 86_400_000L)
+        assertEquals(TodoText.dayString(open[0].due!!), open[0].dueDate)
+        // and the ticked one doesn't repeat again
+        assertNull(s.item(item.id)!!.repeat)
+    }
+
+    @Test
+    fun repeatsSkipWeekendsAndNeverLandInThePast() {
+        val c = java.util.Calendar.getInstance().apply { set(2026, 10, 27, 0, 0, 0); set(java.util.Calendar.MILLISECOND, 0) } // a Friday, in the past
+        val next = TodoRepeat.next(TodoItem(list = "a", title = "x", due = c.timeInMillis, dueDate = TodoText.dayString(c.timeInMillis), repeat = "weekdays"))!!
+        val n = java.util.Calendar.getInstance().apply { timeInMillis = next.due!! }
+        assertTrue(n.get(java.util.Calendar.DAY_OF_WEEK) != java.util.Calendar.SATURDAY && n.get(java.util.Calendar.DAY_OF_WEEK) != java.util.Calendar.SUNDAY)
+        assertTrue(next.due!! >= TodoText.startOfDay(System.currentTimeMillis()))
+    }
+
+    @Test
+    fun newToDosCanGoAtTheBottom() {
+        val s = store()
+        s.addItem(TodoStore.DEFAULT_LIST, "first", top = false)
+        s.addItem(TodoStore.DEFAULT_LIST, "second", top = false)
+        assertEquals(listOf("first", "second"), s.items().map { it.title })
+    }
+
+    @Test
+    fun pinArchiveAndReorderLists() {
+        val s = store()
+        s.addList(TodoList("A"))
+        s.addList(TodoList("B"))
+        s.setListFlags("B", pinned = true)
+        s.setListFlags("A", archived = true)
+        assertTrue(s.list("B")!!.pinned)
+        assertTrue(s.list("A")!!.archived)
+        s.reorderLists(listOf("B", "A", TodoStore.DEFAULT_LIST))
+        assertEquals(listOf("B", "A", TodoStore.DEFAULT_LIST), s.lists().map { it.name })
+    }
+
+    @Test
+    fun remindersAtTheirTime() {
+        val day = TodoText.startOfDay(System.currentTimeMillis() + 3 * 86_400_000L)
+        val allDay = TodoItem(list = "a", title = "x", due = day, dueDate = TodoText.dayString(day))
+        assertEquals(day + 9 * 3_600_000L, TodoReminders.remindAt(allDay, 9 * 60))
+        val timed = TodoItem(list = "a", title = "x", due = day + 18 * 3_600_000L, remindBefore = 60)
+        assertEquals(day + 17 * 3_600_000L, TodoReminders.remindAt(timed, 9 * 60))
+    }
 }

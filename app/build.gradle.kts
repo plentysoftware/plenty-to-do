@@ -85,5 +85,6 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.work)
     testImplementation(libs.junit)
 }

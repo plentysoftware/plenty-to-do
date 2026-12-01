@@ -39,24 +39,34 @@ object TodoReminders {
         val c = context.applicationContext
         val alarms = c.getSystemService(AlarmManager::class.java) ?: return
         val now = System.currentTimeMillis()
+        val prefs = TodoPrefs(c)
         val due = if (on(c)) {
-            TodoStore.get(c).items().filter { !it.done && it.remind && it.due != null && it.dueDate == null && it.due > now }.sortedBy { it.due }.take(MAX)
+            TodoStore.get(c).items().filter { !it.done && it.remind && it.due != null }
+                .mapNotNull { item -> remindAt(item, prefs.dayReminderAt)?.takeIf { it > now }?.let { item to it } }
+                .sortedBy { it.second }.take(MAX)
         } else {
             emptyList()
         }
         (0 until MAX).forEach { slot ->
-            val item = due.getOrNull(slot)
-            if (item == null) {
+            val entry = due.getOrNull(slot)
+            if (entry == null) {
                 alarms.cancel(alarmIntent(c, "", slot))
             } else {
+                val (item, at) = entry
                 val pending = alarmIntent(c, item.id, slot)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarms.canScheduleExactAlarms()) {
-                    alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, item.due!!, pending)
+                    alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
                 } else {
-                    alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, item.due!!, pending)
+                    alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
                 }
             }
         }
+    }
+
+    /** When [item] reminds: [TodoItem.remindBefore] minutes before its time, or on its day at [dayAt] (minutes) if it has no time. */
+    fun remindAt(item: TodoItem, dayAt: Int): Long? {
+        val at = TodoText.dueAt(item) ?: return null
+        return if (item.dueDate != null) TodoText.startOfDay(at) + dayAt * 60_000L else at - item.remindBefore * 60_000L
     }
 
     fun show(context: Context, item: TodoItem) {

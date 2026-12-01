@@ -114,9 +114,15 @@ class ListActivity : TodoBaseActivity() {
 
     private fun add() {
         val text = binding.listAddText.text.toString().trim()
-        if (text.isEmpty()) return
-        // several lines pasted at once become several to-dos
-        text.lines().map { it.trim().removePrefix("- ").removePrefix("[ ] ").trim() }.filter { it.isNotEmpty() }.reversed().forEach { store.addItem(listName, it) }
+        // nothing typed: the full sheet (date, reminder, repeat, notes)
+        if (text.isEmpty()) {
+            TodoSheet(this, null, listName)
+            return
+        }
+        // several lines pasted at once become several to-dos, in the order they were pasted
+        val top = TodoPrefs(this).newAtTop
+        val lines = text.lines().map { it.trim().removePrefix("- ").removePrefix("[ ] ").trim() }.filter { it.isNotEmpty() }
+        (if (top) lines.reversed() else lines).forEach { store.addItem(listName, it, top) }
         binding.listAddText.setText("")
         TodoSync.maybeSync(this, force = true)
     }
@@ -133,11 +139,13 @@ class ListActivity : TodoBaseActivity() {
         binding.listInfo.text = info
         binding.listInfo.beVisibleIf(info != null)
         val all = items()
-        val open = all.filter { !it.done }
-        val done = all.filter { it.done }
+        // ticked ones drop to a Done fold at the bottom, or stay where they are (Settings > Lists)
+        val fold = TodoPrefs(this).tickedToBottom
+        val open = if (fold) all.filter { !it.done } else all.sortedBy { it.order }
+        val done = if (fold) all.filter { it.done } else emptyList()
         val rows = ArrayList<Row>()
         open.forEach { rows.add(Row.Item(it)) }
-        if (open.isEmpty()) rows.add(Row.Header(getString(if (isSmart) R.string.td_nothing_due else R.string.td_add_first)))
+        if (open.none { !it.done }) rows.add(Row.Header(getString(if (isSmart) R.string.td_nothing_due else R.string.td_add_first)))
         if (done.isNotEmpty()) {
             rows.add(Row.Header(getString(if (showDone) R.string.td_done_count_hide else R.string.td_done_count_show, done.size), toggles = true))
             if (showDone) done.forEach { rows.add(Row.Item(it)) }
@@ -211,30 +219,7 @@ class ListActivity : TodoBaseActivity() {
 
         inner class ItemHolder(val b: ItemTodoBinding) : RecyclerView.ViewHolder(b.root) {
             fun bind(item: TodoItem) {
-                val text = getProperTextColor()
-                val size = getTextSize()
-                b.todoTitle.text = item.title
-                b.todoTitle.setTextColor(text)
-                b.todoTitle.setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
-                b.todoTitle.alpha = if (item.done) 0.55f else 1f
-                b.todoTitle.paintFlags = if (item.done) b.todoTitle.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG else b.todoTitle.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
-                val due = TodoText.due(this@ListActivity, item)
-                val detail = listOfNotNull(if (isSmart) item.list else null, due, item.notes?.lineSequence()?.firstOrNull()?.ifEmpty { null }).joinToString(" · ")
-                b.todoDetail.text = detail
-                b.todoDetail.beVisibleIf(detail.isNotEmpty())
-                b.todoDetail.setTextColor(if (!item.done && TodoText.isLate(item)) PlentyLate.color(this@ListActivity) else text)
-                b.todoDetail.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * 0.8f)
-                b.todoCheck.setOnCheckedChangeListener(null)
-                b.todoCheck.isChecked = item.done
-                b.todoCheck.buttonTintList = android.content.res.ColorStateList.valueOf(getProperPrimaryColor())
-                b.todoCheck.contentDescription = getString(if (item.done) R.string.td_mark_not_done else R.string.td_mark_done) + ": " + item.title
-                b.todoCheck.setOnCheckedChangeListener { _, checked ->
-                    store.update(item.copy(done = checked))
-                    TodoSync.maybeSync(this@ListActivity, force = true)
-                }
-                b.todoRow.contentDescription = listOf(item.title, detail).filter { it.isNotEmpty() }.joinToString(", ")
-                b.todoRow.setOnClickListener { ItemDialog(this@ListActivity, item) }
-                ViewCompat.replaceAccessibilityAction(b.todoRow, androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK, getString(R.string.td_edit), null)
+                TodoRows.bind(this@ListActivity, b, item, showList = isSmart, card = false) { TodoSheet(this@ListActivity, it, it.list) }
             }
         }
     }
@@ -244,10 +229,4 @@ class ListActivity : TodoBaseActivity() {
         const val TODAY = "\u0000today"
         const val UPCOMING = "\u0000upcoming"
     }
-}
-
-/** The colour for late to-dos, readable on the page. */
-object PlentyLate {
-    fun color(context: android.content.Context) =
-        family.plenty.theme.PlentyTheme.readableAccent(0xFFD32F2F.toInt(), context.getProperBackgroundColor(), true)
 }
