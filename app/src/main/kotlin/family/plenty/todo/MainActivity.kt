@@ -118,8 +118,8 @@ class MainActivity : TodoBaseActivity() {
         val bar = PlentyTheme.shownBarColor(this)
         window.setStatusBarAppearance(bar)
         window.setNavigationBarAppearance(bar)
-        binding.mainNew.backgroundTintList = ColorStateList.valueOf(getProperPrimaryColor())
-        binding.mainNew.imageTintList = ColorStateList.valueOf(PlentyTheme.onColor(getProperPrimaryColor()))
+        binding.mainNew.backgroundTintList = ColorStateList.valueOf(family.plenty.theme.PlentyTheme.buttonColor(this))
+        binding.mainNew.imageTintList = ColorStateList.valueOf(family.plenty.theme.PlentyTheme.onColor(family.plenty.theme.PlentyTheme.buttonColor(this)))
         setTabs()
         draw()
         TodoReminders.schedule(this)
@@ -489,11 +489,12 @@ class MainActivity : TodoBaseActivity() {
             count.text = if (open.isEmpty()) context.getString(R.string.td_all_done) else context.resources.getQuantityString(R.plurals.td_to_do_count, open.size, open.size)
             count.setTextColor(ink)
             badges.removeAllViews()
-            fun badge(words: String) = badges.addView(PlentyUi.text(context, words, 0.65f, color = PlentyTheme.onColor(ink), bold = true).apply {
-                background = PlentyUi.rounded(context, ink, 8)
+            fun badge(words: String, fill: Int = ink) = badges.addView(PlentyUi.text(context, words, 0.65f, color = PlentyTheme.onColor(fill), bold = true).apply {
+                background = PlentyUi.rounded(context, fill, 8)
                 setPadding(PlentyUi.dp(context, 6), PlentyUi.dp(context, 1), PlentyUi.dp(context, 6), PlentyUi.dp(context, 1))
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = PlentyUi.dp(context, 6) })
-            if (list.haList != null) badge(context.getString(R.string.td_ha_short)) else if (list.share == "household") badge(context.getString(R.string.td_shared))
+            // Home Assistant lists wear the Home Assistant colour (Settings > Make it yours)
+            if (list.haList != null) badge(context.getString(R.string.td_ha_short), PlentyTheme.haColour(context)) else if (list.share == "household") badge(context.getString(R.string.td_shared))
             progress.visibility = if (planner && items.isNotEmpty()) VISIBLE else GONE
             progress.progress = if (items.isEmpty()) 0 else (100 * (items.size - open.size) / items.size)
             progress.progressTintList = ColorStateList.valueOf(context.getProperPrimaryColor())
@@ -655,8 +656,8 @@ object TodoRows {
         val ha = item.haList != null || store.list(item.list)?.haList != null
         b.todoBadge.visibility = if (ha) View.VISIBLE else View.GONE
         b.todoBadge.text = activity.getString(R.string.td_ha_short)
-        b.todoBadge.background = PlentyUi.rounded(activity, PlentyTheme.mix(text, activity.getProperBackgroundColor(), 0.8f), 8)
-        b.todoBadge.setTextColor(text)
+        b.todoBadge.background = PlentyUi.rounded(activity, PlentyTheme.haColour(activity), 8)
+        b.todoBadge.setTextColor(PlentyTheme.onColor(PlentyTheme.haColour(activity)))
         b.todoCheck.setOnCheckedChangeListener(null)
         b.todoCheck.isChecked = item.done
         b.todoCheck.buttonTintList = ColorStateList.valueOf(activity.getProperPrimaryColor())

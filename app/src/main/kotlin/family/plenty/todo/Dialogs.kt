@@ -339,11 +339,11 @@ class TodoSheet(
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, PlentyUi.dp(activity, 12), 0, 0)
         }
-        fun button(words: String, filled: Boolean, danger: Boolean = false, onTap: () -> Unit) = PlentyUi.text(activity, words, 0.95f, color = if (filled) PlentyTheme.onColor(accent) else if (danger) PlentyTheme.readableAccent(0xFFD32F2F.toInt(), activity.getProperBackgroundColor(), true) else ink, bold = true).apply {
+        fun button(words: String, filled: Boolean, danger: Boolean = false, onTap: () -> Unit) = PlentyUi.text(activity, words, 0.95f, color = if (filled) PlentyTheme.onColor(PlentyTheme.buttonColor(activity)) else if (danger) PlentyTheme.readableAccent(0xFFD32F2F.toInt(), activity.getProperBackgroundColor(), true) else ink, bold = true).apply {
             gravity = Gravity.CENTER
             minHeight = PlentyUi.dp(activity, 52)
             setPadding(PlentyUi.dp(activity, 18), 0, PlentyUi.dp(activity, 18), 0)
-            background = if (filled) PlentyUi.rounded(activity, accent, 26) else null
+            background = if (filled) PlentyUi.rounded(activity, PlentyTheme.buttonColor(activity), 26) else null
             setOnClickListener { onTap() }
         }
         if (item != null) {
@@ -352,6 +352,7 @@ class TodoSheet(
                     store.delete(item.id)
                     after()
                     dialog.dismiss()
+                    family.plenty.bin.PlentyBin.tellIfPending(activity)
                 }
             })
         }

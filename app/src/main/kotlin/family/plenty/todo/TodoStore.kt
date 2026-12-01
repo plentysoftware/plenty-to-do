@@ -59,6 +59,9 @@ data class TodoItem(
  * about them, then dropped.
  */
 class TodoStore internal constructor(private val file: File) {
+    /** Set by [get]: deleted lists and to-dos go to the recycle bin through this. */
+    internal var bin: Context? = null
+
     @Serializable
     private data class Data(val lists: List<TodoList> = emptyList(), val items: List<TodoItem> = emptyList(), val since: Long = 0)
 
@@ -135,6 +138,12 @@ class TodoStore internal constructor(private val file: File) {
 
     fun deleteList(name: String) {
         val now = System.currentTimeMillis()
+        bin?.let { c ->
+            val list = data.lists.firstOrNull { it.name == name } ?: list(name)
+            val items = items(name)
+            val keep = BinCopy(list = list, items = items)
+            family.plenty.bin.PlentyBin.put(c, BIN_LIST, name, c.resources.getQuantityString(R.plurals.td_bin_items, items.size, items.size), json.encodeToString(BinCopy.serializer(), keep))
+        }
         save(data.copy(lists = data.lists.filter { it.name != name }, items = data.items.map { if (it.list == name) it.copy(deleted = true, dirty = true, updated = now) else it }))
     }
 
@@ -161,6 +170,11 @@ class TodoStore internal constructor(private val file: File) {
     }
 
     fun delete(id: String) {
+        bin?.let { c ->
+            data.items.firstOrNull { it.id == id && !it.deleted }?.let { item ->
+                family.plenty.bin.PlentyBin.put(c, BIN_ITEM, item.title, item.list, json.encodeToString(BinCopy.serializer(), BinCopy(items = listOf(item))))
+            }
+        }
         save(data.copy(items = data.items.map { if (it.id == id) it.copy(deleted = true, dirty = true, updated = System.currentTimeMillis()) else it }))
     }
 
@@ -172,6 +186,12 @@ class TodoStore internal constructor(private val file: File) {
 
     fun clearDone(list: String) {
         val now = System.currentTimeMillis()
+        bin?.let { c ->
+            val done = data.items.filter { it.list == list && it.done && !it.deleted }
+            if (done.isNotEmpty()) {
+                family.plenty.bin.PlentyBin.put(c, BIN_ITEM, c.resources.getQuantityString(R.plurals.td_bin_done, done.size, done.size), list, json.encodeToString(BinCopy.serializer(), BinCopy(items = done)))
+            }
+        }
         save(data.copy(items = data.items.map { if (it.list == list && it.done && !it.deleted) it.copy(deleted = true, dirty = true, updated = now) else it }))
     }
 
@@ -238,11 +258,34 @@ class TodoStore internal constructor(private val file: File) {
         ))
     }
 
+    /** Puts a deleted list or to-do back (new ids, so Plenty Connect sends them as new). */
+    fun restoreFromBin(e: family.plenty.bin.PlentyBin.Entry): Boolean {
+        val copy = json.decodeFromString(BinCopy.serializer(), e.data)
+        val now = System.currentTimeMillis()
+        var lists = data.lists
+        copy.list?.let { l -> if (lists.none { it.name == l.name }) lists = lists + l.copy(order = (lists.maxOfOrNull { it.order } ?: 0) + 1) }
+        val back = copy.items.map {
+            it.copy(id = "t_" + UUID.randomUUID().toString().replace("-", "").take(20), rev = 0, dirty = true, deleted = false, updated = now, ha = null, by = null)
+        }
+        // a to-do whose list has gone since comes back into a list of the same name
+        back.map { it.list }.distinct().filter { n -> lists.none { it.name == n } }.forEach { n -> lists = lists + TodoList(n, order = (lists.maxOfOrNull { it.order } ?: 0) + 1) }
+        save(data.copy(lists = lists, items = data.items + back))
+        return true
+    }
+
+    @Serializable
+    private data class BinCopy(val list: TodoList? = null, val items: List<TodoItem> = emptyList())
+
     companion object {
         const val DEFAULT_LIST = "To do"
+        const val BIN_LIST = "todo_list"
+        const val BIN_ITEM = "todo"
         @Volatile private var instance: TodoStore? = null
         fun get(context: Context): TodoStore = instance ?: synchronized(this) {
-            instance ?: TodoStore(File(context.applicationContext.filesDir, "todo.json")).also { instance = it }
+            instance ?: TodoStore(File(context.applicationContext.filesDir, "todo.json")).also {
+                it.bin = context.applicationContext
+                instance = it
+            }
         }
     }
 }

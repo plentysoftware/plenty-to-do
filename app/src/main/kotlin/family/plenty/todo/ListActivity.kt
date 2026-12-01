@@ -64,7 +64,7 @@ class ListActivity : TodoBaseActivity() {
                 }
                 R.id.list_send_once -> SendOnce(this, title(), TodoText.asText(this, title(), items()))
                 R.id.list_share -> startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, TodoText.asText(this, title(), items())), title()))
-                R.id.list_clear_done -> store.clearDone(listName).also { TodoSync.maybeSync(this, force = true) }
+                R.id.list_clear_done -> store.clearDone(listName).also { TodoSync.maybeSync(this, force = true); family.plenty.bin.PlentyBin.tellIfPending(this) }
                 R.id.list_delete -> ConfirmationDialog(this, getString(R.string.td_delete_list_confirm, listName), 0, R.string.td_delete_list, org.fossify.commons.R.string.cancel) {
                     store.deleteList(listName)
                     TodoSync.maybeSync(this, force = true)
