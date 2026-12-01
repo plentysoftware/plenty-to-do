@@ -1,5 +1,7 @@
 package family.plenty.todo
 
+import family.plenty.ui.showPlenty
+
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.res.ColorStateList
@@ -376,7 +378,7 @@ class TodoSheet(
                 .setMessage(R.string.td_discard)
                 .setPositiveButton(R.string.td_discard_yes) { _, _ -> dialog.dismiss() }
                 .setNegativeButton(R.string.td_keep_editing, null)
-                .show()
+                .showPlenty(activity)
         } else {
             dialog.dismiss()
         }

@@ -235,4 +235,7 @@
     <string name="td_tap_to_open">Tap to open it</string>
     <string name="td_imported">Added %1$d to-dos</string>
     <string name="td_imported_list">Added the list %1$s with %2$d to-dos</string>
+    <string name="tsl_lists">Lists, sync and your data</string>
+    <string name="tsl_look">Look and feel</string>
+    <string name="tsl_help">Help</string>
 </resources>

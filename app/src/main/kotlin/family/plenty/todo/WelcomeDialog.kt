@@ -3,9 +3,7 @@ package family.plenty.todo
 import android.view.Gravity
 import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
-import family.plenty.theme.PlentyTheme
 import family.plenty.ui.PlentyUi
-import org.fossify.commons.extensions.getProperPrimaryColor
 
 /**
  * The first time Plenty To Do opens: "Welcome to Plenty To Do", what it is (free, no ads, no account, your
@@ -19,11 +17,7 @@ class WelcomeDialog(activity: MainActivity) {
             orientation = LinearLayout.VERTICAL
             setPadding(pad, pad / 2, pad, 0)
         }
-        box.addView(PlentyUi.text(activity, activity.getString(R.string.td_welcome_text), 1f))
-        box.addView(PlentyUi.text(activity, activity.getString(R.string.td_pick_look).uppercase(), 0.72f, bold = true).apply {
-            alpha = 0.75f
-            setPadding(0, pad, 0, PlentyUi.dp(activity, 8))
-        })
+        // The welcome, privacy and backup screens are the shared ones (PlentyWelcome); this is just the look.
         var dialog: AlertDialog? = null
         fun option(look: String, title: Int, words: Int, bar: Int, note: Int) = LinearLayout(activity).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -56,11 +50,11 @@ class WelcomeDialog(activity: MainActivity) {
         box.addView(option(TodoPrefs.PLANNER, R.string.td_look_planner, R.string.td_look_planner_text, TodoPrefs.PLANNER_BAR, TodoPrefs.PLANNER_ACCENT))
         box.addView(PlentyUi.text(activity, activity.getString(R.string.td_welcome_later), 0.8f).apply { alpha = 0.7f; setPadding(0, pad / 2, 0, 0) })
         dialog = AlertDialog.Builder(activity)
-            .setTitle(R.string.td_welcome)
+            .setTitle(R.string.td_pick_look)
             .setView(box)
             .setCancelable(false)
             .create()
+        dialog.setOnShowListener { family.plenty.ui.PlentyDialogs.style(activity, dialog!!) }
         dialog.show()
-        dialog.window?.decorView?.let { PlentyTheme.onColor(activity.getProperPrimaryColor()) }
     }
 }

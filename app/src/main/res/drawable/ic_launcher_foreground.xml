@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Plenty To Do: a yellow sticky note with a tick. -->
+<!-- Plenty To Do app icon. Written by plenty-fdroid/tools/make_icons.py. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group android:translateX="30" android:translateY="30">
-        <path android:fillColor="#FFF5C842" android:pathData="M4,0h36a4,4 0,0 1,4 4v28l-12,12H4a4,4 0,0 1,-4 -4V4a4,4 0,0 1,4 -4z" />
-        <path android:fillColor="#FFD9A92A" android:pathData="M44,32l-12,12v-8a4,4 0,0 1,4 -4z" />
-        <path android:fillColor="#00000000" android:strokeColor="#FF2A2823" android:strokeWidth="4.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M11,23l7,7 15,-15" />
+    <group android:translateX="6" android:translateY="6" android:scaleX="0.8" android:scaleY="0.8">
+        <path android:pathData="M30 24h56a6 6 0 0 1 6 6v40L68 96H30a6 6 0 0 1-6-6V30a6 6 0 0 1 6-6z" android:fillColor="#FFF5C842" />
+        <path android:pathData="M92 70L68 96V76a6 6 0 0 1 6-6z" android:fillColor="#FFD9A92A" />
+        <path android:pathData="M40 58l11 11 22-22" android:strokeColor="#FF2A2823" android:strokeWidth="8" android:strokeLineCap="round" android:strokeLineJoin="round" />
     </group>
 </vector>
