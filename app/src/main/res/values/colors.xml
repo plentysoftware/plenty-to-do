@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Plenty top bar colour behind the logo -->
+    <color name="todo_icon_background">#FF13233F</color>
+</resources>
