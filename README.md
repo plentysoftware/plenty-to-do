@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>To-do lists that stay on your phone.</strong><br>
-  To-do and shopping lists that stay on your phone. Free and open source, for Android.
+  Free and open source, for Android. Private by design: no account, no ads, no tracking.
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@
 
 Plenty To Do keeps your to-do and shopping lists on your phone, works offline, and can keep them in step with your household and Home Assistant.
 
-> **Testing.** Plenty To Do is at version 0.2.0. It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
+> **Testing.** Plenty To Do is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
 
 ## What it does
 
@@ -47,7 +47,9 @@ Plenty To Do keeps your to-do and shopping lists on your phone, works offline, a
 - **Home Assistant**: Keep lists in step with Home Assistant to-do lists through Plenty Connect.
 - **Plenty Connect**: sync and back up with your household's own server, joined by scanning its QR code, over an encrypted link.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
-- **Make it yours** and **Accessibility**: your colours, light, dark or true black, text size, contrast and more, the same in every Plenty app.
+- **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
+- **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
+- **For tinkerers**: save your settings as a readable JSON file, bring them into another phone, and see exactly what the app stores.
 
 ## Install
 
