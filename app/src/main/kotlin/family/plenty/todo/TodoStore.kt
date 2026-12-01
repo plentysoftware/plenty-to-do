@@ -15,7 +15,15 @@ data class TodoList(
     /** The Home Assistant to-do list (entity) this list is kept in step with, through Plenty Connect. */
     val haList: String? = null,
     val order: Int = 0,
-)
+    /** "todo", or "shopping": shopping lists show in the Shopping tab, not in Lists. */
+    val kind: String = "todo",
+    /** Pinned to the top of Lists or Shopping. This phone only. */
+    val pinned: Boolean = false,
+    /** Tucked away in Archived (still synced). This phone only. */
+    val archived: Boolean = false,
+) {
+    val isShopping get() = kind == "shopping"
+}
 
 @Serializable
 data class TodoItem(
@@ -29,6 +37,12 @@ data class TodoItem(
     val notes: String? = null,
     val order: Double = 0.0,
     val remind: Boolean = true,
+    /** Remind me this many minutes before the due time (0: at the time). All-day ones remind at the day reminder time. */
+    val remindBefore: Int = 0,
+    /** "daily", "weekdays", "weekly", "fortnightly", "monthly", "yearly", or null. Ticking it brings the next one. This phone only. */
+    val repeat: String? = null,
+    /** Who changed it last, when it wasn't this phone (for notifications). */
+    val by: String? = null,
     val updated: Long = System.currentTimeMillis(),
     // Plenty Connect
     val rev: Long = 0,
@@ -105,22 +119,45 @@ class TodoStore internal constructor(private val file: File) {
         save(data.copy(lists = lists, items = items))
     }
 
+    fun setListFlags(name: String, pinned: Boolean? = null, archived: Boolean? = null, color: Int? = null, kind: String? = null) {
+        val known = data.lists.any { it.name == name }
+        val base = data.lists.firstOrNull { it.name == name } ?: list(name) ?: return
+        val changed = base.copy(pinned = pinned ?: base.pinned, archived = archived ?: base.archived, color = color ?: base.color, kind = kind ?: base.kind)
+        save(data.copy(lists = if (known) data.lists.map { if (it.name == name) changed else it } else data.lists + changed))
+    }
+
+    /** Puts lists in this order (Custom sort). Lists not named keep their place after these. */
+    fun reorderLists(names: List<String>) {
+        val position = names.withIndex().associate { it.value to it.index }
+        val all = lists().map { l -> l.copy(order = position[l.name] ?: (names.size + l.order)) }
+        save(data.copy(lists = all))
+    }
+
     fun deleteList(name: String) {
         val now = System.currentTimeMillis()
         save(data.copy(lists = data.lists.filter { it.name != name }, items = data.items.map { if (it.list == name) it.copy(deleted = true, dirty = true, updated = now) else it }))
     }
 
-    fun addItem(list: String, title: String): TodoItem {
+    /** Adds a to-do at the top of the list (or the bottom, [top] false). */
+    fun addItem(list: String, title: String, top: Boolean = true): TodoItem {
         val l = list(list)
-        val top = data.items.filter { it.list == list && !it.done && !it.deleted }.minOfOrNull { it.order } ?: 0.0
-        val item = TodoItem(list = list, title = title.trim(), order = top - 1, share = l?.share ?: "private", haList = l?.haList)
+        val open = data.items.filter { it.list == list && !it.done && !it.deleted }
+        val order = if (top) (open.minOfOrNull { it.order } ?: 0.0) - 1 else (open.maxOfOrNull { it.order } ?: 0.0) + 1
+        val item = TodoItem(list = list, title = title.trim(), order = order, share = l?.share ?: "private", haList = l?.haList)
         save(data.copy(items = data.items + item))
         return item
     }
 
     fun update(item: TodoItem) {
-        val changed = item.copy(dirty = true, updated = System.currentTimeMillis())
-        save(data.copy(items = data.items.map { if (it.id == item.id) changed else it }))
+        val before = data.items.firstOrNull { it.id == item.id }
+        val changed = item.copy(dirty = true, updated = System.currentTimeMillis(), by = null)
+        var items = data.items.map { if (it.id == item.id) changed else it }
+        // a repeating to-do, ticked: the next one appears (this one stays ticked)
+        if (before != null && !before.done && item.done && item.repeat != null && TodoRepeat.next(item) != null) {
+            val next = TodoRepeat.next(item)!!
+            items = items.map { if (it.id == item.id) it.copy(repeat = null) else it } + next
+        }
+        save(data.copy(items = items))
     }
 
     fun delete(id: String) {
@@ -141,21 +178,37 @@ class TodoStore internal constructor(private val file: File) {
     // ------------------------------------------------------------------ for sync
 
     /** Applies what the server sent. [dirty] local changes win until they're sent. */
-    fun applyFromServer(incoming: List<TodoItem>, deletedIds: Set<String>, newSince: Long, haLists: Map<String, String>) {
+    /** What changed from elsewhere in one round of syncing (for notifications). */
+    data class Incoming(val changedLists: Set<String>, val newLists: Set<String>)
+
+    fun applyFromServer(incoming: List<TodoItem>, deletedIds: Set<String>, newSince: Long, haLists: Map<String, String>): Incoming {
         val byId = data.items.associateBy { it.id }.toMutableMap()
+        val changed = HashSet<String>()
+        val knownLists = lists().map { it.name }.toSet()
         incoming.forEach { item ->
             val local = byId[item.id]
-            if (local == null || !local.dirty) byId[item.id] = item.copy(dirty = false, remind = local?.remind ?: true)
+            if (local == null || !local.dirty) {
+                if (local == null || local.title != item.title || local.done != item.done || local.due != item.due || local.notes != item.notes || local.list != item.list) {
+                    changed.add(item.list)
+                }
+                // reminders and repeats stay on this phone
+                byId[item.id] = item.copy(dirty = false, remind = local?.remind ?: true, remindBefore = local?.remindBefore ?: 0, repeat = local?.repeat)
+            }
         }
-        deletedIds.forEach { id -> byId[id]?.let { if (!it.dirty) byId.remove(id) } }
+        deletedIds.forEach { id -> byId[id]?.let { if (!it.dirty) { changed.add(it.list); byId.remove(id) } } }
         var lists = data.lists
+        val added = HashSet<String>()
         haLists.forEach { (entity, name) ->
             // a Home Assistant list nothing here knows about becomes a new list; one you unlinked stays unlinked
             if (lists.none { it.haList == entity || it.name.equals(name, true) }) {
-                lists = lists + TodoList(name, share = "household", haList = entity, order = (lists.maxOfOrNull { it.order } ?: 0) + 1)
+                val shopping = entity == "todo.shopping_list" || name.contains("shop", true)
+                lists = lists + TodoList(name, share = "household", haList = entity, order = (lists.maxOfOrNull { it.order } ?: 0) + 1, kind = if (shopping) "shopping" else "todo")
+                added.add(name)
             }
         }
         save(data.copy(items = byId.values.toList(), lists = lists, since = maxOf(data.since, newSince)))
+        val newFromItems = byId.values.filter { !it.deleted }.map { it.list }.toSet() - knownLists
+        return Incoming(changed - added - newFromItems, added + newFromItems)
     }
 
     /** After sending: record the server's revision, and drop deleted to-dos the server now knows about. */

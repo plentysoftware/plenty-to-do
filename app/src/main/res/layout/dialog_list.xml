@@ -36,6 +36,14 @@
     </HorizontalScrollView>
 
     <org.fossify.commons.views.MyMaterialSwitch
+        android:id="@+id/list_shopping"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/activity_margin"
+        android:minHeight="48dp"
+        android:text="@string/td_is_shopping" />
+
+    <org.fossify.commons.views.MyMaterialSwitch
         android:id="@+id/list_shared"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

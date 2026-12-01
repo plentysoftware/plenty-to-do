@@ -53,6 +53,7 @@ class TodoSettingsActivity : TodoBaseActivity() {
     private fun page(id: String): SettingsPage? = when (id) {
         PlentySettingsScreen.MAIN -> main()
         REMINDERS -> reminders()
+        LISTS -> lists()
         ACCOUNTS -> accounts()
         BACKUPS -> backups()
         ABOUT -> about()
@@ -79,11 +80,15 @@ class TodoSettingsActivity : TodoBaseActivity() {
         PlentySettingsScreen.MAIN, s(R.string.td_settings), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.ts_desc), listOf(
             SettingsSection(
                 null, listOf(
+                    SettingsRow.Page(s(R.string.ts_lists), org.fossify.commons.R.drawable.plenty_ic_data, LISTS, summary = {
+                        s(if (TodoPrefs(this).look == TodoPrefs.PLANNER) R.string.td_look_planner else R.string.td_look_sticky)
+                    }),
                     SettingsRow.Page(s(R.string.ts_reminders), org.fossify.commons.R.drawable.plenty_ic_bell, REMINDERS, summary = {
                         s(if (TodoReminders.on(this)) R.string.ts_on else R.string.ts_off)
                     }),
                     SettingsRow.Page(s(R.string.ts_accounts), org.fossify.commons.R.drawable.plenty_ic_sync, ACCOUNTS),
                     SettingsRow.Page(s(R.string.tb_backups), org.fossify.commons.R.drawable.plenty_ic_backup, BACKUPS),
+                    family.plenty.share.PlentyTransferActivity.row(this),
                 )
             ),
             SettingsSection(
@@ -100,6 +105,52 @@ class TodoSettingsActivity : TodoBaseActivity() {
             ),
         )
     )
+
+    private fun lists(): SettingsPage {
+        val p = TodoPrefs(this)
+        return SettingsPage(
+            LISTS, s(R.string.ts_lists), org.fossify.commons.R.drawable.plenty_ic_data, s(R.string.ts_lists_desc), listOf(
+                SettingsSection(
+                    null, listOf(
+                        SettingsRow.Choice(
+                            s(R.string.td_look), s(R.string.td_look_info),
+                            options = { listOf(TodoPrefs.STICKY to s(R.string.td_look_sticky), TodoPrefs.PLANNER to s(R.string.td_look_planner)) },
+                            get = { p.look },
+                            set = { TodoPrefs.pickLook(this, it); recreate() },
+                        ),
+                        SettingsRow.Choice(
+                            s(R.string.td_sort), s(R.string.td_sort_info),
+                            options = { listOf("custom" to s(R.string.td_sort_custom), "az" to s(R.string.td_sort_az), "za" to s(R.string.td_sort_za), "due" to s(R.string.td_sort_due)) },
+                            get = { p.listSort },
+                            set = { p.listSort = it },
+                        ),
+                        SettingsRow.Choice(
+                            s(R.string.td_view), null,
+                            options = { listOf(true to s(R.string.td_view_grid), false to s(R.string.td_view_list)) },
+                            get = { p.gridView },
+                            set = { p.gridView = it },
+                        ),
+                    )
+                ),
+                SettingsSection(
+                    s(R.string.ts_inside_list), listOf(
+                        SettingsRow.Choice(
+                            s(R.string.td_new_items), null,
+                            options = { listOf(true to s(R.string.td_new_items_top), false to s(R.string.td_new_items_bottom)) },
+                            get = { p.newAtTop },
+                            set = { p.newAtTop = it },
+                        ),
+                        SettingsRow.Toggle(s(R.string.td_ticked_bottom), s(R.string.td_ticked_bottom_info), { p.tickedToBottom }, { p.tickedToBottom = it }),
+                    )
+                ),
+                SettingsSection(
+                    s(R.string.td_shopping), listOf(
+                        SettingsRow.Toggle(s(R.string.td_shopping_tab), s(R.string.td_shopping_tab_info), { p.shoppingTab }, { p.shoppingTab = it }),
+                    )
+                ),
+            )
+        )
+    }
 
     private fun reminders() = SettingsPage(
         REMINDERS, s(R.string.ts_reminders), org.fossify.commons.R.drawable.plenty_ic_bell, s(R.string.ts_reminders_desc), listOf(
@@ -119,7 +170,25 @@ class TodoSettingsActivity : TodoBaseActivity() {
                         } catch (_: Exception) {
                         }
                     },
+                    SettingsRow.Action(s(R.string.td_day_reminder), s(R.string.td_day_reminder_info), value = {
+                        val at = TodoPrefs(this).dayReminderAt
+                        android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(TodoText.startOfDay(System.currentTimeMillis()) + at * 60_000L))
+                    }) {
+                        val at = TodoPrefs(this).dayReminderAt
+                        android.app.TimePickerDialog(this, { _, h, m ->
+                            TodoPrefs(this).dayReminderAt = h * 60 + m
+                            TodoReminders.schedule(this)
+                            screen.draw()
+                        }, at / 60, at % 60, android.text.format.DateFormat.is24HourFormat(this)).show()
+                    },
                     SettingsRow.Note(s(R.string.ts_reminders_note)),
+                )
+            ),
+            SettingsSection(
+                s(R.string.td_notify_label), listOf(
+                    SettingsRow.Toggle(s(R.string.td_notify_changes), s(R.string.td_notify_changes_info), { TodoPrefs(this).notifyChanges }, { TodoPrefs(this).notifyChanges = it; if (it) askForNotifications() }),
+                    SettingsRow.Toggle(s(R.string.td_notify_new), s(R.string.td_notify_new_info), { TodoPrefs(this).notifyNewLists }, { TodoPrefs(this).notifyNewLists = it; if (it) askForNotifications() }),
+                    SettingsRow.Note(s(R.string.td_notify_note)),
                 )
             ),
         )
@@ -219,6 +288,7 @@ class TodoSettingsActivity : TodoBaseActivity() {
 
     companion object {
         const val REMINDERS = "reminders"
+        const val LISTS = "lists"
         const val ACCOUNTS = "accounts"
         const val BACKUPS = "backups"
         const val ABOUT = "about"

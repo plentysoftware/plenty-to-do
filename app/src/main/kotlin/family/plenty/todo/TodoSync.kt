@@ -59,6 +59,8 @@ object TodoSync {
     }
 
     private fun syncOnce(context: Context) {
+        val changedLists = HashSet<String>()
+        val newLists = HashSet<String>()
         val client = Connect.client(context)
         val store = TodoStore.get(context)
 
@@ -134,10 +136,15 @@ object TodoSync {
             }
             val until = answer["until"]?.jsonPrimitive?.longOrNull ?: since
             more = answer["more"]?.jsonPrimitive?.booleanOrNull == true && until > since
-            store.applyFromServer(incoming, deleted, until, haLists)
+            store.applyFromServer(incoming, deleted, until, haLists).let {
+                changedLists.addAll(it.changedLists)
+                newLists.addAll(it.newLists)
+            }
             since = until
         }
-        if (store.since == 0L || haLists.isNotEmpty()) store.applyFromServer(emptyList(), emptySet(), since, haLists)
+        if (store.since == 0L || haLists.isNotEmpty()) store.applyFromServer(emptyList(), emptySet(), since, haLists).let { newLists.addAll(it.newLists) }
+        // a quiet notification per changed list (and for new lists), only while the app isn't open
+        TodoNotify.afterSync(context, changedLists, newLists)
     }
 
     fun toData(item: TodoItem) = buildJsonObject {
