@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The Sticky note look: charcoal bars and sticky yellow (Make it yours changes them) -->
-    <color name="plenty_default_bar">#FF2A2823</color>
-    <color name="plenty_default_accent">#FFF5C842</color>
     <!-- behind the logo -->
-    <color name="todo_icon_background">#FF2A2823</color>
 </resources>

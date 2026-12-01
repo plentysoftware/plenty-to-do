@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="todo_icon_background">#FF2A2823</color>
+    <color name="plenty_default_bar">#FF2A2823</color>
+    <color name="plenty_default_accent">#FFF5C842</color>
+</resources>

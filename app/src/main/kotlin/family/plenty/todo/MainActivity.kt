@@ -1,5 +1,7 @@
 package family.plenty.todo
 
+import family.plenty.ui.showPlenty
+
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
@@ -91,6 +93,8 @@ class MainActivity : TodoBaseActivity() {
         binding.mainNew.setOnClickListener { add() }
         touch.attachToRecyclerView(binding.mainList)
         store.onChange(changed)
+        // first open: the shared welcome, privacy, backup and server screens, then pick a look
+        family.plenty.welcome.PlentyWelcome.maybeShow(this)
         if (!prefs.welcomed) {
             prefs.welcomed = true
             WelcomeDialog(this)
@@ -311,7 +315,7 @@ class MainActivity : TodoBaseActivity() {
                     startArranging(first)
                 }
                 .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-                .show()
+                .showPlenty(this)
             return
         }
         arranging = true

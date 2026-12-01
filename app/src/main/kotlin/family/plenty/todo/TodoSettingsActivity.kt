@@ -73,13 +73,15 @@ class TodoSettingsActivity : TodoBaseActivity() {
         )
         SharedPages.MAKE_IT_YOURS -> SharedPages.makeItYours(this)
         SharedPages.ACCESSIBILITY -> SharedPages.accessibility(this)
+        SharedPages.PRIVACY -> SharedPages.privacy(this, redraw = { screen.draw() })
+        SharedPages.ADVANCED -> SharedPages.advanced(this)
         else -> null
     }
 
     private fun main() = SettingsPage(
-        PlentySettingsScreen.MAIN, s(R.string.td_settings), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.ts_desc), listOf(
+        PlentySettingsScreen.MAIN, s(org.fossify.commons.R.string.settings), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.ts_desc), listOf(
             SettingsSection(
-                null, listOf(
+                s(R.string.tsl_lists), listOf(
                     SettingsRow.Page(s(R.string.ts_lists), org.fossify.commons.R.drawable.plenty_ic_data, LISTS, summary = {
                         s(if (TodoPrefs(this).look == TodoPrefs.PLANNER) R.string.td_look_planner else R.string.td_look_sticky)
                     }),
@@ -89,16 +91,18 @@ class TodoSettingsActivity : TodoBaseActivity() {
                     SettingsRow.Page(s(R.string.ts_accounts), org.fossify.commons.R.drawable.plenty_ic_sync, ACCOUNTS),
                     SettingsRow.Page(s(R.string.tb_backups), org.fossify.commons.R.drawable.plenty_ic_backup, BACKUPS),
                     family.plenty.share.PlentyTransferActivity.row(this),
+                    SettingsRow.Page(s(org.fossify.commons.R.string.plenty_privacy), org.fossify.commons.R.drawable.plenty_ic_lock, SharedPages.PRIVACY),
+                    SettingsRow.Page(s(org.fossify.commons.R.string.plenty_advanced), org.fossify.commons.R.drawable.plenty_ic_key, SharedPages.ADVANCED),
                 )
             ),
             SettingsSection(
-                null, listOf(
+                s(R.string.tsl_look), listOf(
                     SettingsRow.Page(s(org.fossify.commons.R.string.plenty_make_it_yours), org.fossify.commons.R.drawable.plenty_ic_palette, SharedPages.MAKE_IT_YOURS),
                     SettingsRow.Page(s(org.fossify.commons.R.string.plenty_accessibility), org.fossify.commons.R.drawable.plenty_ic_accessibility, SharedPages.ACCESSIBILITY),
                 )
             ),
             SettingsSection(
-                null, listOf(
+                s(R.string.tsl_help), listOf(
                     SettingsRow.Action(s(R.string.ts_feedback), value = { s(R.string.ts_feedback_value) }) { open(it, "$REPO/issues") },
                     SettingsRow.Page(s(R.string.ts_about), org.fossify.commons.R.drawable.plenty_ic_about, ABOUT),
                 )
