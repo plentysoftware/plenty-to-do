@@ -154,7 +154,7 @@ class TodoSheet(
     private val store = TodoStore.get(activity)
     private val prefs = TodoPrefs(activity)
     private val dialog = BottomSheetDialog(activity)
-    private val text = activity.getProperTextColor()
+    private val ink = activity.getProperTextColor()
     private val accent = activity.getProperPrimaryColor()
 
     private var list = item?.list ?: startList
@@ -177,14 +177,14 @@ class TodoSheet(
     init {
         root.background = PlentyUi.rounded(activity, activity.getProperBackgroundColor(), 28, bottom = false)
         // the handle
-        root.addView(View(activity).apply { background = PlentyUi.rounded(activity, PlentyTheme.mix(text, activity.getProperBackgroundColor(), 0.7f), 3) }, LinearLayout.LayoutParams(PlentyUi.dp(activity, 40), PlentyUi.dp(activity, 5)).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = PlentyUi.dp(activity, 12) })
+        root.addView(View(activity).apply { background = PlentyUi.rounded(activity, PlentyTheme.mix(ink, activity.getProperBackgroundColor(), 0.7f), 3) }, LinearLayout.LayoutParams(PlentyUi.dp(activity, 40), PlentyUi.dp(activity, 5)).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = PlentyUi.dp(activity, 12) })
         root.addView(PlentyUi.text(activity, activity.getString(if (item == null) R.string.td_new_todo else R.string.td_edit), 1.2f, bold = true).apply { ViewCompat.setAccessibilityHeading(this, true) })
         title.apply {
             setText(item?.title.orEmpty())
             hint = activity.getString(if (store.list(list)?.isShopping == true) R.string.td_title_shopping else R.string.td_title)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or InputType.TYPE_TEXT_FLAG_MULTI_LINE
-            setTextColor(text)
-            setHintTextColor(PlentyTheme.mix(text, activity.getProperBackgroundColor(), 0.45f))
+            setTextColor(ink)
+            setHintTextColor(PlentyTheme.mix(ink, activity.getProperBackgroundColor(), 0.45f))
             textSize = 18f
             minHeight = PlentyUi.dp(activity, 56)
             contentDescription = hint
@@ -196,8 +196,8 @@ class TodoSheet(
             setText(item?.notes.orEmpty())
             hint = activity.getString(R.string.td_notes)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or InputType.TYPE_TEXT_FLAG_MULTI_LINE
-            setTextColor(text)
-            setHintTextColor(PlentyTheme.mix(text, activity.getProperBackgroundColor(), 0.45f))
+            setTextColor(ink)
+            setHintTextColor(PlentyTheme.mix(ink, activity.getProperBackgroundColor(), 0.45f))
             minHeight = PlentyUi.dp(activity, 72)
             gravity = Gravity.TOP
             contentDescription = hint
@@ -227,11 +227,11 @@ class TodoSheet(
         ViewCompat.setAccessibilityHeading(this, true)
     }
 
-    private fun chip(words: String, on: Boolean, onTap: () -> Unit) = PlentyUi.text(activity, words, 0.9f, color = if (on) PlentyTheme.onColor(accent) else text, bold = on).apply {
+    private fun chip(words: String, on: Boolean, onTap: () -> Unit) = PlentyUi.text(activity, words, 0.9f, color = if (on) PlentyTheme.onColor(accent) else ink, bold = on).apply {
         gravity = Gravity.CENTER
         minHeight = PlentyUi.dp(activity, if (PlentyTheme.bigTouch(activity)) 52 else 44)
         setPadding(PlentyUi.dp(activity, 16), 0, PlentyUi.dp(activity, 16), 0)
-        background = PlentyUi.rounded(activity, if (on) accent else PlentyUi.cardColor(activity), 22, stroke = if (on) 0 else PlentyTheme.mix(text, activity.getProperBackgroundColor(), 0.75f))
+        background = PlentyUi.rounded(activity, if (on) accent else PlentyUi.cardColor(activity), 22, stroke = if (on) 0 else PlentyTheme.mix(ink, activity.getProperBackgroundColor(), 0.75f))
         contentDescription = words
         ViewCompat.setAccessibilityDelegate(this, object : androidx.core.view.AccessibilityDelegateCompat() {
             override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
@@ -337,7 +337,7 @@ class TodoSheet(
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, PlentyUi.dp(activity, 12), 0, 0)
         }
-        fun button(words: String, filled: Boolean, danger: Boolean = false, onTap: () -> Unit) = PlentyUi.text(activity, words, 0.95f, color = if (filled) PlentyTheme.onColor(accent) else if (danger) PlentyTheme.readableAccent(0xFFD32F2F.toInt(), activity.getProperBackgroundColor(), true) else text, bold = true).apply {
+        fun button(words: String, filled: Boolean, danger: Boolean = false, onTap: () -> Unit) = PlentyUi.text(activity, words, 0.95f, color = if (filled) PlentyTheme.onColor(accent) else if (danger) PlentyTheme.readableAccent(0xFFD32F2F.toInt(), activity.getProperBackgroundColor(), true) else ink, bold = true).apply {
             gravity = Gravity.CENTER
             minHeight = PlentyUi.dp(activity, 52)
             setPadding(PlentyUi.dp(activity, 18), 0, PlentyUi.dp(activity, 18), 0)
