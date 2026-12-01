@@ -1,1 +1,0 @@
-First release (0.1.0 beta): lists with Sticky notes or Planner looks, your own colours and icon, due dates, reminders and repeats, Today with search, a Shopping tab, Home Assistant to-do lists both ways, phone-to-phone sharing over Wi-Fi, and automatic backups.

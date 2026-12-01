@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plenty To Do</string>
+    <string name="app_launcher_name">Plenty To Do</string>
+
+    <!-- Main screen -->
+    <string name="td_search">Search to-dos</string>
+    <string name="td_settings">Settings</string>
+    <string name="td_new_list">New list</string>
+    <string name="td_edit_list">Change list</string>
+    <string name="td_today">Today</string>
+    <string name="td_today_detail">Due today, or late</string>
+    <string name="td_upcoming">Upcoming</string>
+    <string name="td_upcoming_detail">Due after today</string>
+    <string name="td_tomorrow">Tomorrow</string>
+    <string name="td_yesterday">Yesterday</string>
+    <string name="td_all_done">All done</string>
+    <string name="td_nothing_found">No to-dos match</string>
+    <string name="td_ha_badge">Home Assistant</string>
+    <string name="td_shared">Shared</string>
+    <string name="td_left_count">%1$s left</string>
+
+    <!-- A list -->
+    <string name="td_add_hint">Add a to-do</string>
+    <string name="td_add">Add</string>
+    <string name="td_share">Share as text</string>
+    <string name="td_clear_done">Clear done ones</string>
+    <string name="td_delete_list">Delete list</string>
+    <string name="td_delete_list_confirm">Delete the list \"%1$s\" and every to-do in it?</string>
+    <string name="td_add_first">Nothing here yet. Type below to add your first to-do.</string>
+    <string name="td_nothing_due">Nothing due. Nice.</string>
+    <string name="td_done_count_hide">Done (%1$d), tap to hide</string>
+    <string name="td_done_count_show">Done (%1$d), tap to show</string>
+    <string name="td_ha_list_info">Kept in step with Home Assistant through Plenty Connect.</string>
+    <string name="td_shared_info">Shared with your household through Plenty Connect.</string>
+    <string name="td_mark_done">Mark done</string>
+    <string name="td_mark_not_done">Mark not done</string>
+
+    <!-- Changing a list -->
+    <string name="td_list_name">List name</string>
+    <string name="td_colour">Colour</string>
+    <string name="td_colour_n">Colour %1$d</string>
+    <string name="td_share_household">Share with the household</string>
+    <string name="td_share_household_info">Everyone on your Plenty Connect server sees and changes this list.</string>
+    <string name="td_ha_list">Home Assistant list</string>
+    <string name="td_ha_none">None</string>
+    <string name="td_name_needed">Give it a name first</string>
+    <string name="td_name_taken">There\'s already a list with that name</string>
+
+    <!-- Changing a to-do -->
+    <string name="td_edit">Change to-do</string>
+    <string name="td_title">What needs doing</string>
+    <string name="td_done">Done</string>
+    <string name="td_due">Due</string>
+    <string name="td_no_due">No due date</string>
+    <string name="td_clear">Clear</string>
+    <string name="td_remind">Remind me when it\'s due</string>
+    <string name="td_list">List</string>
+    <string name="td_move">Move to list</string>
+    <string name="td_notes">Notes</string>
+    <string name="td_add_time">Add a time too?</string>
+    <string name="td_pick_time">Pick a time</string>
+    <string name="td_all_day">All day</string>
+    <string name="td_delete_confirm">Delete \"%1$s\"?</string>
+
+    <!-- Reminders -->
+    <string name="td_channel">Due to-dos</string>
+
+    <!-- Settings -->
+    <string name="ts_desc">Reminders, syncing, backups and how Plenty To Do looks.</string>
+    <string name="ts_on">On</string>
+    <string name="ts_off">Off</string>
+    <string name="ts_reminders">Reminders</string>
+    <string name="ts_reminders_desc">A notification when a to-do with a time is due.</string>
+    <string name="ts_remind">Remind me</string>
+    <string name="ts_remind_info">When a to-do has a due time, Plenty To Do shows a notification at that time, with a Done button. All-day to-dos don\'t remind. You can turn it off for one to-do when you change it.</string>
+    <string name="ts_exact">Exact times</string>
+    <string name="ts_exact_info">Android may hold reminders back a few minutes to save battery. Allowing alarms and reminders makes them arrive on the minute.</string>
+    <string name="ts_exact_off">Not allowed, tap to allow</string>
+    <string name="ts_reminders_note">Reminders still come after the phone restarts. The next 40 due to-dos are set at a time.</string>
+    <string name="ts_accounts">Accounts and sync</string>
+    <string name="ts_accounts_desc">Keep your lists on your household\'s own server, share them, and link them with Home Assistant.</string>
+    <string name="ts_sync_todo">To-dos</string>
+    <string name="ts_ha">Home Assistant</string>
+    <string name="ts_ha_status">Home Assistant</string>
+    <string name="ts_ha_needs_connect">Connect to Plenty Connect first</string>
+    <string name="ts_ha_not_linked">Not linked on your server</string>
+    <string name="ts_ha_lists">Linked, %1$d lists</string>
+    <string name="ts_ha_note">Link Home Assistant in your Plenty Connect server\'s settings. Then change a list here and pick which Home Assistant list it\'s kept in step with, like the shopping list.</string>
+    <string name="ts_feedback">Send feedback</string>
+    <string name="ts_feedback_value">Report a problem or suggest an idea</string>
+    <string name="ts_about">About</string>
+    <string name="ts_about_desc">Version, licence and where Plenty To Do comes from.</string>
+    <string name="ts_version">Version</string>
+    <string name="ts_licence">Licence</string>
+    <string name="ts_licence_value">GPL-3.0: free and open source</string>
+    <string name="ts_source">Source code</string>
+    <string name="ts_privacy">Plenty To Do has no ads, no tracking and no account. Your lists stay on this phone unless you set up syncing.</string>
+
+    <!-- Backups -->
+    <string name="tb_backups">Backups</string>
+    <string name="tb_desc">Every list and to-do in one file, in a folder you pick and on your server.</string>
+    <string name="tb_now">Back up now</string>
+    <string name="tb_never">No backups yet</string>
+    <string name="tb_last">Last backup: %1$s</string>
+    <string name="tb_backing_up">Backing up…</string>
+    <string name="tb_done">Backed up</string>
+    <string name="tb_daily">Back up every day</string>
+    <string name="tb_daily_info">When you open Plenty To Do and the last backup is more than a day old, a new one is made in the background.</string>
+    <string name="tb_restore">Restore from a backup</string>
+    <string name="tb_restore_info">Pick a plenty-to-do backup file. Lists and to-dos you don\'t have are added back; nothing you have now is removed.</string>
+    <string name="tb_restored">Backup restored</string>
+    <string name="tb_not_backup">That file isn\'t a Plenty To Do backup.</string>
+    <string name="tb_where">Where backups go</string>
+    <string name="tb_folder">Folder</string>
+    <string name="tb_folder_info">Any folder on this phone or a cloud folder. The newest 10 backups are kept there.</string>
+    <string name="tb_pick">Pick a folder</string>
+    <string name="tb_server">Keep a copy on Plenty Connect</string>
+    <string name="tb_server_info">Your server keeps the last 10 backups from this phone.</string>
+    <string name="tb_nowhere">Pick a folder or connect to Plenty Connect first.</string>
+    <string name="tb_folder_gone">The backup folder can\'t be opened any more. Pick it again.</string>
+</resources>
