@@ -165,6 +165,14 @@
     <string name="td_and_more">and %1$d more</string>
     <string name="td_ha_short">HA</string>
     <string name="td_is_shopping">Shopping list</string>
+    <plurals name="td_bin_items">
+        <item quantity="one">%d to-do</item>
+        <item quantity="other">%d to-dos</item>
+    </plurals>
+    <plurals name="td_bin_done">
+        <item quantity="one">%d ticked to-do</item>
+        <item quantity="other">%d ticked to-dos</item>
+    </plurals>
     <plurals name="td_to_do_count">
         <item quantity="one">%d to do</item>
         <item quantity="other">%d to do</item>
