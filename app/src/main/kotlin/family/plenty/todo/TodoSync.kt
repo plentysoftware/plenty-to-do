@@ -22,8 +22,12 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Home Assistant itself is left to the server: it keeps Home Assistant's to-do lists in step every minute,
  * and those lists show here with the Home Assistant badge.
  *
- * If the same to-do changed on the server and here before a sync, the server's copy wins (it may have come
- * from Home Assistant); your change is dropped. Anything you change while offline goes up next time.
+ * If the same to-do changed on the server and here before a sync, the last change wins (0.6 servers keep the
+ * copy it replaced). Anything you change while offline goes up next time.
+ *
+ * The household's own lists (made on the server's web page, or by an admin) come as records of their own
+ * (data.kind "list"): they show here with their name, colour and who they're shared with, and their to-dos belong
+ * to the household (data.listId says which list), so everyone the list is shared with "can change" can change them.
  */
 object TodoSync {
     const val TODO = "todo"
@@ -34,6 +38,11 @@ object TodoSync {
 
     /** Home Assistant on the server: connected, and which lists. Saved from the last sync. */
     fun haConnected(c: Context) = prefs(c).getBoolean("ha", false)
+    /** Whether you're an admin on the server (admins can change every household list). From the last sync. */
+    fun isAdmin(c: Context) = prefs(c).getBoolean("admin", false)
+    /** Can you add to and change this list? Not if it's shared view only (unless you're an admin and it's the household's). */
+    fun canChange(c: Context, list: TodoList?) = list == null || !list.viewOnly || (list.isHousehold && isAdmin(c)) || list.owner == Connect.client(c).personId
+
     fun haLists(c: Context): Map<String, String> = prefs(c).getStringSet("ha_lists", emptySet())!!.associate { it.substringBefore('\t') to it.substringAfter('\t') }
 
     fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
@@ -65,7 +74,9 @@ object TodoSync {
         val store = TodoStore.get(context)
 
         // 1. Who's there, and Home Assistant's lists
-        val hello = client.call("GET", "/api/v1/hello?app=todo&version=" + Connect.appVersion(context)).jsonObject
+        val hello = client.hello()
+        val admin = (hello["you"] as? JsonObject)?.get("person")?.let { it as? JsonObject }?.get("admin")?.jsonPrimitive?.booleanOrNull == true
+        prefs(context).edit().putBoolean("admin", admin).apply()
         val ha = hello["homeAssistant"] as? JsonObject
         val connected = ha?.get("connected")?.jsonPrimitive?.booleanOrNull == true
         val haLists = if (connected) {
@@ -78,18 +89,49 @@ object TodoSync {
         }
         prefs(context).edit().putBoolean("ha", connected).putStringSet("ha_lists", haLists.map { "${it.key}\t${it.value}" }.toSet()).apply()
 
-        // 2. Send what changed here
+        // 2. Send what changed here: household lists first (so their to-dos can name them), then to-dos
+        val lists = store.listsToSend()
+        if (lists.isNotEmpty()) {
+            val body = buildJsonObject {
+                put("lastWins", true)
+                put("changes", JsonArray(lists.map { l ->
+                    buildJsonObject {
+                        put("c", TODO)
+                        put("id", l.serverId!!)
+                        put("base", l.rev)
+                        put("owner", "household")
+                        put("share", l.share)
+                        put("deleted", l.deleted)
+                        if (!l.deleted) put("data", listData(l))
+                    }
+                }))
+            }
+            val results = client.call("POST", "/api/v1/sync", body).jsonObject["results"]?.jsonArray ?: JsonArray(emptyList())
+            val ok = HashMap<String, Long>()
+            val refused = HashSet<String>()
+            results.forEachIndexed { i, e ->
+                val r = e.jsonObject
+                val l = lists.getOrNull(i) ?: return@forEachIndexed
+                if (r["ok"]?.jsonPrimitive?.booleanOrNull == true) ok[l.serverId!!] = r["rev"]?.jsonPrimitive?.longOrNull ?: 0 else refused.add(l.serverId!!)
+            }
+            store.markListsSent(ok, refused)
+        }
+        val byName = store.lists().associateBy { it.name }
         val dirty = store.allRaw().filter { it.dirty }
         dirty.chunked(500).forEach { batch ->
             val body = buildJsonObject {
+                put("lastWins", true)
                 put("changes", JsonArray(batch.map { item ->
+                    val list = byName[item.list]
                     buildJsonObject {
                         put("c", TODO)
                         put("id", item.id)
                         put("base", item.rev)
-                        put("share", item.share)
+                        // on a household list: the household's, shared as the list is
+                        if (list?.isHousehold == true) put("owner", "household")
+                        put("share", if (list?.isHousehold == true) list.share else item.share)
                         put("deleted", item.deleted)
-                        if (!item.deleted) put("data", toData(item))
+                        if (!item.deleted) put("data", toData(item, list))
                     }
                 }))
             }
@@ -124,16 +166,24 @@ object TodoSync {
             val answer = client.call("GET", "/api/v1/sync?c=$TODO&since=$since&limit=500").jsonObject
             val changes = answer["changes"]?.jsonArray ?: JsonArray(emptyList())
             val incoming = ArrayList<TodoItem>()
+            val defs = ArrayList<TodoList>()
             val deleted = HashSet<String>()
             changes.forEach { element ->
                 val ch = element.jsonObject
                 val id = ch["id"]!!.jsonPrimitive.content
-                if (ch["deleted"]?.jsonPrimitive?.booleanOrNull == true || ch["data"] !is JsonObject) {
+                val d = ch["data"] as? JsonObject
+                if (ch["deleted"]?.jsonPrimitive?.booleanOrNull == true || d == null) {
                     deleted.add(id)
+                } else if (d["kind"]?.jsonPrimitive?.contentOrNull == "list") {
+                    defs.add(listFrom(id, d, ch))
                 } else {
-                    incoming.add(fromData(id, ch["data"]!!.jsonObject, ch["rev"]?.jsonPrimitive?.longOrNull ?: 0, ch["share"]?.jsonPrimitive?.contentOrNull ?: "private"))
+                    incoming.add(fromData(id, d, ch["rev"]?.jsonPrimitive?.longOrNull ?: 0, ch["share"]?.jsonPrimitive?.contentOrNull ?: "private"))
                 }
             }
+            store.applyListDefs(defs, deleted)
+            // a to-do on a household list names the list by its id: use its name here (it may have been renamed)
+            val names = store.lists().filter { it.serverId != null }.associate { it.serverId to it.name }
+            incoming.replaceAll { item -> item.listId?.let { names[it] }?.let { item.copy(list = it) } ?: item }
             val until = answer["until"]?.jsonPrimitive?.longOrNull ?: since
             more = answer["more"]?.jsonPrimitive?.booleanOrNull == true && until > since
             store.applyFromServer(incoming, deleted, until, haLists).let {
@@ -147,8 +197,25 @@ object TodoSync {
         TodoNotify.afterSync(context, changedLists, newLists)
     }
 
-    fun toData(item: TodoItem) = buildJsonObject {
+    private fun listData(l: TodoList) = buildJsonObject {
+        put("kind", "list")
+        put("name", l.name)
+        put("list", l.name)
+        if (l.color != 0) put("color", String.format("#%06X", l.color and 0xFFFFFF))
+    }
+
+    private fun listFrom(id: String, d: JsonObject, ch: JsonObject): TodoList {
+        val name = d["name"]?.jsonPrimitive?.contentOrNull ?: d["list"]?.jsonPrimitive?.contentOrNull ?: TodoStore.DEFAULT_LIST
+        val colour = d["color"]?.jsonPrimitive?.contentOrNull?.let { c -> try { android.graphics.Color.parseColor(c) } catch (_: Exception) { 0 } } ?: 0
+        return TodoList(
+            name = name, color = colour, share = ch["share"]?.jsonPrimitive?.contentOrNull ?: "household",
+            serverId = id, owner = ch["owner"]?.jsonPrimitive?.contentOrNull, rev = ch["rev"]?.jsonPrimitive?.longOrNull ?: 0,
+        )
+    }
+
+    fun toData(item: TodoItem, list: TodoList? = null) = buildJsonObject {
         put("list", item.list)
+        (list?.serverId ?: item.listId)?.let { put("listId", it) }
         put("title", item.title)
         put("done", item.done)
         item.due?.let { put("due", it) }
@@ -170,6 +237,7 @@ object TodoSync {
         order = (d["order"] as? JsonPrimitive)?.doubleOrNull ?: 0.0,
         ha = (d["ha"] as? JsonPrimitive)?.contentOrNull,
         haList = (d["haList"] as? JsonPrimitive)?.contentOrNull,
+        listId = (d["listId"] as? JsonPrimitive)?.contentOrNull,
         rev = rev,
         dirty = false,
         share = share,
