@@ -31,9 +31,12 @@ class TodoSettingsActivity : TodoBaseActivity() {
 
     private val pickRestore = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
-            val problem = TodoBackup.restore(this, uri)
-            toast(problem ?: s(R.string.tb_restored))
-            if (problem == null) TodoSync.maybeSync(this, force = true)
+            // a backup with a password: asked for first
+            family.plenty.share.PlentyProtect.prepareImport(this, uri) {
+                val problem = TodoBackup.restore(this, uri)
+                toast(problem ?: s(R.string.tb_restored))
+                if (problem == null) TodoSync.maybeSync(this, force = true)
+            }
         }
     }
 
@@ -235,6 +238,7 @@ class TodoSettingsActivity : TodoBaseActivity() {
                         }
                     },
                     SettingsRow.Toggle(s(R.string.tb_daily), s(R.string.tb_daily_info), { TodoBackup.daily(this) }, { TodoBackup.setDaily(this, it) }),
+                    family.plenty.share.PlentyBackupLock.row(this) { screen.draw() },
                     SettingsRow.Action(s(R.string.tb_restore), s(R.string.tb_restore_info)) {
                         try {
                             pickRestore.launch(arrayOf("application/json", "application/octet-stream", "text/plain"))

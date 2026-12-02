@@ -55,8 +55,10 @@ object TodoBackup {
                 var saved = false
                 folder(app)?.let { tree ->
                     val dir = DocumentFile.fromTreeUri(app, tree) ?: throw IllegalStateException(app.getString(R.string.tb_folder_gone))
-                    val file = dir.createFile("application/json", name) ?: throw IllegalStateException(app.getString(R.string.tb_folder_gone))
-                    app.contentResolver.openOutputStream(file.uri)!!.use { it.write(bytes) }
+                    // locked with the backup password, if one is set (Backups, Password for backups)
+                    val (locked, lockedName) = family.plenty.share.PlentyBackupLock.apply(app, bytes, name)
+                    val file = dir.createFile(if (lockedName != name) "application/octet-stream" else "application/json", lockedName) ?: throw IllegalStateException(app.getString(R.string.tb_folder_gone))
+                    app.contentResolver.openOutputStream(file.uri)!!.use { it.write(locked) }
                     dir.listFiles().filter { it.name?.startsWith("plenty-to-do-") == true }.sortedByDescending { it.name }.drop(KEEP).forEach {
                         try {
                             DocumentsContract.deleteDocument(app.contentResolver, it.uri)
@@ -82,7 +84,7 @@ object TodoBackup {
 
     /** Puts back the lists and to-dos from a backup file. Returns a problem, or null when it worked. */
     fun restore(context: Context, uri: Uri): String? = try {
-        val text = context.contentResolver.openInputStream(uri)!!.use { it.readBytes().toString(Charsets.UTF_8) }
+        val text = family.plenty.share.PlentyProtect.openInput(context, uri).use { it.readBytes().toString(Charsets.UTF_8) }
         TodoStore.get(context).importJson(text)
         TodoReminders.schedule(context)
         null
