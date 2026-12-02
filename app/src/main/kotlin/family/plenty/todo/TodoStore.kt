@@ -21,8 +21,19 @@ data class TodoList(
     val pinned: Boolean = false,
     /** Tucked away in Archived (still synced). This phone only. */
     val archived: Boolean = false,
+    // Plenty Connect 0.6: a list the household owns (made on the server's web page, or by an admin), kept as its own
+    // record (data.kind "list"). Every admin can rename, recolour, re-share or delete it; others what its share says.
+    val serverId: String? = null,
+    val owner: String? = null,
+    val rev: Long = 0,
+    val dirty: Boolean = false,
+    val deleted: Boolean = false,
 ) {
     val isShopping get() = kind == "shopping"
+    val isHousehold get() = owner == "household"
+    /** Shared with the household (can change or view only). */
+    val isShared get() = share.startsWith("household") || share.startsWith("people:")
+    val viewOnly get() = share.endsWith(":view")
 }
 
 @Serializable
@@ -51,6 +62,8 @@ data class TodoItem(
     val share: String = "private",
     val ha: String? = null,
     val haList: String? = null,
+    /** On a household list: that list's record id on the server. */
+    val listId: String? = null,
 )
 
 /**
@@ -91,9 +104,10 @@ class TodoStore internal constructor(private val file: File) {
 
     /** Lists in order, including lists that only exist because to-dos (from the server) are in them. */
     fun lists(): List<TodoList> {
+        val live = data.lists.filter { !it.deleted }
         val known = data.lists.map { it.name }.toSet()
         val extra = data.items.filter { !it.deleted && it.list !in known }.map { it.list }.distinct().map { TodoList(it, share = "household") }
-        return (data.lists + extra).sortedWith(compareBy<TodoList> { it.order }.thenBy { it.name.lowercase() })
+        return (live + extra).sortedWith(compareBy<TodoList> { it.order }.thenBy { it.name.lowercase() })
     }
 
     fun list(name: String) = lists().firstOrNull { it.name == name }
@@ -113,7 +127,9 @@ class TodoStore internal constructor(private val file: File) {
         save(data.copy(lists = data.lists + list.copy(order = (data.lists.maxOfOrNull { it.order } ?: 0) + 1)))
     }
 
-    fun updateList(old: String, list: TodoList) {
+    fun updateList(old: String, list0: TodoList) {
+        // a household list: the change goes to the server too (an admin's, or anyone's if it's "can change")
+        val list = if (list0.serverId != null) list0.copy(dirty = true) else list0
         val lists = (if (data.lists.any { it.name == old }) data.lists.map { if (it.name == old) list else it } else data.lists + list)
         // the list's to-dos follow it (new name, who it's shared with)
         val items = data.items.map {
@@ -144,7 +160,9 @@ class TodoStore internal constructor(private val file: File) {
             val keep = BinCopy(list = list, items = items)
             family.plenty.bin.PlentyBin.put(c, BIN_LIST, name, c.resources.getQuantityString(R.plurals.td_bin_items, items.size, items.size), json.encodeToString(BinCopy.serializer(), keep))
         }
-        save(data.copy(lists = data.lists.filter { it.name != name }, items = data.items.map { if (it.list == name) it.copy(deleted = true, dirty = true, updated = now) else it }))
+        // a household list is deleted on the server too (kept here, hidden, until the server knows)
+        val lists = data.lists.mapNotNull { if (it.name != name) it else if (it.serverId != null) it.copy(deleted = true, dirty = true) else null }
+        save(data.copy(lists = lists, items = data.items.map { if (it.list == name) it.copy(deleted = true, dirty = true, updated = now) else it }))
     }
 
     /** Adds a to-do at the top of the list (or the bottom, [top] false). */
@@ -229,6 +247,57 @@ class TodoStore internal constructor(private val file: File) {
         save(data.copy(items = byId.values.toList(), lists = lists, since = maxOf(data.since, newSince)))
         val newFromItems = byId.values.filter { !it.deleted }.map { it.list }.toSet() - knownLists
         return Incoming(changed - added - newFromItems, added + newFromItems)
+    }
+
+    /** Left the server: start from the beginning if this phone joins again; the household's lists stay as your own. */
+    fun forgetServer() {
+        save(data.copy(
+            since = 0,
+            lists = data.lists.filter { !it.deleted }.map { it.copy(serverId = null, owner = null, rev = 0, dirty = false) },
+            items = data.items.map { it.copy(rev = 0, dirty = true, listId = null) },
+        ))
+    }
+
+    /** The household's lists from the server (records with data.kind "list"), and ones deleted there. */
+    fun applyListDefs(defs: List<TodoList>, deletedIds: Set<String>) {
+        if (defs.isEmpty() && deletedIds.none { id -> data.lists.any { it.serverId == id } }) return
+        var lists = data.lists
+        var items = data.items
+        for (d in defs) {
+            val local = lists.firstOrNull { it.serverId == d.serverId } ?: lists.firstOrNull { it.serverId == null && it.name.equals(d.name, true) }
+            if (local?.dirty == true) continue // a change here goes first
+            if (local == null) {
+                lists = lists + d.copy(order = (lists.maxOfOrNull { it.order } ?: 0) + 1)
+            } else {
+                // a rename on the server: the list's to-dos follow it
+                if (local.name != d.name) items = items.map { if (it.list == local.name) it.copy(list = d.name) else it }
+                lists = lists.map { if (it === local) d.copy(order = local.order, pinned = local.pinned, archived = local.archived, kind = local.kind, color = if (d.color != 0) d.color else local.color) else it }
+            }
+        }
+        for (id in deletedIds) {
+            val gone = lists.firstOrNull { it.serverId == id } ?: continue
+            if (gone.dirty && !gone.deleted) continue
+            lists = lists.filter { it !== gone }
+            items = items.filter { it.list != gone.name || it.dirty }
+        }
+        save(data.copy(lists = lists, items = items))
+    }
+
+    /** Household lists changed here, to send. */
+    fun listsToSend() = data.lists.filter { it.dirty && it.serverId != null }
+
+    /** After sending lists: the server's revision, or (refused) take the server's copy back on the next full sync. */
+    fun markListsSent(results: Map<String, Long>, refused: Set<String>) {
+        save(data.copy(
+            lists = data.lists.mapNotNull { l ->
+                when (l.serverId) {
+                    in results -> if (l.deleted) null else l.copy(rev = results[l.serverId]!!, dirty = false)
+                    in refused -> if (l.deleted) l.copy(deleted = false, dirty = false) else l.copy(dirty = false)
+                    else -> l
+                }
+            },
+            since = if (refused.isNotEmpty()) 0 else data.since,
+        ))
     }
 
     /** After sending: record the server's revision, and drop deleted to-dos the server now knows about. */

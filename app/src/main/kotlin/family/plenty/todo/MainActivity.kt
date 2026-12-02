@@ -125,7 +125,7 @@ class MainActivity : TodoBaseActivity() {
         TodoReminders.schedule(this)
         TodoSync.maybeSync(this) { runOnUiThread { draw() } }
         TodoBackup.maybeDaily(this)
-        TodoWorker.schedule(this)
+        family.plenty.connect.ConnectSync.schedule(this)
         TodoNotify.appOpen(this)
     }
 
@@ -257,7 +257,7 @@ class MainActivity : TodoBaseActivity() {
         var lists = store.lists().filter { it.isShopping == shopping }
         lists = when (chip) {
             PINNED -> lists.filter { it.pinned && !it.archived }
-            SHARED -> lists.filter { (it.share == "household" || it.haList != null) && !it.archived }
+            SHARED -> lists.filter { (it.isShared || it.haList != null) && !it.archived }
             ARCHIVED -> lists.filter { it.archived }
             else -> lists.filter { !it.archived }
         }
@@ -494,7 +494,7 @@ class MainActivity : TodoBaseActivity() {
                 setPadding(PlentyUi.dp(context, 6), PlentyUi.dp(context, 1), PlentyUi.dp(context, 6), PlentyUi.dp(context, 1))
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = PlentyUi.dp(context, 6) })
             // Home Assistant lists wear the Home Assistant colour (Settings > Make it yours)
-            if (list.haList != null) badge(context.getString(R.string.td_ha_short), PlentyTheme.haColour(context)) else if (list.share == "household") badge(context.getString(R.string.td_shared))
+            if (list.haList != null) badge(context.getString(R.string.td_ha_short), PlentyTheme.haColour(context)) else if (list.isHousehold) badge(context.getString(R.string.td_household)) else if (list.isShared) badge(context.getString(R.string.td_shared))
             progress.visibility = if (planner && items.isNotEmpty()) VISIBLE else GONE
             progress.progress = if (items.isEmpty()) 0 else (100 * (items.size - open.size) / items.size)
             progress.progressTintList = ColorStateList.valueOf(context.getProperPrimaryColor())
@@ -519,7 +519,7 @@ class MainActivity : TodoBaseActivity() {
             contentDescription = listOfNotNull(
                 list.name,
                 if (list.pinned) context.getString(R.string.td_pinned) else null,
-                if (list.haList != null) context.getString(R.string.td_ha_badge) else if (list.share == "household") context.getString(R.string.td_shared) else null,
+                if (list.haList != null) context.getString(R.string.td_ha_badge) else if (list.isHousehold) context.getString(R.string.td_household) else if (list.isShared) context.getString(R.string.td_shared) else null,
                 count.text,
                 if (isSelected) context.getString(R.string.td_selected) else null,
             ).joinToString(", ")
@@ -662,6 +662,8 @@ object TodoRows {
         b.todoCheck.isChecked = item.done
         b.todoCheck.buttonTintList = ColorStateList.valueOf(activity.getProperPrimaryColor())
         b.todoCheck.contentDescription = activity.getString(if (item.done) R.string.td_mark_not_done else R.string.td_mark_done) + ": " + item.title
+        val canChange = TodoSync.canChange(activity, store.list(item.list))
+        b.todoCheck.isEnabled = canChange
         b.todoCheck.setOnCheckedChangeListener { _, checked ->
             store.update(item.copy(done = checked))
             TodoReminders.schedule(activity)
@@ -669,7 +671,7 @@ object TodoRows {
             if (checked && item.repeat != null) activity.toast(R.string.td_next_one_added)
         }
         b.todoRow.contentDescription = listOf(item.title, detail).filter { it.isNotEmpty() }.joinToString(", ")
-        b.todoRow.setOnClickListener { onTap(item) }
+        b.todoRow.setOnClickListener { if (canChange) onTap(item) else activity.toast(R.string.td_view_only) }
         ViewCompat.replaceAccessibilityAction(b.todoRow, androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK, activity.getString(R.string.td_edit), null)
     }
 }

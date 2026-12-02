@@ -57,7 +57,7 @@ class ListDialog(val activity: BaseSimpleActivity, val list: TodoList?, private 
         val connected = family.plenty.connect.Connect.client(activity).isJoined
         b.listName.setText(list?.name.orEmpty())
         b.listShopping.isChecked = list?.isShopping ?: shopping
-        b.listShared.isChecked = list?.share == "household"
+        b.listShared.isChecked = list?.isShared == true
         b.listShared.beVisibleIf(connected)
         b.listSharedInfo.beVisibleIf(connected)
         val ha = TodoSync.haConnected(activity) && connected
@@ -101,7 +101,7 @@ class ListDialog(val activity: BaseSimpleActivity, val list: TodoList?, private 
                     name.isEmpty() || name.startsWith("\u0000") -> activity.toast(R.string.td_name_needed)
                     name != list?.name && store.list(name) != null -> activity.toast(R.string.td_name_taken)
                     else -> {
-                        val share = if (b.listShared.isChecked) "household" else "private"
+                        val share = if (b.listShared.isChecked) (list?.share?.takeIf { it.startsWith("household") || it.startsWith("people:") } ?: "household") else "private"
                         val kind = if (b.listShopping.isChecked) "shopping" else "todo"
                         val new = (list ?: TodoList(name)).copy(name = name, color = color, share = share, haList = haList, kind = kind)
                         if (list == null) store.addList(new) else store.updateList(list.name, new)
