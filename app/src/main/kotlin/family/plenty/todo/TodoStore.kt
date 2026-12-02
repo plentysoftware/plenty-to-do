@@ -264,14 +264,18 @@ class TodoStore internal constructor(private val file: File) {
         var lists = data.lists
         var items = data.items
         for (d in defs) {
-            val local = lists.firstOrNull { it.serverId == d.serverId } ?: lists.firstOrNull { it.serverId == null && it.name.equals(d.name, true) }
+            val local = lists.firstOrNull { it.serverId == d.serverId }
             if (local?.dirty == true) continue // a change here goes first
+            // lists are known by their names here: one of your own with the same name keeps it, and the household's
+            // is called "Name · Household" on this phone
+            val clash = lists.any { it.serverId != d.serverId && it.name.equals(d.name, true) }
+            val named = if (clash) d.copy(name = "${d.name} · Household") else d
             if (local == null) {
-                lists = lists + d.copy(order = (lists.maxOfOrNull { it.order } ?: 0) + 1)
+                lists = lists + named.copy(order = (lists.maxOfOrNull { it.order } ?: 0) + 1)
             } else {
                 // a rename on the server: the list's to-dos follow it
-                if (local.name != d.name) items = items.map { if (it.list == local.name) it.copy(list = d.name) else it }
-                lists = lists.map { if (it === local) d.copy(order = local.order, pinned = local.pinned, archived = local.archived, kind = local.kind, color = if (d.color != 0) d.color else local.color) else it }
+                if (local.name != named.name) items = items.map { if (it.list == local.name) it.copy(list = named.name) else it }
+                lists = lists.map { if (it === local) named.copy(order = local.order, pinned = local.pinned, archived = local.archived, kind = local.kind, color = if (d.color != 0) d.color else local.color) else it }
             }
         }
         for (id in deletedIds) {

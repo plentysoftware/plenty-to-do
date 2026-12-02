@@ -199,8 +199,9 @@ object TodoSync {
 
     private fun listData(l: TodoList) = buildJsonObject {
         put("kind", "list")
-        put("name", l.name)
-        put("list", l.name)
+        val name = l.name.removeSuffix(" · Household")
+        put("name", name)
+        put("list", name)
         if (l.color != 0) put("color", String.format("#%06X", l.color and 0xFFFFFF))
     }
 
@@ -214,7 +215,7 @@ object TodoSync {
     }
 
     fun toData(item: TodoItem, list: TodoList? = null) = buildJsonObject {
-        put("list", item.list)
+        put("list", if (list?.serverId != null) item.list.removeSuffix(" · Household") else item.list)
         (list?.serverId ?: item.listId)?.let { put("listId", it) }
         put("title", item.title)
         put("done", item.done)
