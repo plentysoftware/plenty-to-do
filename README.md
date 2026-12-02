@@ -44,8 +44,9 @@ Plenty To Do keeps your to-do and shopping lists on your phone, works offline, a
 - **Lists as notes**: A grid of colourful lists you can pin, archive and arrange by dragging.
 - **Due dates and reminders**: Dates, times, reminders before they're due and repeats, with a Done button on the notification.
 - **Shopping**: Shopping lists get their own tab, with ticked items sliding to the bottom.
+- **Household lists**: The household's lists from Plenty Connect, with their colour: everyone they're shared with sees and ticks the same to-dos.
 - **Home Assistant**: Keep lists in step with Home Assistant to-do lists through Plenty Connect.
-- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone joins; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick, for every Plenty app) and a few seconds after you change something. The household's lists come here with their colour; everyone they're shared with sees and ticks the same to-dos.
+- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
