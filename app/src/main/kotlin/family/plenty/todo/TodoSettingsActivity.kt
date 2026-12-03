@@ -226,7 +226,7 @@ class TodoSettingsActivity : TodoBaseActivity() {
                 null, listOf(
                     SettingsRow.Action(s(R.string.tb_now), value = {
                         TodoBackup.lastProblem(this) ?: TodoBackup.last(this).let {
-                            if (it == 0L) s(R.string.tb_never) else getString(R.string.tb_last, DateUtils.getRelativeTimeSpanString(it, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS))
+                            if (it == 0L) s(R.string.tb_never) else getString(R.string.tb_last, family.plenty.ui.PlentyUi.ago(this@TodoSettingsActivity, it))
                         }
                     }) {
                         toast(R.string.tb_backing_up)

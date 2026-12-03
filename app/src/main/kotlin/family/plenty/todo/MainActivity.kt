@@ -433,7 +433,10 @@ class MainActivity : TodoBaseActivity() {
             head.addView(title, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = PlentyUi.dp(context, 36) })
             body.addView(head)
             val sub = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-            sub.addView(count)
+            // on a narrow note the count gives way (…) and the badge stays whole, never broken over two lines
+            count.maxLines = 1
+            count.ellipsize = android.text.TextUtils.TruncateAt.END
+            sub.addView(count, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             sub.addView(badges)
             body.addView(sub)
             body.addView(progress, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, PlentyUi.dp(context, 6)).apply { topMargin = PlentyUi.dp(context, 8) })
@@ -495,6 +498,7 @@ class MainActivity : TodoBaseActivity() {
             count.setTextColor(ink)
             badges.removeAllViews()
             fun badge(words: String, fill: Int = ink) = badges.addView(PlentyUi.text(context, words, 0.65f, color = PlentyTheme.onColor(fill), bold = true).apply {
+                maxLines = 1
                 background = PlentyUi.rounded(context, fill, 8)
                 setPadding(PlentyUi.dp(context, 6), PlentyUi.dp(context, 1), PlentyUi.dp(context, 6), PlentyUi.dp(context, 1))
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = PlentyUi.dp(context, 6) })
