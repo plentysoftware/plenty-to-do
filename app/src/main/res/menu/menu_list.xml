@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/list_edit" android:icon="@drawable/ic_edit_vector" android:title="@string/td_edit_list" app:showAsAction="ifRoom" />
+    <item android:id="@+id/list_send_once" android:title="@string/plenty_send_once" app:showAsAction="never" />
+    <item android:id="@+id/list_share" android:title="@string/td_share" app:showAsAction="never" />
+    <item android:id="@+id/list_clear_done" android:title="@string/td_clear_done" app:showAsAction="never" />
+    <item android:id="@+id/list_delete" android:title="@string/td_delete_list" app:showAsAction="never" />
+</menu>
