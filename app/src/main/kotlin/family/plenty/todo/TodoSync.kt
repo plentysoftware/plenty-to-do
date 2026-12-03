@@ -41,7 +41,14 @@ object TodoSync {
     /** Whether you're an admin on the server (admins can change every household list). From the last sync. */
     fun isAdmin(c: Context) = prefs(c).getBoolean("admin", false)
     /** Can you add to and change this list? Not if it's shared view only (unless you're an admin and it's the household's). */
-    fun canChange(c: Context, list: TodoList?) = list == null || !list.viewOnly || (list.isHousehold && isAdmin(c)) || list.owner == Connect.client(c).personId
+    fun canChange(c: Context, list: TodoList?): Boolean {
+        if (list == null || list.local || list.owner == null) return true
+        if (list.isHousehold && isAdmin(c)) return true
+        return family.plenty.share.Sharing.canEdit(list.share, list.owner, Connect.client(c).personId)
+    }
+
+    /** Can you change who this list is shared with (and delete it)? Only its owner (the household's: its admins). */
+    fun canShare(c: Context, list: TodoList?) = list == null || list.owner == null || (list.isHousehold && isAdmin(c))
 
     fun haLists(c: Context): Map<String, String> = prefs(c).getStringSet("ha_lists", emptySet())!!.associate { it.substringBefore('\t') to it.substringAfter('\t') }
 
@@ -89,7 +96,8 @@ object TodoSync {
         }
         prefs(context).edit().putBoolean("ha", connected).putStringSet("ha_lists", haLists.map { "${it.key}\t${it.value}" }.toSet()).apply()
 
-        // 2. Send what changed here: household lists first (so their to-dos can name them), then to-dos
+        // 2. Send what changed here: lists first (so their to-dos can name them), then to-dos
+        store.ensureListRecords()
         val lists = store.listsToSend()
         if (lists.isNotEmpty()) {
             val body = buildJsonObject {
@@ -99,8 +107,9 @@ object TodoSync {
                         put("c", TODO)
                         put("id", l.serverId!!)
                         put("base", l.rev)
-                        put("owner", "household")
-                        put("share", l.share)
+                        if (l.isHousehold) put("owner", "household")
+                        // only the owner says who it's shared with
+                        if (canShare(context, l)) put("share", l.share)
                         put("deleted", l.deleted)
                         if (!l.deleted) put("data", listData(l))
                     }
@@ -117,7 +126,8 @@ object TodoSync {
             store.markListsSent(ok, refused)
         }
         val byName = store.lists().associateBy { it.name }
-        val dirty = store.allRaw().filter { it.dirty }
+        val localOnly = store.localListNames()
+        val dirty = store.allRaw().filter { it.dirty && it.list !in localOnly }
         dirty.chunked(500).forEach { batch ->
             val body = buildJsonObject {
                 put("lastWins", true)
@@ -129,7 +139,8 @@ object TodoSync {
                         put("base", item.rev)
                         // on a household list: the household's, shared as the list is
                         if (list?.isHousehold == true) put("owner", "household")
-                        put("share", if (list?.isHousehold == true) list.share else item.share)
+                        // a to-do on a list is shared the way the list is (the server sees to that too)
+                        put("share", list?.share ?: item.share)
                         put("deleted", item.deleted)
                         if (!item.deleted) put("data", toData(item, list))
                     }
@@ -175,12 +186,12 @@ object TodoSync {
                 if (ch["deleted"]?.jsonPrimitive?.booleanOrNull == true || d == null) {
                     deleted.add(id)
                 } else if (d["kind"]?.jsonPrimitive?.contentOrNull == "list") {
-                    defs.add(listFrom(id, d, ch))
+                    defs.add(listFrom(id, d, ch, client.personId))
                 } else {
                     incoming.add(fromData(id, d, ch["rev"]?.jsonPrimitive?.longOrNull ?: 0, ch["share"]?.jsonPrimitive?.contentOrNull ?: "private"))
                 }
             }
-            store.applyListDefs(defs, deleted)
+            store.applyListDefs(defs, deleted, client.people.toMap())
             // a to-do on a household list names the list by its id: use its name here (it may have been renamed)
             val names = store.lists().filter { it.serverId != null }.associate { it.serverId to it.name }
             incoming.replaceAll { item -> item.listId?.let { names[it] }?.let { item.copy(list = it) } ?: item }
@@ -199,23 +210,27 @@ object TodoSync {
 
     private fun listData(l: TodoList) = buildJsonObject {
         put("kind", "list")
-        val name = l.name.removeSuffix(" · Household")
+        val name = l.name.removeSuffix(l.nameSuffix).removeSuffix(" · Household")
         put("name", name)
         put("list", name)
         if (l.color != 0) put("color", String.format("#%06X", l.color and 0xFFFFFF))
+        if (l.isShopping) put("type", "shopping")
     }
 
-    private fun listFrom(id: String, d: JsonObject, ch: JsonObject): TodoList {
+    private fun listFrom(id: String, d: JsonObject, ch: JsonObject, me: String?): TodoList {
         val name = d["name"]?.jsonPrimitive?.contentOrNull ?: d["list"]?.jsonPrimitive?.contentOrNull ?: TodoStore.DEFAULT_LIST
         val colour = d["color"]?.jsonPrimitive?.contentOrNull?.let { c -> try { android.graphics.Color.parseColor(c) } catch (_: Exception) { 0 } } ?: 0
+        val owner = ch["owner"]?.jsonPrimitive?.contentOrNull
         return TodoList(
             name = name, color = colour, share = ch["share"]?.jsonPrimitive?.contentOrNull ?: "household",
-            serverId = id, owner = ch["owner"]?.jsonPrimitive?.contentOrNull, rev = ch["rev"]?.jsonPrimitive?.longOrNull ?: 0,
+            // your own lists (from your other phones) are just yours
+            serverId = id, owner = owner?.takeIf { it != me }, rev = ch["rev"]?.jsonPrimitive?.longOrNull ?: 0,
+            kind = d["type"]?.jsonPrimitive?.contentOrNull?.takeIf { it == "shopping" } ?: "todo",
         )
     }
 
     fun toData(item: TodoItem, list: TodoList? = null) = buildJsonObject {
-        put("list", if (list?.serverId != null) item.list.removeSuffix(" · Household") else item.list)
+        put("list", if (list?.serverId != null) item.list.removeSuffix(list.nameSuffix).removeSuffix(" · Household") else item.list)
         (list?.serverId ?: item.listId)?.let { put("listId", it) }
         put("title", item.title)
         put("done", item.done)

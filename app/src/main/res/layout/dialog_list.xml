@@ -43,13 +43,15 @@
         android:minHeight="48dp"
         android:text="@string/td_is_shopping" />
 
-    <org.fossify.commons.views.MyMaterialSwitch
+    <org.fossify.commons.views.MyTextView
         android:id="@+id/list_shared"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/activity_margin"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
         android:minHeight="48dp"
-        android:text="@string/td_share_household" />
+        android:textStyle="bold" />
 
     <org.fossify.commons.views.MyTextView
         android:id="@+id/list_shared_info"
