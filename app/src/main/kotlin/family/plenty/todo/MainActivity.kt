@@ -486,7 +486,12 @@ class MainActivity : TodoBaseActivity() {
             title.text = list.name
             title.setTextColor(ink)
             count.visibility = VISIBLE
-            count.text = if (open.isEmpty()) context.getString(R.string.td_all_done) else context.resources.getQuantityString(R.plurals.td_to_do_count, open.size, open.size)
+            // a list with nothing on it yet isn't "All done": nothing was ever done on it
+            count.text = when {
+                items.isEmpty() -> context.getString(R.string.td_list_empty)
+                open.isEmpty() -> context.getString(R.string.td_all_done)
+                else -> context.resources.getQuantityString(R.plurals.td_to_do_count, open.size, open.size)
+            }
             count.setTextColor(ink)
             badges.removeAllViews()
             fun badge(words: String, fill: Int = ink) = badges.addView(PlentyUi.text(context, words, 0.65f, color = PlentyTheme.onColor(fill), bold = true).apply {

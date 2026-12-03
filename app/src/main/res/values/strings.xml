@@ -15,6 +15,7 @@
     <string name="td_tomorrow">Tomorrow</string>
     <string name="td_yesterday">Yesterday</string>
     <string name="td_all_done">All done</string>
+    <string name="td_list_empty">Nothing on it yet</string>
     <string name="td_nothing_found">No to-dos match</string>
     <string name="td_ha_badge">Home Assistant</string>
     <string name="td_shared">Shared</string>
