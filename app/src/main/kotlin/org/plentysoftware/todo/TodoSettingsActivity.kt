@@ -57,7 +57,7 @@ class TodoSettingsActivity : TodoBaseActivity() {
         PlentySettingsScreen.MAIN -> main()
         REMINDERS -> reminders()
         LISTS -> lists()
-        ACCOUNTS -> accounts()
+        ACCOUNTS, HOME_ASSISTANT -> homeAssistant()
         BACKUPS -> backups()
         ABOUT -> about()
         ConnectPage.ID -> ConnectPage.page(
@@ -90,15 +90,27 @@ class TodoSettingsActivity : TodoBaseActivity() {
                         SettingsRow.Page(s(R.string.ts_lists), org.fossify.commons.R.drawable.plenty_ic_checklist, LISTS, summary = {
                             s(if (TodoPrefs(this).look == TodoPrefs.PLANNER) R.string.td_look_planner else R.string.td_look_sticky)
                         }),
-                        SettingsRow.Page(s(R.string.ts_reminders), org.fossify.commons.R.drawable.plenty_ic_bell, REMINDERS, summary = {
-                            s(if (TodoReminders.on(this)) R.string.ts_on else R.string.ts_off)
-                        }),
                     )
                 ),
             ),
-            syncRows = listOf(
-                SettingsRow.Page(s(R.string.ts_accounts), org.fossify.commons.R.drawable.plenty_ic_person, ACCOUNTS),
-                SettingsRow.Page(s(R.string.tb_backups), org.fossify.commons.R.drawable.plenty_ic_backup, BACKUPS),
+            // the standard order (0.11): reminders and change notifications under Notifications, Home Assistant
+            // under Plenty Connect, backups under Backups and moving
+            notificationRows = listOf(
+                SettingsRow.Page(s(R.string.ts_reminders), org.fossify.commons.R.drawable.plenty_ic_bell, REMINDERS, summary = {
+                    s(if (TodoReminders.on(this)) R.string.ts_on else R.string.ts_off)
+                }),
+                SettingsRow.Toggle(s(R.string.td_notify_changes), s(R.string.td_notify_changes_info), { TodoPrefs(this).notifyChanges }, { TodoPrefs(this).notifyChanges = it; if (it) askForNotifications() }),
+                SettingsRow.Toggle(s(R.string.td_notify_new), s(R.string.td_notify_new_info), { TodoPrefs(this).notifyNewLists }, { TodoPrefs(this).notifyNewLists = it; if (it) askForNotifications() }),
+            ),
+            connectRows = listOf(
+                SettingsRow.Page(s(R.string.ts_ha), org.fossify.commons.R.drawable.plenty_ic_home, HOME_ASSISTANT, summary = { haStatus() }),
+            ),
+            backupRows = listOf(
+                SettingsRow.Page(s(R.string.tb_backups), org.fossify.commons.R.drawable.plenty_ic_backup, BACKUPS, summary = {
+                    TodoBackup.lastProblem(this) ?: TodoBackup.last(this).let {
+                        if (it == 0L) s(R.string.tb_never) else getString(R.string.tb_last, org.plentysoftware.ui.PlentyUi.ago(this@TodoSettingsActivity, it))
+                    }
+                }),
             ),
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
@@ -183,42 +195,29 @@ class TodoSettingsActivity : TodoBaseActivity() {
                     SettingsRow.Note(s(R.string.ts_reminders_note)),
                 )
             ),
+        )
+    )
+
+    private fun haStatus(): String {
+        val client = Connect.client(this)
+        return when {
+            !client.isJoined -> s(R.string.ts_ha_needs_connect)
+            TodoSync.haConnected(this) -> resources.getQuantityString(R.plurals.ts_ha_lists_count, TodoSync.haLists(this).size, TodoSync.haLists(this).size)
+            else -> s(R.string.ts_ha_not_linked)
+        }
+    }
+
+    /** Home Assistant's to-do lists, through Plenty Connect (in the Plenty Connect section). */
+    private fun homeAssistant() = SettingsPage(
+        HOME_ASSISTANT, s(R.string.ts_ha), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.ts_ha_desc), listOf(
             SettingsSection(
-                s(R.string.td_notify_label), listOf(
-                    SettingsRow.Toggle(s(R.string.td_notify_changes), s(R.string.td_notify_changes_info), { TodoPrefs(this).notifyChanges }, { TodoPrefs(this).notifyChanges = it; if (it) askForNotifications() }),
-                    SettingsRow.Toggle(s(R.string.td_notify_new), s(R.string.td_notify_new_info), { TodoPrefs(this).notifyNewLists }, { TodoPrefs(this).notifyNewLists = it; if (it) askForNotifications() }),
-                    SettingsRow.Note(s(R.string.td_notify_note)),
+                null, listOf(
+                    SettingsRow.Action(s(R.string.ts_ha_status), value = { haStatus() }) {},
+                    SettingsRow.Note(s(R.string.ts_ha_note)),
                 )
             ),
         )
     )
-
-    private fun accounts(): SettingsPage {
-        val client = Connect.client(this)
-        return SettingsPage(
-            ACCOUNTS, s(R.string.ts_accounts), org.fossify.commons.R.drawable.plenty_ic_person, s(R.string.ts_accounts_desc), listOf(
-                SettingsSection(
-                    s(org.fossify.commons.R.string.plenty_connect_recommended), listOf(
-                        SettingsRow.Page(s(org.fossify.commons.R.string.plenty_connect), org.fossify.commons.R.drawable.plenty_ic_sync, ConnectPage.ID, summary = {
-                            if (client.isJoined) getString(org.fossify.commons.R.string.plenty_connect_connected, client.serverName ?: "") else s(org.fossify.commons.R.string.plenty_connect_not_set_up)
-                        }),
-                    )
-                ),
-                SettingsSection(
-                    s(R.string.ts_ha), listOf(
-                        SettingsRow.Action(s(R.string.ts_ha_status), value = {
-                            when {
-                                !client.isJoined -> s(R.string.ts_ha_needs_connect)
-                                TodoSync.haConnected(this) -> getString(R.string.ts_ha_lists, TodoSync.haLists(this).size)
-                                else -> s(R.string.ts_ha_not_linked)
-                            }
-                        }) {},
-                        SettingsRow.Note(s(R.string.ts_ha_note)),
-                    )
-                ),
-            )
-        )
-    }
 
     private fun backups() = SettingsPage(
         BACKUPS, s(R.string.tb_backups), org.fossify.commons.R.drawable.plenty_ic_backup, s(R.string.tb_desc), listOf(
@@ -289,7 +288,9 @@ class TodoSettingsActivity : TodoBaseActivity() {
     companion object {
         const val REMINDERS = "reminders"
         const val LISTS = "lists"
+        /** Before 0.9: Accounts and sync (now Home Assistant, under Plenty Connect). */
         const val ACCOUNTS = "accounts"
+        const val HOME_ASSISTANT = "home_assistant"
         const val BACKUPS = "backups"
         const val ABOUT = "about"
         private const val REPO = "https://github.com/plentysoftware/plenty-to-do"

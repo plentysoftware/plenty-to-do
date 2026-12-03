@@ -13,6 +13,9 @@ import java.util.Locale
  * "[ ] milk" lines) comes in as a new list.
  */
 object TodoData : PlentyDataSource {
+    private const val MAX_LINES = 5000
+    private const val MAX_TITLE = 2000
+
     override val appName = "Plenty To Do"
     override val kind = "lists"
 
@@ -41,15 +44,17 @@ object TodoData : PlentyDataSource {
         val lines = text.lines().map { it.trimEnd() }.filter { it.isNotBlank() }
         if (lines.size < 2 || lines.drop(1).none { it.trimStart().startsWith("[") || it.trimStart().startsWith("- ") }) return null
         val store = TodoStore.get(context)
-        var name = lines.first().trim()
+        // a QR code or shared text can hold anything: a sensible name, and never more than a few thousand to-dos
+        val first = lines.first().trim().take(MAX_NAME).ifEmpty { return null }
+        var name = first
         var n = 2
-        while (store.list(name) != null) name = "${lines.first().trim()} ($n)".also { n++ }
-        store.addList(TodoList(name))
+        while (store.nameTaken(name) || name.startsWith("\u0000")) name = "$first (${n++})"
+        if (!store.addList(TodoList(name))) return null
         var added = 0
-        lines.drop(1).reversed().forEach { line ->
+        lines.drop(1).take(MAX_LINES).reversed().forEach { line ->
             val t = line.trim()
             val done = t.startsWith("[x]", true)
-            val title = t.removePrefix("[x]").removePrefix("[X]").removePrefix("[ ]").removePrefix("- ").trim().substringBefore(" (").ifEmpty { return@forEach }
+            val title = t.removePrefix("[x]").removePrefix("[X]").removePrefix("[ ]").removePrefix("- ").trim().substringBefore(" (").take(MAX_TITLE).ifEmpty { return@forEach }
             if (line.startsWith("    ")) return@forEach // a note line
             val item = store.addItem(name, title)
             if (done) store.update(item.copy(done = true))

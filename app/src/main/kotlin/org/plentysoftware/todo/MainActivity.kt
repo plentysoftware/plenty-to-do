@@ -190,6 +190,7 @@ class MainActivity : TodoBaseActivity() {
                 binding.mainList.adapter = todayAdapter
                 todayAdapter.submit(todayRows())
                 binding.mainNew.contentDescription = getString(R.string.td_new_todo)
+                binding.mainEmpty.visibility = View.GONE
             }
             else -> {
                 val shopping = tab == SHOPPING
@@ -218,7 +219,24 @@ class MainActivity : TodoBaseActivity() {
                 if (grid && (lm !is GridLayoutManager)) binding.mainList.layoutManager = GridLayoutManager(this, 2)
                 if (!grid && (lm == null || lm is GridLayoutManager)) binding.mainList.layoutManager = LinearLayoutManager(this)
                 if (binding.mainList.adapter != noteAdapter) binding.mainList.adapter = noteAdapter
-                noteAdapter.submit(notes(shopping))
+                val shown = notes(shopping)
+                noteAdapter.submit(shown)
+                // an empty Pinned, Shared or Archived (or a search with nothing found) says what it's for
+                val empty = when {
+                    shown.isNotEmpty() || arranging -> null
+                    query.isNotBlank() -> R.string.td_empty_search
+                    chip == ARCHIVED -> R.string.td_empty_archived
+                    chip == PINNED -> R.string.td_empty_pinned
+                    chip == SHARED -> R.string.td_empty_shared
+                    else -> null
+                }
+                binding.mainEmpty.visibility = if (empty == null) View.GONE else View.VISIBLE
+                if (empty != null) {
+                    binding.mainEmpty.text = getString(empty)
+                    binding.mainEmpty.setTextColor(getProperTextColor())
+                    binding.mainEmpty.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getTextSize())
+                    binding.mainEmpty.alpha = 0.75f
+                }
                 binding.mainNew.contentDescription = getString(if (shopping) R.string.td_new_shopping_list else R.string.td_new_list)
             }
         }

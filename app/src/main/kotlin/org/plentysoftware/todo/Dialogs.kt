@@ -40,6 +40,9 @@ import org.fossify.commons.extensions.toast
 import org.fossify.commons.models.RadioItem
 import java.util.Calendar
 
+/** The longest a list's name can be. */
+const val MAX_NAME = 200
+
 /** Colours a list's note can have. 0 is "automatic" (a colour picked from the name). */
 val LIST_COLORS = listOf(0) + TodoPrefs.NOTE_COLOURS
 
@@ -117,7 +120,9 @@ class ListDialog(val activity: BaseSimpleActivity, val list: TodoList?, private 
                 val name = b.listName.text.toString().trim()
                 when {
                     name.isEmpty() || name.startsWith("\u0000") -> activity.toast(R.string.td_name_needed)
-                    name != list?.name && store.list(name) != null -> activity.toast(R.string.td_name_taken)
+                    // "groceries" and "Groceries" would be the same list here
+                    store.nameTaken(name, except = list?.name) -> activity.toast(R.string.td_name_taken)
+                    name.length > MAX_NAME -> activity.toast(R.string.td_name_too_long)
                     else -> {
                         val kind = if (b.listShopping.isChecked) "shopping" else "todo"
                         val local = place == org.plentysoftware.share.ShareSheet.Place.DEVICE

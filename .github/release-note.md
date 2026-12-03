@@ -1,1 +1,5 @@
-**New app ID (org.plentysoftware).** Plenty apps now belong to Plenty Software, so this version installs as a new app next to the old one. Install it, move your data across (Settings → Your data → Export everything in the old app, then Import here), or rejoin Plenty Connect to get your synced things back, then uninstall the old one. The F-Droid repo has moved to https://apps.plentysoftware.org/repo (same fingerprint).
+**What this does to your lists.** Your own lists now keep Archived and their pin on Plenty Connect, so your other phones and a reinstall get them too. The first sync after updating sends the pin and Archived of your own lists that have them. Lists other people share with you keep these on each phone.
+
+The first sync after a new install, joining again or an import now looks at the server before sending anything. A list you already have there is taken back rather than made a second time. If an earlier reinstall made a second copy of a list, it now shows on its own as "To do (2)" (its to-dos used to be mixed in with the first). Delete the one you don't need.
+
+Nothing on the phone or the server is deleted by this update.

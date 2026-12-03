@@ -79,6 +79,8 @@ object TodoSync {
         val newLists = HashSet<String>()
         val client = Connect.client(context)
         val store = TodoStore.get(context)
+        // the first sync after joining brings everything: no "changed" notification for each list then
+        val fresh = store.since == 0L
 
         // 1. Who's there, and Home Assistant's lists
         val hello = client.hello()
@@ -95,6 +97,19 @@ object TodoSync {
             emptyMap()
         }
         prefs(context).edit().putBoolean("ha", connected).putStringSet("ha_lists", haLists.map { "${it.key}\t${it.value}" }.toSet()).apply()
+
+        // your things from an old install of this app or an old phone come back (Plenty Connect 0.11)
+        org.plentysoftware.connect.ConnectRestore.run(context, client, TodoRestore(store, client))
+
+        // a first sync (a new install, joining again, an import) looks at the server before sending anything, so
+        // lists you already have there are taken back rather than made again
+        if (store.since == 0L) pull(store, client, haLists, changedLists, newLists)
+
+        // 0.9: your own lists' pin and Archived go to the server once (they used to stay on the phone)
+        if (!prefs(context).getBoolean("flags_sent", false)) {
+            store.flagsToServer()
+            prefs(context).edit().putBoolean("flags_sent", true).apply()
+        }
 
         // 2. Send what changed here: lists first (so their to-dos can name them), then to-dos
         store.ensureListRecords()
@@ -149,6 +164,7 @@ object TodoSync {
             val results = client.call("POST", "/api/v1/sync", body).jsonObject["results"]?.jsonArray ?: JsonArray(emptyList())
             val sent = HashMap<String, Long>()
             val gone = HashSet<String>()
+            val refused = HashSet<String>()
             results.forEachIndexed { i, element ->
                 val r = element.jsonObject
                 val item = batch.getOrNull(i) ?: return@forEachIndexed
@@ -164,13 +180,26 @@ object TodoSync {
                         }
                     }
                     // not yours to change (view-only) or gone: take it back from the server below
-                    else -> gone.add(item.id)
+                    else -> if (item.deleted) gone.add(item.id) else refused.add(item.id)
                 }
             }
-            store.markSent(sent, gone)
+            store.markSent(sent, gone, refused)
         }
 
         // 3. Get everyone else's changes
+        pull(store, client, haLists, changedLists, newLists)
+        // a quiet notification per changed list (and for new lists), only while the app isn't open
+        if (!fresh) TodoNotify.afterSync(context, changedLists, newLists)
+    }
+
+    /** Everyone else's changes (and Home Assistant's lists) since the last time. */
+    private fun pull(
+        store: TodoStore,
+        client: org.plentysoftware.connect.ConnectClient,
+        haLists: Map<String, String>,
+        changedLists: MutableSet<String>,
+        newLists: MutableSet<String>,
+    ) {
         var since = store.since
         var more = true
         while (more) {
@@ -204,8 +233,6 @@ object TodoSync {
             since = until
         }
         if (store.since == 0L || haLists.isNotEmpty()) store.applyFromServer(emptyList(), emptySet(), since, haLists).let { newLists.addAll(it.newLists) }
-        // a quiet notification per changed list (and for new lists), only while the app isn't open
-        TodoNotify.afterSync(context, changedLists, newLists)
     }
 
     private fun listData(l: TodoList) = buildJsonObject {
@@ -215,7 +242,16 @@ object TodoSync {
         put("list", name)
         if (l.color != 0) put("color", String.format("#%06X", l.color and 0xFFFFFF))
         if (l.isShopping) put("type", "shopping")
+        // your own lists: their pin and Archived (others' lists keep these on each phone)
+        if (l.owner == null && l.haList == null) {
+            put("pinned", l.pinned)
+            put("archived", l.archived)
+        }
     }
+
+    /** A list from a record's data (for taking back an old install's lists): yours, shared as it was. */
+    fun listFromRecord(id: String, d: JsonObject, share: String, me: String?) =
+        listFrom(id, d, buildJsonObject { put("share", share) }, me).copy(owner = null)
 
     private fun listFrom(id: String, d: JsonObject, ch: JsonObject, me: String?): TodoList {
         val name = d["name"]?.jsonPrimitive?.contentOrNull ?: d["list"]?.jsonPrimitive?.contentOrNull ?: TodoStore.DEFAULT_LIST
@@ -226,6 +262,9 @@ object TodoSync {
             // your own lists (from your other phones) are just yours
             serverId = id, owner = owner?.takeIf { it != me }, rev = ch["rev"]?.jsonPrimitive?.longOrNull ?: 0,
             kind = d["type"]?.jsonPrimitive?.contentOrNull?.takeIf { it == "shopping" } ?: "todo",
+            pinned = (d["pinned"] as? JsonPrimitive)?.booleanOrNull == true,
+            archived = (d["archived"] as? JsonPrimitive)?.booleanOrNull == true,
+            flagsFromServer = d["archived"] != null || d["pinned"] != null,
         )
     }
 
@@ -258,4 +297,34 @@ object TodoSync {
         dirty = false,
         share = share,
     )
+}
+
+/**
+ * Your to-dos and lists from an old install of Plenty To Do or an old phone, taken back (Plenty Connect 0.11,
+ * [org.plentysoftware.connect.ConnectRestore]). To Do's own ids aren't named after the phone, so this only finds
+ * things an old install or phone sent under its own name; each moves to this install's name and is never doubled:
+ * one already here (pulled under its old id, or the same list of yours by name) takes the new name.
+ */
+class TodoRestore(private val store: TodoStore, private val client: org.plentysoftware.connect.ConnectClient) : org.plentysoftware.connect.ConnectRestore.App {
+    override val collections = listOf(TodoSync.TODO)
+
+    override fun isHere(change: org.plentysoftware.connect.ConnectPull.Change, localId: String) = store.hasRecord(change.id)
+
+    override fun restore(change: org.plentysoftware.connect.ConnectPull.Change): String? {
+        val d = change.data ?: return null
+        val own = client.prefix ?: return null
+        // the new record id is this install's name and the old one's whole id ("abc.l1" -> "<mine>.abc_l1"): never the same twice
+        val local = if (change.id.startsWith(own)) change.id.removePrefix(own) else change.id.replace('.', '_')
+        val newId = own + local
+        if (d["kind"]?.jsonPrimitive?.contentOrNull == "list") {
+            store.restoreList(change.id, newId, TodoSync.listFromRecord(change.id, d, change.share, client.personId).copy(rev = maxOf(change.rev, 1)))
+        } else {
+            store.restoreItem(change.id, TodoSync.fromData(newId, d, change.rev, change.share).copy(dirty = false))
+        }
+        return local
+    }
+
+    override fun discard(change: org.plentysoftware.connect.ConnectPull.Change, localId: String) {
+        client.prefix?.let { store.dropRecord(it + localId) }
+    }
 }

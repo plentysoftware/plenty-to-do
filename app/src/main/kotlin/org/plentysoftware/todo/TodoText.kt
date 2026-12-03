@@ -43,7 +43,8 @@ object TodoText {
         val at = dueAt(item) ?: return null
         val today = startOfDay(System.currentTimeMillis())
         val day = startOfDay(at)
-        val days = ((day - today) / DateUtils.DAY_IN_MILLIS).toInt()
+        // rounded: a day with a daylight-saving change is 23 or 25 hours long
+        val days = Math.round((day - today).toDouble() / DateUtils.DAY_IN_MILLIS).toInt()
         val dayText = when (days) {
             0 -> context.getString(R.string.td_today)
             1 -> context.getString(R.string.td_tomorrow)

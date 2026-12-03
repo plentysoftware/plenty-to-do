@@ -20,6 +20,7 @@ import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getTextSize
+import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.plentysoftware.todo.databinding.ActivityListBinding
@@ -64,6 +65,12 @@ class ListActivity : TodoBaseActivity() {
                 }
                 R.id.list_send_once -> SendOnce(this, title(), TodoText.asText(this, title(), items()))
                 R.id.list_share -> startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, TodoText.asText(this, title(), items())), title()))
+                R.id.list_archive -> store.list(listName)?.let { l ->
+                    store.setListFlags(listName, archived = !l.archived)
+                    toast(getString(if (l.archived) R.string.td_unarchived_named else R.string.td_archived_named, listName))
+                    TodoSync.maybeSync(this, force = true)
+                    if (!l.archived) finish()
+                }
                 R.id.list_clear_done -> store.clearDone(listName).also { TodoSync.maybeSync(this, force = true); org.plentysoftware.bin.PlentyBin.tellIfPending(this) }
                 R.id.list_delete -> ConfirmationDialog(this, getString(R.string.td_delete_list_confirm, listName), 0, R.string.td_delete_list, org.fossify.commons.R.string.cancel) {
                     store.deleteList(listName)
@@ -74,7 +81,7 @@ class ListActivity : TodoBaseActivity() {
             }
             true
         }
-        listOf(R.id.list_edit, R.id.list_clear_done, R.id.list_delete).forEach { binding.listToolbar.menu.findItem(it)?.isVisible = !isSmart }
+        listOf(R.id.list_edit, R.id.list_archive, R.id.list_clear_done, R.id.list_delete).forEach { binding.listToolbar.menu.findItem(it)?.isVisible = !isSmart }
         store.onChange(changed)
     }
 
@@ -146,6 +153,11 @@ class ListActivity : TodoBaseActivity() {
         binding.listToolbar.menu.findItem(R.id.list_edit)?.isVisible = manage
         binding.listToolbar.menu.findItem(R.id.list_delete)?.isVisible = !isSmart && TodoSync.canShare(this, list)
         binding.listToolbar.menu.findItem(R.id.list_clear_done)?.isVisible = !isSmart && TodoSync.canChange(this, list)
+        // Archived is yours to choose for any list you can see (others' lists keep it on this phone)
+        binding.listToolbar.menu.findItem(R.id.list_archive)?.let {
+            it.isVisible = !isSmart && list != null
+            it.title = getString(if (list?.archived == true) R.string.td_unarchive else R.string.td_archive)
+        }
         binding.listInfo.text = info
         binding.listInfo.beVisibleIf(info != null)
         val all = items()

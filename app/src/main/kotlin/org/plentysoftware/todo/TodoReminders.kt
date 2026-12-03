@@ -114,7 +114,11 @@ class TodoReminderReceiver : BroadcastReceiver() {
 
             TodoReminders.ACTION_DONE -> {
                 val id = intent.getStringExtra(TodoReminders.EXTRA_ID) ?: return
-                store.item(id)?.let { store.update(it.copy(done = true)) }
+                // a view-only list's to-do can't be ticked (the server would say no)
+                store.item(id)?.takeIf { TodoSync.canChange(context, store.list(it.list)) }?.let {
+                    store.update(it.copy(done = true))
+                    TodoReminders.schedule(context)
+                }
                 context.getSystemService(NotificationManager::class.java)?.cancel(id.hashCode())
                 TodoSync.maybeSync(context, force = true)
             }
