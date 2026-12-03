@@ -1,1 +1,1 @@
--keep class family.plenty.todo.** { *; }
+-keep class org.plentysoftware.todo.** { *; }

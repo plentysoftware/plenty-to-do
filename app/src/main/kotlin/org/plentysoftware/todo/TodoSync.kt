@@ -1,7 +1,7 @@
-package family.plenty.todo
+package org.plentysoftware.todo
 
 import android.content.Context
-import family.plenty.connect.Connect
+import org.plentysoftware.connect.Connect
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -44,7 +44,7 @@ object TodoSync {
     fun canChange(c: Context, list: TodoList?): Boolean {
         if (list == null || list.local || list.owner == null) return true
         if (list.isHousehold && isAdmin(c)) return true
-        return family.plenty.share.Sharing.canEdit(list.share, list.owner, Connect.client(c).personId)
+        return org.plentysoftware.share.Sharing.canEdit(list.share, list.owner, Connect.client(c).personId)
     }
 
     /** Can you change who this list is shared with (and delete it)? Only its owner (the household's: its admins). */

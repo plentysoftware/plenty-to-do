@@ -1,6 +1,6 @@
-package family.plenty.todo
+package org.plentysoftware.todo
 
-import family.plenty.ui.showPlenty
+import org.plentysoftware.ui.showPlenty
 
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
@@ -24,13 +24,13 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import family.plenty.theme.PlentyTheme
-import family.plenty.todo.databinding.ActivityMainBinding
-import family.plenty.todo.databinding.ItemHeaderBinding
-import family.plenty.todo.databinding.ItemTodoBinding
-import family.plenty.ui.PlentyBottomBar
-import family.plenty.ui.PlentyTopBar
-import family.plenty.ui.PlentyUi
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.todo.databinding.ActivityMainBinding
+import org.plentysoftware.todo.databinding.ItemHeaderBinding
+import org.plentysoftware.todo.databinding.ItemTodoBinding
+import org.plentysoftware.ui.PlentyBottomBar
+import org.plentysoftware.ui.PlentyTopBar
+import org.plentysoftware.ui.PlentyUi
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
@@ -94,7 +94,7 @@ class MainActivity : TodoBaseActivity() {
         touch.attachToRecyclerView(binding.mainList)
         store.onChange(changed)
         // first open: the shared welcome, privacy, backup and server screens, then pick a look
-        family.plenty.welcome.PlentyWelcome.maybeShow(this)
+        org.plentysoftware.welcome.PlentyWelcome.maybeShow(this)
         if (!prefs.welcomed) {
             prefs.welcomed = true
             WelcomeDialog(this)
@@ -118,14 +118,14 @@ class MainActivity : TodoBaseActivity() {
         val bar = PlentyTheme.shownBarColor(this)
         window.setStatusBarAppearance(bar)
         window.setNavigationBarAppearance(bar)
-        binding.mainNew.backgroundTintList = ColorStateList.valueOf(family.plenty.theme.PlentyTheme.buttonColor(this))
-        binding.mainNew.imageTintList = ColorStateList.valueOf(family.plenty.theme.PlentyTheme.onColor(family.plenty.theme.PlentyTheme.buttonColor(this)))
+        binding.mainNew.backgroundTintList = ColorStateList.valueOf(org.plentysoftware.theme.PlentyTheme.buttonColor(this))
+        binding.mainNew.imageTintList = ColorStateList.valueOf(org.plentysoftware.theme.PlentyTheme.onColor(org.plentysoftware.theme.PlentyTheme.buttonColor(this)))
         setTabs()
         draw()
         TodoReminders.schedule(this)
         TodoSync.maybeSync(this) { runOnUiThread { draw() } }
         TodoBackup.maybeDaily(this)
-        family.plenty.connect.ConnectSync.schedule(this)
+        org.plentysoftware.connect.ConnectSync.schedule(this)
         TodoNotify.appOpen(this)
     }
 

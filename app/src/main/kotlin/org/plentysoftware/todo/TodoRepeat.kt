@@ -1,4 +1,4 @@
-package family.plenty.todo
+package org.plentysoftware.todo
 
 import java.util.Calendar
 

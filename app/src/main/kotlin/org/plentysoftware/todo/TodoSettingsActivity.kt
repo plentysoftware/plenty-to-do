@@ -1,4 +1,4 @@
-package family.plenty.todo
+package org.plentysoftware.todo
 
 import android.app.Activity
 import android.app.AlarmManager
@@ -9,13 +9,13 @@ import android.os.Bundle
 import android.provider.Settings
 import android.text.format.DateUtils
 import androidx.activity.result.contract.ActivityResultContracts
-import family.plenty.connect.Connect
-import family.plenty.settings.ConnectPage
-import family.plenty.settings.PlentySettingsScreen
-import family.plenty.settings.SettingsPage
-import family.plenty.settings.SettingsRow
-import family.plenty.settings.SettingsSection
-import family.plenty.settings.SharedPages
+import org.plentysoftware.connect.Connect
+import org.plentysoftware.settings.ConnectPage
+import org.plentysoftware.settings.PlentySettingsScreen
+import org.plentysoftware.settings.SettingsPage
+import org.plentysoftware.settings.SettingsRow
+import org.plentysoftware.settings.SettingsSection
+import org.plentysoftware.settings.SharedPages
 import org.fossify.commons.extensions.toast
 
 /** Plenty To Do's settings, Restock style. */
@@ -32,7 +32,7 @@ class TodoSettingsActivity : TodoBaseActivity() {
     private val pickRestore = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             // a backup with a password: asked for first
-            family.plenty.share.PlentyProtect.prepareImport(this, uri) {
+            org.plentysoftware.share.PlentyProtect.prepareImport(this, uri) {
                 val problem = TodoBackup.restore(this, uri)
                 toast(problem ?: s(R.string.tb_restored))
                 if (problem == null) TodoSync.maybeSync(this, force = true)
@@ -226,7 +226,7 @@ class TodoSettingsActivity : TodoBaseActivity() {
                 null, listOf(
                     SettingsRow.Action(s(R.string.tb_now), value = {
                         TodoBackup.lastProblem(this) ?: TodoBackup.last(this).let {
-                            if (it == 0L) s(R.string.tb_never) else getString(R.string.tb_last, family.plenty.ui.PlentyUi.ago(this@TodoSettingsActivity, it))
+                            if (it == 0L) s(R.string.tb_never) else getString(R.string.tb_last, org.plentysoftware.ui.PlentyUi.ago(this@TodoSettingsActivity, it))
                         }
                     }) {
                         toast(R.string.tb_backing_up)
@@ -238,7 +238,7 @@ class TodoSettingsActivity : TodoBaseActivity() {
                         }
                     },
                     SettingsRow.Toggle(s(R.string.tb_daily), s(R.string.tb_daily_info), { TodoBackup.daily(this) }, { TodoBackup.setDaily(this, it) }),
-                    family.plenty.share.PlentyBackupLock.row(this) { screen.draw() },
+                    org.plentysoftware.share.PlentyBackupLock.row(this) { screen.draw() },
                     SettingsRow.Action(s(R.string.tb_restore), s(R.string.tb_restore_info)) {
                         try {
                             pickRestore.launch(arrayOf("application/json", "application/octet-stream", "text/plain"))
@@ -292,6 +292,6 @@ class TodoSettingsActivity : TodoBaseActivity() {
         const val ACCOUNTS = "accounts"
         const val BACKUPS = "backups"
         const val ABOUT = "about"
-        private const val REPO = "https://github.com/d-plenty/plenty-to-do"
+        private const val REPO = "https://github.com/plentysoftware/plenty-to-do"
     }
 }

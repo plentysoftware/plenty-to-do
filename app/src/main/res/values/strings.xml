@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Plenty To Do</string>
     <string name="app_launcher_name">Plenty To Do</string>
+    <string name="app_home_name">To Do</string>
 
     <!-- Main screen -->
     <string name="td_search">Search to-dos</string>

@@ -1,4 +1,4 @@
-package family.plenty.todo
+package org.plentysoftware.todo
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -11,7 +11,7 @@ import android.view.inputmethod.EditorInfo
 import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
-import family.plenty.share.SendOnce
+import org.plentysoftware.share.SendOnce
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beVisibleIf
@@ -22,9 +22,9 @@ import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getTextSize
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
-import family.plenty.todo.databinding.ActivityListBinding
-import family.plenty.todo.databinding.ItemHeaderBinding
-import family.plenty.todo.databinding.ItemTodoBinding
+import org.plentysoftware.todo.databinding.ActivityListBinding
+import org.plentysoftware.todo.databinding.ItemHeaderBinding
+import org.plentysoftware.todo.databinding.ItemTodoBinding
 
 /**
  * One list (or Today / Upcoming, which gather to-dos from every list). Type at the bottom and press enter
@@ -64,7 +64,7 @@ class ListActivity : TodoBaseActivity() {
                 }
                 R.id.list_send_once -> SendOnce(this, title(), TodoText.asText(this, title(), items()))
                 R.id.list_share -> startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, TodoText.asText(this, title(), items())), title()))
-                R.id.list_clear_done -> store.clearDone(listName).also { TodoSync.maybeSync(this, force = true); family.plenty.bin.PlentyBin.tellIfPending(this) }
+                R.id.list_clear_done -> store.clearDone(listName).also { TodoSync.maybeSync(this, force = true); org.plentysoftware.bin.PlentyBin.tellIfPending(this) }
                 R.id.list_delete -> ConfirmationDialog(this, getString(R.string.td_delete_list_confirm, listName), 0, R.string.td_delete_list, org.fossify.commons.R.string.cancel) {
                     store.deleteList(listName)
                     TodoSync.maybeSync(this, force = true)
@@ -135,7 +135,7 @@ class ListActivity : TodoBaseActivity() {
             list?.haList != null -> getString(R.string.td_ha_list_info)
             list != null && !TodoSync.canChange(this, list) -> getString(R.string.td_view_only_info)
             list?.isHousehold == true -> getString(R.string.td_household_info)
-            list?.isShared == true -> getString(R.string.td_shared_info, family.plenty.share.Sharing.label(this, list.share))
+            list?.isShared == true -> getString(R.string.td_shared_info, org.plentysoftware.share.Sharing.label(this, list.share))
             list?.local == true -> getString(R.string.td_on_phone_only)
             else -> null
         }

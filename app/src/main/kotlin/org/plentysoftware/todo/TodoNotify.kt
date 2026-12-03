@@ -1,4 +1,4 @@
-package family.plenty.todo
+package org.plentysoftware.todo
 
 import android.app.NotificationChannel
 import android.app.NotificationManager

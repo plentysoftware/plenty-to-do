@@ -1,4 +1,4 @@
-package family.plenty.todo
+package org.plentysoftware.todo
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

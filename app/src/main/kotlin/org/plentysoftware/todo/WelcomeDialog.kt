@@ -1,9 +1,9 @@
-package family.plenty.todo
+package org.plentysoftware.todo
 
 import android.view.Gravity
 import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
-import family.plenty.ui.PlentyUi
+import org.plentysoftware.ui.PlentyUi
 
 /**
  * The first time Plenty To Do opens: "Welcome to Plenty To Do", what it is (free, no ads, no account, your
@@ -54,7 +54,7 @@ class WelcomeDialog(activity: MainActivity) {
             .setView(box)
             .setCancelable(false)
             .create()
-        dialog.setOnShowListener { family.plenty.ui.PlentyDialogs.style(activity, dialog!!) }
+        dialog.setOnShowListener { org.plentysoftware.ui.PlentyDialogs.style(activity, dialog!!) }
         dialog.show()
     }
 }

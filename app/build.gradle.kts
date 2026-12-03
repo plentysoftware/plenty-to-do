@@ -14,7 +14,7 @@ base {
 }
 
 android {
-    namespace = "family.plenty.todo"
+    namespace = "org.plentysoftware.todo"
     compileSdk = libs.versions.app.build.compileSDKVersion.get().toInt()
 
     defaultConfig {

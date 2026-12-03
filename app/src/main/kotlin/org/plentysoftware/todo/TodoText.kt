@@ -1,4 +1,4 @@
-package family.plenty.todo
+package org.plentysoftware.todo
 
 import android.content.Context
 import android.text.format.DateFormat

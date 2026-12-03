@@ -1,8 +1,8 @@
-package family.plenty.todo
+package org.plentysoftware.todo
 
 import android.content.Context
-import family.plenty.share.PlentyDataSource
-import family.plenty.share.PlentyExport
+import org.plentysoftware.share.PlentyDataSource
+import org.plentysoftware.share.PlentyExport
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

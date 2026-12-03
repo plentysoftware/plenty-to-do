@@ -1,4 +1,4 @@
-package family.plenty.todo
+package org.plentysoftware.todo
 
 import android.content.Context
 import kotlinx.serialization.Serializable
@@ -37,14 +37,14 @@ data class TodoList(
     val isShopping get() = kind == "shopping"
     val isHousehold get() = owner == "household"
     /** Shared with anyone (the household, or some people). */
-    val isShared get() = family.plenty.share.Sharing.isShared(share)
+    val isShared get() = org.plentysoftware.share.Sharing.isShared(share)
     /** Someone else's list, shared with you. */
     val isTheirs get() = owner != null && owner != "household"
     /** Where it is, for the Share screen. */
     val place get() = when {
-        local -> family.plenty.share.ShareSheet.Place.DEVICE
-        isShared -> family.plenty.share.ShareSheet.Place.FAMILY
-        else -> family.plenty.share.ShareSheet.Place.ACCOUNT
+        local -> org.plentysoftware.share.ShareSheet.Place.DEVICE
+        isShared -> org.plentysoftware.share.ShareSheet.Place.FAMILY
+        else -> org.plentysoftware.share.ShareSheet.Place.ACCOUNT
     }
 }
 
@@ -170,7 +170,7 @@ class TodoStore internal constructor(private val file: File) {
             val list = data.lists.firstOrNull { it.name == name } ?: list(name)
             val items = items(name)
             val keep = BinCopy(list = list, items = items)
-            family.plenty.bin.PlentyBin.put(c, BIN_LIST, name, c.resources.getQuantityString(R.plurals.td_bin_items, items.size, items.size), json.encodeToString(BinCopy.serializer(), keep))
+            org.plentysoftware.bin.PlentyBin.put(c, BIN_LIST, name, c.resources.getQuantityString(R.plurals.td_bin_items, items.size, items.size), json.encodeToString(BinCopy.serializer(), keep))
         }
         // a household list is deleted on the server too (kept here, hidden, until the server knows)
         val lists = data.lists.mapNotNull { if (it.name != name) it else if (it.serverId != null) it.copy(deleted = true, dirty = true) else null }
@@ -202,7 +202,7 @@ class TodoStore internal constructor(private val file: File) {
     fun delete(id: String) {
         bin?.let { c ->
             data.items.firstOrNull { it.id == id && !it.deleted }?.let { item ->
-                family.plenty.bin.PlentyBin.put(c, BIN_ITEM, item.title, item.list, json.encodeToString(BinCopy.serializer(), BinCopy(items = listOf(item))))
+                org.plentysoftware.bin.PlentyBin.put(c, BIN_ITEM, item.title, item.list, json.encodeToString(BinCopy.serializer(), BinCopy(items = listOf(item))))
             }
         }
         save(data.copy(items = data.items.map { if (it.id == id) it.copy(deleted = true, dirty = true, updated = System.currentTimeMillis()) else it }))
@@ -219,7 +219,7 @@ class TodoStore internal constructor(private val file: File) {
         bin?.let { c ->
             val done = data.items.filter { it.list == list && it.done && !it.deleted }
             if (done.isNotEmpty()) {
-                family.plenty.bin.PlentyBin.put(c, BIN_ITEM, c.resources.getQuantityString(R.plurals.td_bin_done, done.size, done.size), list, json.encodeToString(BinCopy.serializer(), BinCopy(items = done)))
+                org.plentysoftware.bin.PlentyBin.put(c, BIN_ITEM, c.resources.getQuantityString(R.plurals.td_bin_done, done.size, done.size), list, json.encodeToString(BinCopy.serializer(), BinCopy(items = done)))
             }
         }
         save(data.copy(items = data.items.map { if (it.list == list && it.done && !it.deleted) it.copy(deleted = true, dirty = true, updated = now) else it }))
@@ -369,7 +369,7 @@ class TodoStore internal constructor(private val file: File) {
     }
 
     /** Puts a deleted list or to-do back (new ids, so Plenty Connect sends them as new). */
-    fun restoreFromBin(e: family.plenty.bin.PlentyBin.Entry): Boolean {
+    fun restoreFromBin(e: org.plentysoftware.bin.PlentyBin.Entry): Boolean {
         val copy = json.decodeFromString(BinCopy.serializer(), e.data)
         val now = System.currentTimeMillis()
         var lists = data.lists

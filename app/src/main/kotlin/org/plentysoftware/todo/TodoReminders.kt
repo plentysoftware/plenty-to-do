@@ -1,4 +1,4 @@
-package family.plenty.todo
+package org.plentysoftware.todo
 
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -18,8 +18,8 @@ object TodoReminders {
     private const val CHANNEL = "due"
     private const val MAX = 40
     const val EXTRA_ID = "id"
-    const val ACTION_DUE = "family.plenty.todo.DUE"
-    const val ACTION_DONE = "family.plenty.todo.DONE"
+    const val ACTION_DUE = "org.plentysoftware.todo.DUE"
+    const val ACTION_DONE = "org.plentysoftware.todo.DONE"
 
     fun on(c: Context) = c.getSharedPreferences("plenty_todo", Context.MODE_PRIVATE).getBoolean("reminders", true)
     fun setOn(c: Context, on: Boolean) {

@@ -1,7 +1,7 @@
-package family.plenty.todo
+package org.plentysoftware.todo
 
 import android.content.Context
-import family.plenty.theme.PlentyTheme
+import org.plentysoftware.theme.PlentyTheme
 
 /** Plenty To Do's own settings (the look, how lists are shown, reminders, notifications). */
 class TodoPrefs(context: Context) {

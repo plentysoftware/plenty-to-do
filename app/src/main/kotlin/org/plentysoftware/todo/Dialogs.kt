@@ -1,6 +1,6 @@
-package family.plenty.todo
+package org.plentysoftware.todo
 
-import family.plenty.ui.showPlenty
+import org.plentysoftware.ui.showPlenty
 
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
@@ -23,9 +23,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import family.plenty.theme.PlentyTheme
-import family.plenty.todo.databinding.DialogListBinding
-import family.plenty.ui.PlentyUi
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.todo.databinding.DialogListBinding
+import org.plentysoftware.ui.PlentyUi
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
@@ -54,10 +54,10 @@ class ListDialog(val activity: BaseSimpleActivity, val list: TodoList?, private 
     private var haList = list?.haList
     // where it's kept and who sees it: new lists go on your account
     private var share = list?.share ?: "private"
-    private var place = list?.place ?: family.plenty.share.ShareSheet.Place.ACCOUNT
+    private var place = list?.place ?: org.plentysoftware.share.ShareSheet.Place.ACCOUNT
 
     init {
-        val connected = family.plenty.connect.Connect.client(activity).isJoined
+        val connected = org.plentysoftware.connect.Connect.client(activity).isJoined
         b.listName.setText(list?.name.orEmpty())
         b.listShopping.isChecked = list?.isShopping ?: shopping
         // only the owner says where it's kept and who it's shared with; others see who shared it
@@ -65,7 +65,7 @@ class ListDialog(val activity: BaseSimpleActivity, val list: TodoList?, private 
         b.listShared.beVisibleIf(mine)
         drawShare()
         b.listShared.setOnClickListener {
-            family.plenty.share.ShareSheet.show(
+            org.plentysoftware.share.ShareSheet.show(
                 activity, activity.getString(org.fossify.commons.R.string.plenty_share_title), share, place,
                 // a list already on your account stays there (this phone only is for new lists, or ones already here)
                 allowDevice = list == null || list.local,
@@ -76,7 +76,7 @@ class ListDialog(val activity: BaseSimpleActivity, val list: TodoList?, private 
             }
         }
         if (!mine && list != null) {
-            b.listSharedInfo.text = activity.getString(R.string.td_shared_by, ownerName(list), family.plenty.share.Sharing.label(activity, list.share))
+            b.listSharedInfo.text = activity.getString(R.string.td_shared_by, ownerName(list), org.plentysoftware.share.Sharing.label(activity, list.share))
         }
         val ha = TodoSync.haConnected(activity) && connected
         b.listHa.beVisibleIf(ha)
@@ -120,7 +120,7 @@ class ListDialog(val activity: BaseSimpleActivity, val list: TodoList?, private 
                     name != list?.name && store.list(name) != null -> activity.toast(R.string.td_name_taken)
                     else -> {
                         val kind = if (b.listShopping.isChecked) "shopping" else "todo"
-                        val local = place == family.plenty.share.ShareSheet.Place.DEVICE
+                        val local = place == org.plentysoftware.share.ShareSheet.Place.DEVICE
                         val new = (list ?: TodoList(name)).copy(name = name, color = color, share = if (local) "private" else share, haList = haList, kind = kind, local = local,
                             // from this phone only to your account: it gets a record on the server next sync
                             serverId = if (local) null else list?.serverId)
@@ -135,18 +135,18 @@ class ListDialog(val activity: BaseSimpleActivity, val list: TodoList?, private 
     }
 
     private fun ownerName(l: TodoList) = if (l.isHousehold) activity.getString(R.string.td_household)
-        else family.plenty.connect.Connect.client(activity).people.toMap()[l.owner] ?: activity.getString(org.fossify.commons.R.string.plenty_share_someone)
+        else org.plentysoftware.connect.Connect.client(activity).people.toMap()[l.owner] ?: activity.getString(org.fossify.commons.R.string.plenty_share_someone)
 
     private fun drawShare() {
         val where = when (place) {
-            family.plenty.share.ShareSheet.Place.DEVICE -> activity.getString(org.fossify.commons.R.string.plenty_place_device)
-            family.plenty.share.ShareSheet.Place.FAMILY -> family.plenty.share.Sharing.label(activity, share)
+            org.plentysoftware.share.ShareSheet.Place.DEVICE -> activity.getString(org.fossify.commons.R.string.plenty_place_device)
+            org.plentysoftware.share.ShareSheet.Place.FAMILY -> org.plentysoftware.share.Sharing.label(activity, share)
             else -> activity.getString(org.fossify.commons.R.string.plenty_place_account)
         }
         b.listShared.text = activity.getString(R.string.td_where_kept, where)
         b.listSharedInfo.text = activity.getString(when (place) {
-            family.plenty.share.ShareSheet.Place.DEVICE -> R.string.td_on_phone_only
-            family.plenty.share.ShareSheet.Place.FAMILY -> org.fossify.commons.R.string.plenty_place_family_info
+            org.plentysoftware.share.ShareSheet.Place.DEVICE -> R.string.td_on_phone_only
+            org.plentysoftware.share.ShareSheet.Place.FAMILY -> org.fossify.commons.R.string.plenty_place_family_info
             else -> org.fossify.commons.R.string.plenty_place_account_info
         })
     }
@@ -389,7 +389,7 @@ class TodoSheet(
                     store.delete(item.id)
                     after()
                     dialog.dismiss()
-                    family.plenty.bin.PlentyBin.tellIfPending(activity)
+                    org.plentysoftware.bin.PlentyBin.tellIfPending(activity)
                 }
             })
         }
