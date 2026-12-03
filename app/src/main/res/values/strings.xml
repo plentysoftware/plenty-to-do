@@ -32,11 +32,14 @@
     <string name="td_done_count_hide">Done (%1$d), tap to hide</string>
     <string name="td_done_count_show">Done (%1$d), tap to show</string>
     <string name="td_ha_list_info">Kept in step with Home Assistant through Plenty Connect.</string>
-    <string name="td_shared_info">Shared with your household through Plenty Connect.</string>
+    <string name="td_shared_info">Shared through Plenty Connect: %1$s.</string>
     <string name="td_household">Household</string>
     <string name="td_household_info">The household\'s list, from Plenty Connect. Everyone it\'s shared with sees the same to-dos.</string>
     <string name="td_view_only">This list is view only</string>
-    <string name="td_view_only_info">View only: you can see this list, but only an admin can change it.</string>
+    <string name="td_view_only_info">View only: you can see this list. Ask whoever shared it if you need to change it.</string>
+    <string name="td_where_kept">Where it\'s kept: %1$s</string>
+    <string name="td_on_phone_only">This list is only on this phone: not backed up or synced.</string>
+    <string name="td_shared_by">Shared by %1$s: %2$s</string>
     <string name="td_mark_done">Mark done</string>
     <string name="td_mark_not_done">Mark not done</string>
 

@@ -24,16 +24,28 @@ data class TodoList(
     // Plenty Connect 0.6: a list the household owns (made on the server's web page, or by an admin), kept as its own
     // record (data.kind "list"). Every admin can rename, recolour, re-share or delete it; others what its share says.
     val serverId: String? = null,
+    /** Who owns it on Plenty Connect: null for you, "household", or another person's id (a list they shared). */
     val owner: String? = null,
+    /** 0.7: kept on this phone only (never sent to the server, can't be shared). */
+    val local: Boolean = false,
+    /** Added to the name on this phone when it clashes with one of yours (" · Household", " · Emily"). */
+    val nameSuffix: String = "",
     val rev: Long = 0,
     val dirty: Boolean = false,
     val deleted: Boolean = false,
 ) {
     val isShopping get() = kind == "shopping"
     val isHousehold get() = owner == "household"
-    /** Shared with the household (can change or view only). */
-    val isShared get() = share.startsWith("household") || share.startsWith("people:")
-    val viewOnly get() = share.endsWith(":view")
+    /** Shared with anyone (the household, or some people). */
+    val isShared get() = family.plenty.share.Sharing.isShared(share)
+    /** Someone else's list, shared with you. */
+    val isTheirs get() = owner != null && owner != "household"
+    /** Where it is, for the Share screen. */
+    val place get() = when {
+        local -> family.plenty.share.ShareSheet.Place.DEVICE
+        isShared -> family.plenty.share.ShareSheet.Place.FAMILY
+        else -> family.plenty.share.ShareSheet.Place.ACCOUNT
+    }
 }
 
 @Serializable
@@ -129,7 +141,7 @@ class TodoStore internal constructor(private val file: File) {
 
     fun updateList(old: String, list0: TodoList) {
         // a household list: the change goes to the server too (an admin's, or anyone's if it's "can change")
-        val list = if (list0.serverId != null) list0.copy(dirty = true) else list0
+        val list = if (list0.serverId != null && !list0.local) list0.copy(dirty = true) else list0
         val lists = (if (data.lists.any { it.name == old }) data.lists.map { if (it.name == old) list else it } else data.lists + list)
         // the list's to-dos follow it (new name, who it's shared with)
         val items = data.items.map {
@@ -253,13 +265,14 @@ class TodoStore internal constructor(private val file: File) {
     fun forgetServer() {
         save(data.copy(
             since = 0,
-            lists = data.lists.filter { !it.deleted }.map { it.copy(serverId = null, owner = null, rev = 0, dirty = false) },
+            // others' lists go with the server; the household's stay as your own
+            lists = data.lists.filter { !it.deleted && !it.isTheirs }.map { it.copy(serverId = null, owner = null, rev = 0, dirty = false) },
             items = data.items.map { it.copy(rev = 0, dirty = true, listId = null) },
         ))
     }
 
     /** The household's lists from the server (records with data.kind "list"), and ones deleted there. */
-    fun applyListDefs(defs: List<TodoList>, deletedIds: Set<String>) {
+    fun applyListDefs(defs: List<TodoList>, deletedIds: Set<String>, ownerNames: Map<String, String> = emptyMap()) {
         if (defs.isEmpty() && deletedIds.none { id -> data.lists.any { it.serverId == id } }) return
         var lists = data.lists
         var items = data.items
@@ -269,7 +282,12 @@ class TodoStore internal constructor(private val file: File) {
             // lists are known by their names here: one of your own with the same name keeps it, and the household's
             // is called "Name · Household" on this phone
             val clash = lists.any { it.serverId != d.serverId && it.name.equals(d.name, true) }
-            val named = if (clash) d.copy(name = "${d.name} · Household") else d
+            val suffix = when (d.owner) {
+                null -> ""
+                "household" -> " · Household"
+                else -> " · " + (ownerNames[d.owner] ?: "Shared")
+            }
+            val named = if (clash && suffix.isNotEmpty()) d.copy(name = d.name + suffix, nameSuffix = suffix) else d
             if (local == null) {
                 lists = lists + named.copy(order = (lists.maxOfOrNull { it.order } ?: 0) + 1)
             } else {
@@ -287,8 +305,27 @@ class TodoStore internal constructor(private val file: File) {
         save(data.copy(lists = lists, items = items))
     }
 
-    /** Household lists changed here, to send. */
-    fun listsToSend() = data.lists.filter { it.dirty && it.serverId != null }
+    /**
+     * 0.7: every list on your account is a record of its own on the server (so it can be shared with some people,
+     * and to-dos added by someone it's shared with "can edit" stay yours). Lists only on this phone, and Home
+     * Assistant's, aren't. Gives the lists that don't have one yet an id.
+     */
+    fun ensureListRecords() {
+        val need = data.lists.filter { !it.deleted && !it.local && it.serverId == null && it.haList == null && it.owner == null }
+        if (need.isEmpty()) return
+        val ids = need.associate { it.name to "list_" + UUID.randomUUID().toString().replace("-", "").take(20) }
+        save(data.copy(
+            lists = data.lists.map { l -> ids[l.name]?.takeIf { !l.deleted && !l.local && l.serverId == null && l.haList == null && l.owner == null }?.let { l.copy(serverId = it, dirty = true) } ?: l },
+            // their to-dos go again, naming the list
+            items = data.items.map { i -> ids[i.list]?.let { i.copy(listId = it, dirty = true) } ?: i },
+        ))
+    }
+
+    /** Lists changed here, to send (never ones only on this phone). */
+    fun listsToSend() = data.lists.filter { it.dirty && it.serverId != null && !it.local }
+
+    /** The names of lists kept on this phone only (their to-dos aren't sent). */
+    fun localListNames() = data.lists.filter { it.local }.map { it.name }.toSet()
 
     /** After sending lists: the server's revision, or (refused) take the server's copy back on the next full sync. */
     fun markListsSent(results: Map<String, Long>, refused: Set<String>) {

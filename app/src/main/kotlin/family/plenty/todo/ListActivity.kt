@@ -135,13 +135,16 @@ class ListActivity : TodoBaseActivity() {
             list?.haList != null -> getString(R.string.td_ha_list_info)
             list != null && !TodoSync.canChange(this, list) -> getString(R.string.td_view_only_info)
             list?.isHousehold == true -> getString(R.string.td_household_info)
-            list?.isShared == true -> getString(R.string.td_shared_info)
+            list?.isShared == true -> getString(R.string.td_shared_info, family.plenty.share.Sharing.label(this, list.share))
+            list?.local == true -> getString(R.string.td_on_phone_only)
             else -> null
         }
         binding.listAddBar.beVisibleIf(!isSmart && TodoSync.canChange(this, list))
         // only the list's owners change it (for the household's: admins, or everyone if it's "can change")
-        val manage = !isSmart && (list?.serverId == null || TodoSync.canChange(this, list) && (!list.isHousehold || TodoSync.isAdmin(this) || !list.viewOnly))
-        listOf(R.id.list_edit, R.id.list_delete).forEach { binding.listToolbar.menu.findItem(it)?.isVisible = manage }
+        // anyone who can edit it can rename or recolour it; only its owner (the household's: admins) deletes it
+        val manage = !isSmart && TodoSync.canChange(this, list)
+        binding.listToolbar.menu.findItem(R.id.list_edit)?.isVisible = manage
+        binding.listToolbar.menu.findItem(R.id.list_delete)?.isVisible = !isSmart && TodoSync.canShare(this, list)
         binding.listToolbar.menu.findItem(R.id.list_clear_done)?.isVisible = !isSmart && TodoSync.canChange(this, list)
         binding.listInfo.text = info
         binding.listInfo.beVisibleIf(info != null)
