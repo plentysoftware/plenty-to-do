@@ -87,7 +87,7 @@ class TodoSettingsActivity : TodoBaseActivity() {
             appSections = listOf(
                 SettingsSection(
                     s(R.string.tsl_lists), listOf(
-                        SettingsRow.Page(s(R.string.ts_lists), org.fossify.commons.R.drawable.plenty_ic_data, LISTS, summary = {
+                        SettingsRow.Page(s(R.string.ts_lists), org.fossify.commons.R.drawable.plenty_ic_checklist, LISTS, summary = {
                             s(if (TodoPrefs(this).look == TodoPrefs.PLANNER) R.string.td_look_planner else R.string.td_look_sticky)
                         }),
                         SettingsRow.Page(s(R.string.ts_reminders), org.fossify.commons.R.drawable.plenty_ic_bell, REMINDERS, summary = {
@@ -108,7 +108,7 @@ class TodoSettingsActivity : TodoBaseActivity() {
     private fun lists(): SettingsPage {
         val p = TodoPrefs(this)
         return SettingsPage(
-            LISTS, s(R.string.ts_lists), org.fossify.commons.R.drawable.plenty_ic_data, s(R.string.ts_lists_desc), listOf(
+            LISTS, s(R.string.ts_lists), org.fossify.commons.R.drawable.plenty_ic_checklist, s(R.string.ts_lists_desc), listOf(
                 SettingsSection(
                     null, listOf(
                         SettingsRow.Choice(
@@ -196,7 +196,7 @@ class TodoSettingsActivity : TodoBaseActivity() {
     private fun accounts(): SettingsPage {
         val client = Connect.client(this)
         return SettingsPage(
-            ACCOUNTS, s(R.string.ts_accounts), org.fossify.commons.R.drawable.plenty_ic_sync, s(R.string.ts_accounts_desc), listOf(
+            ACCOUNTS, s(R.string.ts_accounts), org.fossify.commons.R.drawable.plenty_ic_person, s(R.string.ts_accounts_desc), listOf(
                 SettingsSection(
                     s(org.fossify.commons.R.string.plenty_connect_recommended), listOf(
                         SettingsRow.Page(s(org.fossify.commons.R.string.plenty_connect), org.fossify.commons.R.drawable.plenty_ic_sync, ConnectPage.ID, summary = {

@@ -155,7 +155,12 @@ class ListActivity : TodoBaseActivity() {
         val done = if (fold) all.filter { it.done } else emptyList()
         val rows = ArrayList<Row>()
         open.forEach { rows.add(Row.Item(it)) }
-        if (open.none { !it.done }) rows.add(Row.Header(getString(if (isSmart) R.string.td_nothing_due else R.string.td_add_first)))
+        // nothing left to do: a quiet line, not a heading (all ticked off says so, rather than "nothing here yet")
+        if (open.none { !it.done }) rows.add(Row.Header(getString(when {
+            isSmart -> R.string.td_nothing_due
+            all.isNotEmpty() -> R.string.td_all_done
+            else -> R.string.td_add_first
+        }), quiet = true))
         if (done.isNotEmpty()) {
             rows.add(Row.Header(getString(if (showDone) R.string.td_done_count_hide else R.string.td_done_count_show, done.size), toggles = true))
             if (showDone) done.forEach { rows.add(Row.Item(it)) }
@@ -165,7 +170,7 @@ class ListActivity : TodoBaseActivity() {
 
     private sealed class Row {
         data class Item(val item: TodoItem) : Row()
-        data class Header(val text: String, val toggles: Boolean = false) : Row()
+        data class Header(val text: String, val toggles: Boolean = false, val quiet: Boolean = false) : Row()
     }
 
     private val touchHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(ItemTouchHelper.UP or ItemTouchHelper.DOWN, 0) {
@@ -222,6 +227,9 @@ class ListActivity : TodoBaseActivity() {
             fun bind(row: Row.Header) {
                 b.header.text = row.text
                 b.header.setTextColor(getProperTextColor())
+                b.header.isAllCaps = !row.quiet
+                b.header.alpha = if (row.quiet) 0.7f else 1f
+                b.header.setTypeface(b.header.typeface, if (row.quiet) android.graphics.Typeface.NORMAL else android.graphics.Typeface.BOLD)
                 b.header.isClickable = row.toggles
                 b.header.setOnClickListener(if (row.toggles) { _ -> showDone = !showDone; draw() } else null)
             }
