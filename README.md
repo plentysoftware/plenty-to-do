@@ -33,6 +33,13 @@
 </p>
 
 
+<p align="center">
+  <img src="https://apps.plentysoftware.org/to-do/shots/1.webp" width="200" alt="Plenty To Do: Lists, tab 2 of 3">
+  <img src="https://apps.plentysoftware.org/to-do/shots/2.webp" width="200" alt="Plenty To Do: Settings, tab 3 of 3">
+  <img src="https://apps.plentysoftware.org/to-do/shots/3.webp" width="200" alt="Plenty To Do: opened">
+  <img src="https://apps.plentysoftware.org/to-do/shots/4.webp" width="200" alt="Plenty To Do: main screen, dark">
+</p>
+
 Plenty To Do keeps your to-do and shopping lists on your phone, works offline, and can keep them in step with your household and Home Assistant.
 
 > **Testing.** Plenty To Do is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
@@ -81,6 +88,8 @@ cd plenty-to-do
 ## Credits
 
 Built on [Fossify Commons](https://github.com/FossifyOrg/Commons) (GPL-3.0). Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.
+
+And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
 
 ## Privacy
 
