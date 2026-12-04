@@ -236,12 +236,15 @@ class ListActivity : TodoBaseActivity() {
         }
 
         inner class HeaderHolder(val b: ItemHeaderBinding) : RecyclerView.ViewHolder(b.root) {
+            private val headingSpacing = b.header.letterSpacing
             fun bind(row: Row.Header) {
                 b.header.text = row.text
                 b.header.setTextColor(getProperTextColor())
                 b.header.isAllCaps = !row.quiet
                 b.header.alpha = if (row.quiet) 0.7f else 1f
-                b.header.setTypeface(b.header.typeface, if (row.quiet) android.graphics.Typeface.NORMAL else android.graphics.Typeface.BOLD)
+                // a quiet line is plain words: no heading spacing or bold
+                b.header.letterSpacing = if (row.quiet) 0f else headingSpacing
+                b.header.setTypeface(android.graphics.Typeface.create(b.header.typeface, if (row.quiet) android.graphics.Typeface.NORMAL else android.graphics.Typeface.BOLD), if (row.quiet) android.graphics.Typeface.NORMAL else android.graphics.Typeface.BOLD)
                 b.header.isClickable = row.toggles
                 b.header.setOnClickListener(if (row.toggles) { _ -> showDone = !showDone; draw() } else null)
             }

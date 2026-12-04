@@ -55,6 +55,7 @@
     <string name="td_ha_none">None</string>
     <string name="td_name_needed">Give it a name first</string>
     <string name="td_name_taken">There\'s already a list with that name</string>
+    <string name="td_phone_full">Your phone is full, so your latest changes aren\'t saved yet. Free up some space and they will be.</string>
     <string name="td_name_too_long">That name is too long. Keep it under 200 characters.</string>
 
     <!-- Changing a to-do -->
@@ -91,7 +92,7 @@
     <string name="ts_sync_todo">To-dos</string>
     <string name="ts_ha">Home Assistant</string>
     <string name="ts_ha_status">Home Assistant</string>
-    <string name="ts_ha_needs_connect">Connect to Plenty Connect first</string>
+    <string name="ts_ha_needs_connect">Needs Plenty Connect</string>
     <string name="ts_ha_not_linked">Not linked on your server</string>
     <string name="ts_ha_desc">Keep lists in step with Home Assistant\'s to-do lists, through Plenty Connect.</string>
     <plurals name="ts_ha_lists_count">
@@ -105,7 +106,7 @@
     <string name="ts_about_desc">Version, licence and where Plenty To Do comes from.</string>
     <string name="ts_version">Version</string>
     <string name="ts_licence">Licence</string>
-    <string name="ts_licence_value">GPL-3.0: free and open source</string>
+    <string name="ts_licence_value">GPL-3.0</string>
     <string name="ts_source">Source code</string>
     <string name="ts_privacy">Plenty To Do has no ads, no tracking and no account. Your lists stay on this phone unless you set up syncing.</string>
 

@@ -104,6 +104,10 @@ class TodoStore internal constructor(private val file: File) {
     private var data: Data = load()
     private val listeners = mutableSetOf<() -> Unit>()
 
+    /** The last change couldn't be written (the phone is full): it's in memory until the next one is. */
+    @Volatile var unsaved = false
+        private set
+
     private fun load(): Data = try {
         if (file.exists()) json.decodeFromString(Data.serializer(), file.readText()) else Data(lists = listOf(TodoList(DEFAULT_LIST)))
     } catch (_: Exception) {
@@ -119,9 +123,17 @@ class TodoStore internal constructor(private val file: File) {
     private fun save(new: Data) {
         data = new
         val tmp = File(file.parentFile, file.name + ".tmp")
-        tmp.writeText(json.encodeToString(Data.serializer(), new))
-        if (!tmp.renameTo(file)) {
-            tmp.copyTo(file, overwrite = true)
+        // a full phone: the change is kept in memory and written with the next one that fits (the file on the
+        // phone stays as it was, whole), rather than the app closing
+        try {
+            tmp.writeText(json.encodeToString(Data.serializer(), new))
+            if (!tmp.renameTo(file)) {
+                tmp.copyTo(file, overwrite = true)
+                tmp.delete()
+            }
+            unsaved = false
+        } catch (_: java.io.IOException) {
+            unsaved = true
             tmp.delete()
         }
         listeners.toList().forEach { it() }

@@ -127,6 +127,7 @@ class MainActivity : TodoBaseActivity() {
         TodoBackup.maybeDaily(this)
         org.plentysoftware.connect.ConnectSync.schedule(this)
         TodoNotify.appOpen(this)
+        if (store.unsaved) toast(R.string.td_phone_full)
     }
 
     override fun onPause() {
@@ -418,7 +419,8 @@ class MainActivity : TodoBaseActivity() {
             notifyItemMoved(from, to)
         }
 
-        override fun getItemCount() = lists.size + if (arranging || chip == ARCHIVED) 0 else 1
+        // the "New list" note only on All (on Pinned, Shared, Archived or a search it sat on top of the empty words)
+        override fun getItemCount() = lists.size + if (arranging || chip != ALL || query.isNotBlank()) 0 else 1
         override fun getItemViewType(position: Int) = if (position < lists.size) 0 else 1
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(NoteView(parent.context, viewType == 1))
         override fun onBindViewHolder(holder: Holder, position: Int) {
@@ -630,6 +632,11 @@ class MainActivity : TodoBaseActivity() {
             when (val row = rows[position]) {
                 is Row.Todo -> TodoRows.bind(this@MainActivity, ItemTodoBinding.bind(holder.itemView), row.item, showList = true, card = true) { TodoSheet(this@MainActivity, it, it.list) }
                 is Row.Label -> ItemHeaderBinding.bind(holder.itemView).header.apply {
+                    // a heading again (this row may have been a quiet line before)
+                    isAllCaps = true
+                    alpha = 0.75f
+                    letterSpacing = 0.06f
+                    setTypeface(android.graphics.Typeface.create(typeface, android.graphics.Typeface.BOLD), android.graphics.Typeface.BOLD)
                     text = row.text
                     setTextColor(if (row.text == getString(R.string.td_overdue)) PlentyLate.color(this@MainActivity) else getProperTextColor())
                     isClickable = false
@@ -640,7 +647,8 @@ class MainActivity : TodoBaseActivity() {
                     setTextColor(getProperTextColor())
                     alpha = 0.7f
                     isClickable = false
-                    setTypeface(typeface, android.graphics.Typeface.NORMAL)
+                    letterSpacing = 0f
+                    setTypeface(android.graphics.Typeface.create(typeface, android.graphics.Typeface.NORMAL), android.graphics.Typeface.NORMAL)
                 }
             }
         }
