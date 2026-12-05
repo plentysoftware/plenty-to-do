@@ -53,10 +53,11 @@ object TodoBackup {
                 val bytes = TodoStore.get(app).exportJson().toByteArray()
                 val name = "plenty-to-do-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".json"
                 var saved = false
+                // locked with the backup password, if one is set (Your data, Password for backups): the copy in
+                // the folder and the one on the server alike (the server's used to go unlocked)
+                val (locked, lockedName) = org.plentysoftware.share.PlentyBackupLock.apply(app, bytes, name)
                 folder(app)?.let { tree ->
                     val dir = DocumentFile.fromTreeUri(app, tree) ?: throw IllegalStateException(app.getString(R.string.tb_folder_gone))
-                    // locked with the backup password, if one is set (Backups, Password for backups)
-                    val (locked, lockedName) = org.plentysoftware.share.PlentyBackupLock.apply(app, bytes, name)
                     val file = dir.createFile(if (lockedName != name) "application/octet-stream" else "application/json", lockedName) ?: throw IllegalStateException(app.getString(R.string.tb_folder_gone))
                     app.contentResolver.openOutputStream(file.uri)!!.use { it.write(locked) }
                     dir.listFiles().filter { it.name?.startsWith("plenty-to-do-") == true }.sortedByDescending { it.name }.drop(KEEP).forEach {
@@ -68,7 +69,7 @@ object TodoBackup {
                     saved = true
                 }
                 if (toServer(app) && Connect.client(app).isJoined) {
-                    Connect.client(app).upload("/api/v1/backups?app=todo&name=" + Uri.encode(name), bytes, "application/json")
+                    Connect.client(app).upload("/api/v1/backups?app=todo&name=" + Uri.encode(lockedName), locked, if (lockedName != name) "application/octet-stream" else "application/json")
                     saved = true
                 }
                 if (!saved) app.getString(R.string.tb_nowhere) else null
