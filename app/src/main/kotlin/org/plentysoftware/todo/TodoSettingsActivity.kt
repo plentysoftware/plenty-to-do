@@ -131,7 +131,8 @@ class TodoSettingsActivity : TodoBaseActivity() {
             if (TodoReminders.on(this)) s(R.string.ts_reminders) else null,
             if (p.notifyChanges || p.notifyNewLists) s(R.string.ts_list_changes) else null,
         )
-        return if (on.isEmpty()) s(R.string.ts_off) else on.joinToString(", ")
+        // "Reminders, list changes"
+        return if (on.isEmpty()) s(R.string.ts_off) else on.mapIndexed { i, w -> if (i == 0) w else w.lowercase() }.joinToString(", ")
     }
 
     private fun lists(): SettingsPage {
@@ -273,7 +274,7 @@ class TodoSettingsActivity : TodoBaseActivity() {
         SharedPages.YOUR_DATA, s(org.fossify.commons.R.string.plenty_your_data), org.fossify.commons.R.drawable.plenty_ic_data, s(R.string.ts_data_desc), listOf(
             SettingsSection(
                 s(R.string.tb_backups), listOf(
-                    SettingsRow.Action(s(R.string.tb_now), s(R.string.tb_now_info), value = { lastBackup() }, icon = org.fossify.commons.R.drawable.plenty_ic_backup) {
+                    SettingsRow.Action(s(R.string.tb_now), s(R.string.tb_now_info), value = { lastBackup() }) {
                         toast(R.string.tb_backing_up)
                         TodoBackup.backUp(this) { problem ->
                             runOnUiThread {
@@ -295,7 +296,7 @@ class TodoSettingsActivity : TodoBaseActivity() {
                         visible = { Connect.client(this).isJoined },
                     ),
                     org.plentysoftware.share.PlentyBackupLock.row(this) { screen.draw() },
-                    SettingsRow.Action(s(R.string.tb_restore), s(R.string.tb_restore_info), icon = org.fossify.commons.R.drawable.plenty_ic_import) {
+                    SettingsRow.Action(s(R.string.tb_restore), s(R.string.tb_restore_info)) {
                         try {
                             pickRestore.launch(arrayOf("application/json", "application/octet-stream", "text/plain"))
                         } catch (_: Exception) {
@@ -306,20 +307,20 @@ class TodoSettingsActivity : TodoBaseActivity() {
             ),
             SettingsSection(
                 s(R.string.ts_export_import), listOf(
-                    SettingsRow.Action(s(org.fossify.commons.R.string.plenty_everything_export_all), s(org.fossify.commons.R.string.plenty_everything_export_all_info), icon = org.fossify.commons.R.drawable.plenty_ic_backup) {
+                    SettingsRow.Action(s(org.fossify.commons.R.string.plenty_everything_export_all), s(org.fossify.commons.R.string.plenty_everything_export_all_info)) {
                         org.plentysoftware.share.PlentyEverythingActivity.start(it, org.plentysoftware.share.PlentyEverythingActivity.EVERYTHING)
                     },
-                    SettingsRow.Action(s(org.fossify.commons.R.string.plenty_everything_export_some), s(R.string.ts_export_some_info), icon = org.fossify.commons.R.drawable.plenty_ic_checklist) {
+                    SettingsRow.Action(s(org.fossify.commons.R.string.plenty_everything_export_some), s(R.string.ts_export_some_info)) {
                         org.plentysoftware.share.PlentyEverythingActivity.start(it, org.plentysoftware.share.PlentyEverythingActivity.PICK)
                     },
-                    SettingsRow.Action(s(org.fossify.commons.R.string.plenty_everything_import_row), s(org.fossify.commons.R.string.plenty_everything_import_info), icon = org.fossify.commons.R.drawable.plenty_ic_import) {
+                    SettingsRow.Action(s(org.fossify.commons.R.string.plenty_everything_import_row), s(org.fossify.commons.R.string.plenty_everything_import_info)) {
                         org.plentysoftware.share.PlentyEverythingActivity.start(it, org.plentysoftware.share.PlentyEverythingActivity.IMPORT)
                     },
                 )
             ),
             SettingsSection(
                 s(R.string.ts_new_phone), listOf(
-                    SettingsRow.Action(s(org.fossify.commons.R.string.plenty_move_data), s(R.string.ts_move_info), icon = org.fossify.commons.R.drawable.plenty_ic_send) {
+                    SettingsRow.Action(s(org.fossify.commons.R.string.plenty_move_data), s(R.string.ts_move_info)) {
                         it.startActivity(Intent(it, org.plentysoftware.share.PlentyTransferActivity::class.java))
                     },
                 )
@@ -400,10 +401,10 @@ class TodoSettingsActivity : TodoBaseActivity() {
             SettingsSection(
                 s(R.string.ts_links), listOf(
                     SettingsRow.Action(s(R.string.ts_whats_new), value = { s(R.string.ts_whats_new_value) }) { open(it, "$REPO/releases") },
-                    SettingsRow.Action(s(R.string.ts_website), value = { WEBSITE.removePrefix("https://") }) { open(it, WEBSITE) },
-                    SettingsRow.Action(s(R.string.ts_source), value = { REPO.removePrefix("https://") }) { open(it, REPO) },
+                    SettingsRow.Action(s(R.string.ts_website), value = { s(R.string.ts_website_value) }) { open(it, WEBSITE) },
+                    SettingsRow.Action(s(R.string.ts_source), value = { s(R.string.ts_source_value) }) { open(it, REPO) },
                     SettingsRow.Action(s(R.string.ts_security), value = { s(R.string.ts_security_value) }) { open(it, "$REPO/blob/main/SECURITY.md") },
-                    SettingsRow.Action(s(R.string.ts_support), value = { SUPPORT }) { emailSupport(it) },
+                    SettingsRow.Action(s(R.string.ts_support), value = { s(R.string.ts_support_value) }) { emailSupport(it) },
                 )
             ),
             SettingsSection(null, listOf(SettingsRow.Note(s(R.string.ts_privacy)))),

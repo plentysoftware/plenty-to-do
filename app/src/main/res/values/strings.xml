@@ -294,6 +294,9 @@
     <string name="ts_whats_new_value">Release notes</string>
     <string name="ts_website">Website</string>
     <string name="ts_security">Security</string>
-    <string name="ts_security_value">Report a security problem</string>
+    <string name="ts_security_value">How to report</string>
+    <string name="ts_website_value">Plenty Apps</string>
+    <string name="ts_source_value">GitHub</string>
+    <string name="ts_support_value">Email us</string>
     <string name="ts_support">Support</string>
 </resources>
