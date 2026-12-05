@@ -33,6 +33,8 @@ object TodoSync {
     const val TODO = "todo"
     private const val EVERY = 60 * 1000L
     private val running = AtomicBoolean(false)
+    /** A change came in while a sync was running: sync again straight after. */
+    private val again = AtomicBoolean(false)
 
     private fun prefs(c: Context) = c.getSharedPreferences("plenty_todo_sync", Context.MODE_PRIVATE)
 
@@ -55,7 +57,12 @@ object TodoSync {
     fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
         val app = context.applicationContext
         val client = Connect.client(app)
-        if (!client.isJoined || (!force && System.currentTimeMillis() - Connect.lastSync(app) < EVERY) || !running.compareAndSet(false, true)) {
+        if (!client.isJoined || (!force && System.currentTimeMillis() - Connect.lastSync(app) < EVERY)) {
+            done?.invoke(null)
+            return
+        }
+        if (!running.compareAndSet(false, true)) {
+            if (force) again.set(true)
             done?.invoke(null)
             return
         }
@@ -71,6 +78,7 @@ object TodoSync {
             }
             Connect.setLastProblem(app, problem)
             done?.invoke(problem)
+            if (again.getAndSet(false) && problem == null) maybeSync(app, force = true)
         }
     }
 

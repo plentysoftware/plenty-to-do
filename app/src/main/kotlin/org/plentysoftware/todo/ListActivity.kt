@@ -46,6 +46,13 @@ class ListActivity : TodoBaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         listName = intent.getStringExtra(LIST) ?: TodoStore.DEFAULT_LIST
+        // a notification or shortcut for a list that has since been deleted (or renamed elsewhere): to the lists
+        // instead of an empty page that would make a stray list
+        if (!isSmart && store.list(listName) == null) {
+            toast(R.string.td_list_gone)
+            finish()
+            return
+        }
         setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.listHolder))
         binding.listItems.adapter = adapter
         touchHelper.attachToRecyclerView(binding.listItems)
@@ -90,6 +97,12 @@ class ListActivity : TodoBaseActivity() {
         store.removeListener(changed)
     }
 
+    /** Opened from a notification: back goes to the app's lists, not out of the app. */
+    override fun finish() {
+        if (isTaskRoot) startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_TAB, if (store.list(listName)?.isShopping == true) MainActivity.SHOPPING else MainActivity.LISTS))
+        super.finish()
+    }
+
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.listAppbar, NavigationIcon.Arrow)
@@ -114,8 +127,8 @@ class ListActivity : TodoBaseActivity() {
     }
 
     private fun items(): List<TodoItem> = when (listName) {
-        TODAY -> store.items().filter { !it.done && TodoText.isTodayOrLate(it) }.sortedBy { it.due }
-        UPCOMING -> store.items().filter { !it.done && it.due != null && !TodoText.isTodayOrLate(it) }.sortedBy { it.due }
+        TODAY -> store.items().filter { !it.done && TodoText.isTodayOrLate(it) }.sortedBy { TodoText.dueAt(it) }
+        UPCOMING -> store.items().filter { !it.done && TodoText.dueAt(it) != null && !TodoText.isTodayOrLate(it) }.sortedBy { TodoText.dueAt(it) }
         else -> store.items(listName)
     }
 
@@ -135,6 +148,17 @@ class ListActivity : TodoBaseActivity() {
     }
 
     private fun draw() {
+        // deleted on another phone (or by Home Assistant) while open: close rather than show an empty page
+        // (checked a moment later: renaming it here changes the store before this screen hears the new name)
+        if (!isSmart && store.list(listName) == null) {
+            binding.root.post {
+                if (!isFinishing && store.list(listName) == null) {
+                    toast(R.string.td_list_gone)
+                    finish()
+                }
+            }
+            return
+        }
         binding.listToolbar.title = title()
         val list = store.list(listName)
         val info = when {

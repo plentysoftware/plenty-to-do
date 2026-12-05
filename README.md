@@ -55,10 +55,11 @@ Plenty To Do keeps your to-do and shopping lists on your phone, works offline, a
 - **Shared lists**: Share each list with the household or just some people (each can tick it or only see it) through Plenty Connect, or keep it on this phone only.
 - **Home Assistant**: Keep lists in step with Home Assistant to-do lists through Plenty Connect.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
-- **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
+- **Your data**: everything in one place: automatic backups to a folder and your server, export with tick boxes for exactly what goes in, import, moving to a new phone by QR code over Wi-Fi, and your settings as a file.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
-- **For tinkerers**: save your settings as a readable JSON file, bring them into another phone, and see exactly what the app stores.
+- **For tinkerers**: save your settings as a readable JSON file (in Your data), bring them into another phone, and see exactly what the app stores (Advanced).
+- **Send feedback**: email support (no account needed) or open a GitHub issue, whichever suits you.
 
 ## Install
 
@@ -85,7 +86,7 @@ real thing (SHA-256):
 <details>
 <summary><b>Reminders come a few minutes late</b></summary>
 
-Android may hold reminders back to save battery. In To Do's settings, allow **Alarms and reminders** so they arrive on the minute, and set battery use to **Unrestricted** if they still don't.
+Android may hold reminders back to save battery. In To Do's **Settings › Notifications**, allow **Exact times** (Alarms and reminders) so they arrive on the minute, and set battery use to **Unrestricted** if they still don't.
 
 </details>
 
@@ -127,7 +128,7 @@ Hold a list to select it, then pin it to the top or archive it. Choose **Custom*
 <details>
 <summary><b>Are my lists backed up?</b></summary>
 
-Turn on daily backups (**Settings › Backups and moving**): every list in one file in a folder you pick (the newest 10 kept), and on your Plenty Connect server too. Restoring adds back what's missing and never removes anything.
+Turn on daily backups (**Settings › Your data › Back up every day**): every list in one file in a folder you pick (the newest 10 kept), and on your Plenty Connect server too. Restoring adds back what's missing and never removes anything.
 
 </details>
 

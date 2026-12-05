@@ -293,7 +293,9 @@ class MainActivity : TodoBaseActivity() {
     private fun add() {
         when (tab) {
             TODAY -> {
-                val first = store.lists().firstOrNull { !it.archived && !it.isShopping }?.name ?: TodoStore.DEFAULT_LIST
+                // the first list you can add to (not a list someone shared with you to look at only)
+                val first = store.lists().firstOrNull { !it.archived && !it.isShopping && TodoSync.canChange(this, it) }?.name
+                    ?: store.lists().firstOrNull { !it.archived && TodoSync.canChange(this, it) }?.name ?: TodoStore.DEFAULT_LIST
                 TodoSheet(this, null, first, defaultDue = System.currentTimeMillis())
             }
             SHOPPING -> ListDialog(this, null, shopping = true) { openList(it) }
@@ -528,7 +530,8 @@ class MainActivity : TodoBaseActivity() {
             progress.progress = if (items.isEmpty()) 0 else (100 * (items.size - open.size) / items.size)
             progress.progressTintList = ColorStateList.valueOf(context.getProperPrimaryColor())
             lines.removeAllViews()
-            open.take(if (prefs.gridView) 3 else 2).forEach { item ->
+            val showing = if (prefs.gridView) 3 else 2
+            open.take(showing).forEach { item ->
                 lines.addView(PlentyUi.text(context, "•  " + item.title, 0.85f, color = ink).apply {
                     maxLines = 1
                     ellipsize = android.text.TextUtils.TruncateAt.END
@@ -536,7 +539,7 @@ class MainActivity : TodoBaseActivity() {
                     importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
                 })
             }
-            if (open.size > 3) lines.addView(PlentyUi.text(context, context.getString(R.string.td_and_more, open.size - 3), 0.75f, color = ink).apply { alpha = 0.7f; setPadding(0, PlentyUi.dp(context, 4), 0, 0) })
+            if (open.size > showing) lines.addView(PlentyUi.text(context, context.getString(R.string.td_and_more, open.size - showing), 0.75f, color = ink).apply { alpha = 0.7f; setPadding(0, PlentyUi.dp(context, 4), 0, 0) })
             pin.visibility = VISIBLE
             pin.setImageResource(if (list.pinned) R.drawable.td_ic_pin else R.drawable.td_ic_pin_outline)
             pin.imageTintList = ColorStateList.valueOf(ink)

@@ -40,7 +40,7 @@ class TodoPrefs(context: Context) {
         set(v) = p.edit().putBoolean("notify_changes", v).apply()
 
     var notifyNewLists: Boolean
-        get() = p.getBoolean("notify_new_lists", false)
+        get() = p.getBoolean("notify_new_lists", true)
         set(v) = p.edit().putBoolean("notify_new_lists", v).apply()
 
     /** Shows the Shopping tab even with no shopping list yet. */

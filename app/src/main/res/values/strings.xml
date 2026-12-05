@@ -78,11 +78,10 @@
     <string name="td_channel">Due to-dos</string>
 
     <!-- Settings -->
-    <string name="ts_desc">Reminders, syncing, backups and how Plenty To Do looks.</string>
+    <string name="ts_desc">Your lists, notifications, syncing, your data and how Plenty To Do looks.</string>
     <string name="ts_on">On</string>
     <string name="ts_off">Off</string>
     <string name="ts_reminders">Reminders</string>
-    <string name="ts_reminders_desc">A notification when a to-do with a time is due.</string>
     <string name="ts_remind">Remind me</string>
     <string name="ts_remind_info">When a to-do has a due time, Plenty To Do shows a notification at that time, with a Done button. To-dos with a day but no time remind at the reminder time for a day. You can turn it off for one to-do when you change it.</string>
     <string name="ts_exact">Exact times</string>
@@ -100,10 +99,8 @@
         <item quantity="other">Linked, %1$d lists</item>
     </plurals>
     <string name="ts_ha_note">Link Home Assistant in your Plenty Connect server\'s settings. Then change a list here and pick which Home Assistant list it\'s kept in step with, like the shopping list.</string>
-    <string name="ts_feedback">Send feedback</string>
-    <string name="ts_feedback_value">Report a problem or suggest an idea</string>
     <string name="ts_about">About</string>
-    <string name="ts_about_desc">Version, licence and where Plenty To Do comes from.</string>
+    <string name="ts_about_desc">Version, who makes it, and where to find out more.</string>
     <string name="ts_version">Version</string>
     <string name="ts_licence">Licence</string>
     <string name="ts_licence_value">GPL-3.0</string>
@@ -112,7 +109,6 @@
 
     <!-- Backups -->
     <string name="tb_backups">Backups</string>
-    <string name="tb_desc">Every list and to-do in one file, in a folder you pick and on your server.</string>
     <string name="tb_now">Back up now</string>
     <string name="tb_never">No backups yet</string>
     <string name="tb_last">Last backup: %1$s</string>
@@ -124,7 +120,6 @@
     <string name="tb_restore_info">Pick a plenty-to-do backup file. Lists and to-dos you don\'t have are added back; nothing you have now is removed.</string>
     <string name="tb_restored">Backup restored</string>
     <string name="tb_not_backup">That file isn\'t a Plenty To Do backup.</string>
-    <string name="tb_where">Where backups go</string>
     <string name="tb_folder">Folder</string>
     <string name="tb_folder_info">Any folder on this phone or a cloud folder. The newest 10 backups are kept there.</string>
     <string name="tb_pick">Pick a folder</string>
@@ -255,6 +250,7 @@
     <string name="td_notify_new">When a new list is added</string>
     <string name="td_notify_new_info">While Plenty To Do is closed: a notification when a new list turns up from Plenty Connect or Home Assistant.</string>
     <string name="td_channel_changes">Changes to your lists</string>
+    <string name="td_list_gone">That list isn\'t here any more</string>
     <string name="td_list_changed">%1$s was changed</string>
     <string name="td_list_added">New list: %1$s</string>
     <string name="td_tap_to_open">Tap to open it</string>
@@ -263,4 +259,41 @@
     <string name="tsl_lists">Your lists</string>
     <string name="tsl_look">Look and feel</string>
     <string name="tsl_help">Help</string>
+    <!-- 0.10: Notifications, Your data, Send feedback, About -->
+    <string name="ts_notifications">Notifications</string>
+    <string name="ts_notifications_desc">Reminders when a to-do is due, and a quiet note when someone changes your lists.</string>
+    <string name="ts_list_changes">List changes</string>
+    <string name="ts_privacy_leaves">What leaves this phone</string>
+    <string name="ts_privacy_leaves_note">Your lists only go where you send them: your own Plenty Connect server (which passes linked lists on to your Home Assistant), a backup folder you pick, a file you export or share, or a phone you send them to. Lists kept on this phone only never go to the server.</string>
+    <string name="ts_ha_lists">Home Assistant lists</string>
+    <string name="ts_ha_not_here">Not linked here</string>
+    <string name="ts_data_desc">Backups, exports and moving to a new phone. Everything Plenty To Do keeps is yours.</string>
+    <string name="tb_now_info">Makes a backup straight away, to your folder and your Plenty Connect server (whichever are set below).</string>
+    <string name="ts_export_import">Export and import</string>
+    <string name="ts_export_some_info">Tick exactly what goes in the file: your lists and to-dos, your settings and look, or your Plenty Connect details.</string>
+    <string name="ts_new_phone">Moving to a new phone</string>
+    <string name="ts_move_info">Send everything to a phone nearby with a QR code, save it to a folder, or share it to another app. On the other phone, bring it in the same way.</string>
+    <string name="ts_settings_file">Settings file</string>
+    <string name="ts_data_note">Bringing anything in always adds to what you have: nothing is removed or written over. With Plenty Connect, your lists also stay in step on all your phones by themselves.</string>
+    <string name="ts_advanced_desc">For tinkerers: what\'s stored on this phone, and putting every setting back to how it started.</string>
+    <string name="ts_feedback_desc">Found a problem or have an idea? Pick whichever way suits you.</string>
+    <string name="ts_feedback_email">Email support</string>
+    <string name="ts_feedback_email_info">Opens your email app with a message to Plenty Software support. The app version and phone model are filled in to help (delete them if you like). No account needed.</string>
+    <string name="ts_feedback_github">Report on GitHub</string>
+    <string name="ts_feedback_github_info">Opens a new issue on Plenty To Do\'s GitHub page, where anyone can see and follow it. Needs a free GitHub account.</string>
+    <string name="ts_feedback_github_value">Needs an account</string>
+    <string name="ts_feedback_note">Not on GitHub? Email is just as good.</string>
+    <string name="ts_feedback_subject">Plenty To Do %1$s feedback</string>
+    <string name="ts_feedback_body">\n\n\n--\nPlenty To Do %1$s\nPhone: %2$s\nAndroid %3$s</string>
+    <string name="ts_feedback_no_email">No email app found. %1$s is copied: paste it into your email.</string>
+    <string name="ts_testing">(testing)</string>
+    <string name="ts_made_by">Made by</string>
+    <string name="ts_made_by_value">Plenty Software</string>
+    <string name="ts_links">Find out more</string>
+    <string name="ts_whats_new">What\'s new</string>
+    <string name="ts_whats_new_value">Release notes</string>
+    <string name="ts_website">Website</string>
+    <string name="ts_security">Security</string>
+    <string name="ts_security_value">Report a security problem</string>
+    <string name="ts_support">Support</string>
 </resources>

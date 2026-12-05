@@ -197,7 +197,17 @@ class TodoSheet(
 ) {
     private val store = TodoStore.get(activity)
     private val prefs = TodoPrefs(activity)
-    private val dialog = BottomSheetDialog(activity)
+    private val dialog = object : BottomSheetDialog(activity) {
+        // tapping outside, swiping it down or Back: asks first when something typed would be lost
+        override fun cancel() {
+            if (unsaved()) {
+                behavior.state = BottomSheetBehavior.STATE_EXPANDED
+                closeAsking()
+            } else {
+                super.cancel()
+            }
+        }
+    }
     private val ink = activity.getProperTextColor()
     private val accent = activity.getProperPrimaryColor()
 
@@ -253,7 +263,6 @@ class TodoSheet(
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         dialog.behavior.skipCollapsed = true
         dialog.setCanceledOnTouchOutside(true)
-        dialog.setOnCancelListener { }
         if (item == null) {
             dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE or WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
             title.requestFocus()
@@ -305,7 +314,8 @@ class TodoSheet(
             val wd = get(Calendar.DAY_OF_WEEK)
             if (wd != Calendar.SATURDAY && wd != Calendar.SUNDAY) add(Calendar.DAY_OF_MONTH, Calendar.SATURDAY - wd)
         }.timeInMillis
-        val quick = listOf(null to R.string.td_no_date, today to R.string.td_today, tomorrow to R.string.td_tomorrow, weekend to R.string.td_this_weekend)
+        val quick = listOf(null to R.string.td_no_date, today to R.string.td_today, tomorrow to R.string.td_tomorrow) +
+            (if (weekend != today && weekend != tomorrow) listOf(weekend to R.string.td_this_weekend) else emptyList())
         body.addView(label(R.string.td_when))
         val picked = day != null && quick.none { it.first == day }
         body.addView(row(quick.map { (d, words) ->
@@ -349,7 +359,7 @@ class TodoSheet(
         }
 
         body.addView(label(R.string.td_list))
-        val lists = store.lists().filter { !it.archived || it.name == list }
+        val lists = store.lists().filter { (!it.archived && TodoSync.canChange(activity, it)) || it.name == list }
         body.addView(row(lists.map { l -> chip(l.name, l.name == list) { list = l.name; draw() } }))
 
         body.addView(label(R.string.td_notes))
@@ -412,11 +422,15 @@ class TodoSheet(
     private fun changed(): Boolean {
         val (due, dueDate) = dueNow()
         return title.text.toString().trim() != (item?.title ?: "") || notes.text.toString().trim() != (item?.notes ?: "") ||
-            list != (item?.list ?: list) || due != item?.due || dueDate != item?.dueDate || repeat != item?.repeat
+            list != (item?.list ?: list) || due != item?.due || dueDate != item?.dueDate || repeat != item?.repeat ||
+            (item != null && (remind != item.remind || remindBefore != item.remindBefore))
     }
 
+    /** Something typed or changed that closing would throw away. */
+    private fun unsaved() = changed() && (item != null || title.text.toString().isNotBlank() || notes.text.toString().isNotBlank())
+
     private fun closeAsking() {
-        if (changed() && title.text.toString().isNotBlank()) {
+        if (unsaved()) {
             AlertDialog.Builder(activity)
                 .setMessage(R.string.td_discard)
                 .setPositiveButton(R.string.td_discard_yes) { _, _ -> dialog.dismiss() }
@@ -435,6 +449,7 @@ class TodoSheet(
             return
         }
         val (due, dueDate) = dueNow()
+        if (store.list(list) == null) store.addList(TodoList(list))
         val target = store.list(list)
         val base = item ?: store.addItem(list, words, top = prefs.newAtTop)
         store.update(

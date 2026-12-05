@@ -15,6 +15,8 @@ import java.util.Locale
 object TodoData : PlentyDataSource {
     private const val MAX_LINES = 5000
     private const val MAX_TITLE = 2000
+    /** The due date [TodoText.asText] adds at the end of a line: " (Today 5:30 pm)", " (Tomorrow)", " (Mon, 8 Dec)". */
+    internal val DUE_SUFFIX = Regex("""\s\((Today|Tomorrow|Yesterday|Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b[^()]*\)$""")
 
     override val appName = "Plenty To Do"
     override val kind = "lists"
@@ -54,7 +56,7 @@ object TodoData : PlentyDataSource {
         lines.drop(1).take(MAX_LINES).reversed().forEach { line ->
             val t = line.trim()
             val done = t.startsWith("[x]", true)
-            val title = t.removePrefix("[x]").removePrefix("[X]").removePrefix("[ ]").removePrefix("- ").trim().substringBefore(" (").take(MAX_TITLE).ifEmpty { return@forEach }
+            val title = t.removePrefix("[x]").removePrefix("[X]").removePrefix("[ ]").removePrefix("- ").trim().replace(DUE_SUFFIX, "").trim().take(MAX_TITLE).ifEmpty { return@forEach }
             if (line.startsWith("    ")) return@forEach // a note line
             val item = store.addItem(name, title)
             if (done) store.update(item.copy(done = true))
