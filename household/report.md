@@ -47,154 +47,91 @@ light: tab Lists, tab 2 of 3: To do, Nothing on it yet
 ![light: tab Lists, tab 2 of 3: To do, Nothing on it yet > Change list (changed)](shots/010-light-tab-lists-tab-2-of-3-to-do-nothing-on-it-yet-change-li.png)  
 light: tab Lists, tab 2 of 3: To do, Nothing on it yet > Change list (changed)
 
-![light: tab Settings, tab 3 of 3](shots/011-light-tab-settings-tab-3-of-3.png)  
-light: tab Settings, tab 3 of 3
+![light: tab Shopping, tab 3 of 3](shots/011-light-tab-shopping-tab-3-of-3.png)  
+light: tab Shopping, tab 3 of 3
 
-![light: top bar Sort](shots/012-light-top-bar-sort.png)  
+![light: tab Shopping, tab 3 of 3: Groceries, Household, Nothing on it yet](shots/012-light-tab-shopping-tab-3-of-3-groceries-household-nothing-on.png)  
+light: tab Shopping, tab 3 of 3: Groceries, Household, Nothing on it yet
+
+- light: tab Shopping, tab 3 of 3: opened Groceries, Household, Nothing on it yet
+
+![light: tab Shopping, tab 3 of 3: Groceries, Household, Nothing on it yet > Change list (changed)](shots/013-light-tab-shopping-tab-3-of-3-groceries-household-nothing-on.png)  
+light: tab Shopping, tab 3 of 3: Groceries, Household, Nothing on it yet > Change list (changed)
+
+![light: top bar Sort](shots/014-light-top-bar-sort.png)  
 light: top bar Sort
 
-![light: top bar One column](shots/013-light-top-bar-one-column.png)  
+![light: top bar One column](shots/015-light-top-bar-one-column.png)  
 light: top bar One column
 
-![light: top bar Pinned](shots/014-light-top-bar-pinned.png)  
+![light: top bar Pinned](shots/016-light-top-bar-pinned.png)  
 light: top bar Pinned
 
-![light: top bar Shared](shots/015-light-top-bar-shared.png)  
-light: top bar Shared
-
-![light: top bar Archived](shots/016-light-top-bar-archived.png)  
+![light: top bar Archived](shots/017-light-top-bar-archived.png)  
 light: top bar Archived
 
-![light: top bar To do, Nothing on it yet](shots/017-light-top-bar-to-do-nothing-on-it-yet.png)  
-light: top bar To do, Nothing on it yet
-
-![light: top bar Pin To do](shots/018-light-top-bar-pin-to-do.png)  
-light: top bar Pin To do
-
-![light: top bar From your old phone (list), 1 to do](shots/019-light-top-bar-from-your-old-phone-list-1-to-do.png)  
-light: top bar From your old phone (list), 1 to do
-
-![light: top bar Pin From your old phone (list)](shots/020-light-top-bar-pin-from-your-old-phone-list.png)  
-light: top bar Pin From your old phone (list)
-
-![light: settings](shots/021-light-settings.png)  
+![light: settings](shots/018-light-settings.png)  
 light: settings
 
-![Settings > Lists and look, Sticky note](shots/022-settings-lists-and-look-sticky-note.png)  
-Settings > Lists and look, Sticky note
-
-- Settings > Lists and look, Sticky note: opened a new screen or dialog
-
-![Settings > Make it yours](shots/023-settings-make-it-yours.png)  
-Settings > Make it yours
-
-- Settings > Make it yours: opened a new screen or dialog
-
-![Settings > Accessibility](shots/024-settings-accessibility.png)  
-Settings > Accessibility
-
-- Settings > Accessibility: opened a new screen or dialog
-
-![Settings > Language and region](shots/025-settings-language-and-region.png)  
-Settings > Language and region
-
-- Settings > Language and region: opened a new screen or dialog
-
-![Settings > Notifications, Reminders, list changes](shots/026-settings-notifications-reminders-list-changes.png)  
-Settings > Notifications, Reminders, list changes
-
-- Settings > Notifications, Reminders, list changes: opened a new screen or dialog
-
-![Settings > Plenty Connect](shots/027-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/019-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Home Assistant, Not linked on your server](shots/028-settings-home-assistant-not-linked-on-your-server.png)  
-Settings > Home Assistant, Not linked on your server
+![Settings > Plenty Connect > Sync now](shots/020-settings-plenty-connect-sync-now.png)  
+Settings > Plenty Connect > Sync now
 
-- Settings > Home Assistant, Not linked on your server: opened a new screen or dialog
-
-![Settings > Your data](shots/029-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen or dialog
-
-![Settings > Recycle bin](shots/030-settings-recycle-bin.png)  
-Settings > Recycle bin
-
-- Settings > Recycle bin: opened a new screen or dialog
-
-![Settings > About Recycle bin](shots/031-settings-about-recycle-bin.png)  
-Settings > About Recycle bin
-
-- Settings > About Recycle bin: opened a new screen or dialog
-
-![Settings > Privacy and security](shots/032-settings-privacy-and-security.png)  
-Settings > Privacy and security
-
-- Settings > Privacy and security: opened a new screen or dialog
-
-![Settings > Advanced](shots/033-settings-advanced.png)  
-Settings > Advanced
-
-- Settings > Advanced: opened a new screen or dialog
-
-- Settings > Help: opened another app (com.android.chrome)
-
-![Settings > About](shots/034-settings-about.png)  
-Settings > About
-
-- Settings > About: opened a new screen or dialog
+- Settings > Plenty Connect > Sync now: opened a new screen or dialog
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_Aq0TwwGx.", "removed", null], ["Work phone", "dev_yH-vv_gX.", "on", null], ["Google sdk_gphone64_x86_64", "dev_J4my_wMZ.", "on", null]], "records": {"todo": {"dev_J4my_wMZ.": 2, "dev_yH-vv_gX.": 2, "(other)": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:mk4BI_u9aJnaZOjx6v0XWchukNDSma-Vtzq-uNbuJuGSWf8BBQ", "dev_5SxDXv50.", "removed", null], ["s1:e-DY3lylEegWOhbKzKnehFNU70UcWngZpipKSCn1BCXe53n_gDQ", "dev_1n2nexfc.", "on", null], ["s1:XhgYgM04yknQ140oD2CgV8CVqLQlM7RmrI55AACzPK1AyVkemlmE5b_Z8uDdFuz5IYPKzO4N", "dev_PDlJ6sAD.", "on", null]], "records": {"todo": {"dev_1n2nexfc.": 2, "dev_PDlJ6sAD.": 2, "(other)": 1}}}
 
-![reinstalled: first open 1](shots/035-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/021-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/036-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/022-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/037-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/023-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/038-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/024-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-![reinstalled: first open 4](shots/039-reinstalled-first-open-4.png)  
+![reinstalled: first open 4](shots/025-reinstalled-first-open-4.png)  
 reinstalled: first open 4
 
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_Aq0TwwGx.", "removed", null], ["Work phone", "dev_yH-vv_gX.", "on", null], ["Google sdk_gphone64_x86_64", "dev_J4my_wMZ.", "removed", "dev_Wmv3sr7XoKda"], ["Google sdk_gphone64_x86_64", "dev_Wmv3sr7X.", "on", null]], "records": {"todo": {"dev_Wmv3sr7X.": 2, "dev_yH-vv_gX.": 2, "(other)": 1}}}
+- uninstalled and installed again: {"devices": [["s1:mk4BI_u9aJnaZOjx6v0XWchukNDSma-Vtzq-uNbuJuGSWf8BBQ", "dev_5SxDXv50.", "removed", null], ["s1:e-DY3lylEegWOhbKzKnehFNU70UcWngZpipKSCn1BCXe53n_gDQ", "dev_1n2nexfc.", "on", null], ["s1:XhgYgM04yknQ140oD2CgV8CVqLQlM7RmrI55AACzPK1AyVkemlmE5b_Z8uDdFuz5IYPKzO4N", "dev_PDlJ6sAD.", "removed", "dev_9Mlj_o_H_TDn"], ["s1:XhgYgM04yknQ140oD2CgV8CVqLQlM7RmrI55AACzPK1AyVkemlmE5b_Z8uDdFuz5IYPKzO4N", "dev_9Mlj_o_H.", "on", null]], "records": {"todo": {"dev_1n2nexfc.": 2, "dev_9Mlj_o_H.": 2, "(other)": 1}}}
 
-![reinstalled: main screen](shots/040-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/026-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/041-plenty-connect-page.png)  
+![Plenty Connect page](shots/027-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/042-left-plenty-connect.png)  
+![left Plenty Connect](shots/028-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["Old Pixel", "dev_Aq0TwwGx.", "removed", null], ["Work phone", "dev_yH-vv_gX.", "on", null], ["Google sdk_gphone64_x86_64", "dev_J4my_wMZ.", "removed", "dev_Wmv3sr7XoKda"], ["Google sdk_gphone64_x86_64", "dev_Wmv3sr7X.", "on", null]], "records": {"todo": {"dev_Wmv3sr7X.": 2, "dev_yH-vv_gX.": 2, "(other)": 1}}}
+- left and joined again: {"devices": [["s1:mk4BI_u9aJnaZOjx6v0XWchukNDSma-Vtzq-uNbuJuGSWf8BBQ", "dev_5SxDXv50.", "removed", null], ["s1:e-DY3lylEegWOhbKzKnehFNU70UcWngZpipKSCn1BCXe53n_gDQ", "dev_1n2nexfc.", "on", null], ["s1:XhgYgM04yknQ140oD2CgV8CVqLQlM7RmrI55AACzPK1AyVkemlmE5b_Z8uDdFuz5IYPKzO4N", "dev_PDlJ6sAD.", "removed", "dev_9Mlj_o_H_TDn"], ["s1:XhgYgM04yknQ140oD2CgV8CVqLQlM7RmrI55AACzPK1AyVkemlmE5b_Z8uDdFuz5IYPKzO4N", "dev_9Mlj_o_H.", "on", null]], "records": {"todo": {"dev_1n2nexfc.": 2, "dev_9Mlj_o_H.": 2, "(other)": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
 - Sam: shares a calendar (Sam's footy), a note (Holiday ideas) and a list (Camping gear) with Declan, can edit;
   keeps a diary note and a text to himself (Declan must not see them).
 - The household: Family calendar (with Dinner at Nan's), School terms (a calendar link, from the server),
-  Groceries list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
+  Groceries shopping list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
 - Declan's old phone (removed from the server): one of each thing for every app, "From your old phone (…)". They must come back.
 - Declan's work phone (still on the server): one of each, "From your other phone (…)". They stay that phone's.
-- Recordings (with their audio): one from the old phone, one from the work phone, and "Sam's voice memo" shared with Declan, view only.
+- Recordings (with their audio): from the old phone, a plain one, a WAV meeting with a description, transcript and markers, a FLAC
+  song idea and a 41 MB WAV lecture (sent in pieces); one from the work phone; and "Sam's voice memo" shared with Declan, view only.
 - Recipes: a meal on the plan with each recipe. Warranty: a warranty. Plants: a home with a plant in it. Files: Declan's settings with two clouds, from the old phone.
 - Talk: a contact, a call and a text from each phone (and the same for Contacts, Phone and Messages on their own).
 
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.16.0 on port 8787, data in /tmp/household-m1yfFR
+Plenty Connect 0.20.0 on port 8787, data in /tmp/household-QxGcBO
 ```
