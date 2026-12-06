@@ -1,9 +1,9 @@
 # build-p3-todo: success
 
-- commit: 655229d2b810f70a4393355a835d342ef4e64368
+- commit: c356374ae14ccf004fe8073205444faed85db00b
 - ref: p3-todo
-- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/47647438103
-- time: 2026-12-06T12:09:42Z
+- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/47652853450
+- time: 2026-12-06T13:37:57Z
 
 ## Errors
 ```
@@ -86,8 +86,8 @@ w: file:///home/runner/work/plenty-to-do/plenty-to-do/plenty-apps/commons/src/ma
 
 > Task :plenty-apps:commons:compileDebugJavaWithJavac
 > Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
+> Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 
 > Task :app:compileFossDebugKotlin
@@ -117,7 +117,7 @@ w: file:///home/runner/work/plenty-to-do/plenty-to-do/app/src/main/kotlin/org/pl
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796558858030.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796564099503.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-to-do/plenty-to-do/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 2s
+BUILD SUCCESSFUL in 2m 56s
 70 actionable tasks: 70 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
