@@ -1,9 +1,9 @@
 # screens-p2-todo: success
 
-- commit: ef5e88ee58bac9c786dac6559269c1e013746932
+- commit: 4bddad4b6eb6e3f4c60a23d771fa222345828be2
 - ref: p2-todo
-- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/47591345844
-- time: 2026-12-06T01:31:48Z
+- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/47593932626
+- time: 2026-12-06T02:09:48Z
 
 ## Errors
 ```
@@ -38,7 +38,7 @@ Screen: normal, 1080x2400
 - Settings > Plenty Connect > About Scan the QR code: opened a new screen or dialog
 - Settings > Plenty Connect > Paste a join link: opened a new screen or dialog
 - Settings > Home Assistant: opened a new screen or dialog
-- Settings > Home Assistant > Home Assistant, Needs Plenty Connect: **nothing happened**
+- Settings > Home Assistant > Home Assistant, Needs Plenty Connect: opened a new screen or dialog
 - Settings > Other ways to sync: opened a new screen or dialog
 - Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen or dialog
 - Settings > Other ways to sync > About Sync with your other phone: opened a new screen or dialog
@@ -129,5 +129,5 @@ Screen: normal, 1080x2400
 
 ## The icon on the home screen
 
-1 problems
+0 problems
 ```
