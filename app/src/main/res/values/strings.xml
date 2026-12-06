@@ -94,6 +94,10 @@
         <item quantity="one">Linked, %1$d list</item>
         <item quantity="other">Linked, %1$d lists</item>
     </plurals>
+    <plurals name="ts_more_problems">
+        <item quantity="one">(%1$d more change wasn\'t kept either.)</item>
+        <item quantity="other">(%1$d more changes weren\'t kept either.)</item>
+    </plurals>
     <string name="ts_ha_note">Link Home Assistant in your Plenty Connect server\'s settings. Then change a list here and pick which Home Assistant list it\'s kept in step with, like the shopping list.</string>
 
     <!-- Backups -->

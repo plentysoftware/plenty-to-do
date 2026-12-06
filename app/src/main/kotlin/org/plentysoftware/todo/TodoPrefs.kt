@@ -5,7 +5,7 @@ import org.plentysoftware.theme.PlentyTheme
 
 /** Plenty To Do's own settings (the look, how lists are shown, reminders, notifications). */
 class TodoPrefs(context: Context) {
-    private val p = context.getSharedPreferences("plenty_todo", Context.MODE_PRIVATE)
+    private val p = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
     /** "sticky" (sticky notes, the default) or "planner" (calm cards with a progress bar). */
     var look: String
@@ -63,8 +63,12 @@ class TodoPrefs(context: Context) {
         set(v) = p.edit().putBoolean("welcomed", v).apply()
 
     companion object {
+        const val FILE = "plenty_todo"
         const val STICKY = "sticky"
         const val PLANNER = "planner"
+        val LOOKS = setOf(STICKY, PLANNER)
+        /** Yours, A to Z, Z to A, soonest due. */
+        val SORTS = setOf("custom", "az", "za", "due")
 
         // Sticky note: charcoal and sticky yellow. Planner: plum and lavender.
         const val STICKY_BAR = 0xFF2A2823.toInt()

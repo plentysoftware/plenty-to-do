@@ -20,7 +20,9 @@ object TodoBackup {
     private const val KEEP = 10
     private const val DAY = 24 * 60 * 60 * 1000L
     private val running = AtomicBoolean(false)
-    private fun prefs(c: Context) = c.getSharedPreferences("plenty_todo_backup", Context.MODE_PRIVATE)
+    const val FILE = "plenty_todo_backup"
+    const val TO_CONNECT = "to_connect"
+    private fun prefs(c: Context) = c.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
     fun folder(c: Context): Uri? = prefs(c).getString("folder", null)?.let(Uri::parse)
     fun setFolder(c: Context, uri: Uri) {
@@ -31,8 +33,12 @@ object TodoBackup {
         prefs(c).edit().putString("folder", uri.toString()).apply()
     }
     fun folderName(c: Context) = folder(c)?.let { DocumentFile.fromTreeUri(c, it)?.name }
-    fun toServer(c: Context) = prefs(c).getBoolean("server", true)
-    fun setToServer(c: Context, on: Boolean) = prefs(c).edit().putBoolean("server", on).apply()
+    /**
+     * Also back up to Plenty Connect. Kept as "to_connect" since 0.20.1 so it goes to a new phone with your other
+     * settings (a name with "server" in it is never put in a settings file); "server" is what 0.20.0 and before kept.
+     */
+    fun toServer(c: Context) = prefs(c).let { it.getBoolean(TO_CONNECT, it.getBoolean("server", true)) }
+    fun setToServer(c: Context, on: Boolean) = prefs(c).edit().putBoolean(TO_CONNECT, on).remove("server").apply()
     fun daily(c: Context) = prefs(c).getBoolean("daily", false)
     fun setDaily(c: Context, on: Boolean) = prefs(c).edit().putBoolean("daily", on).apply()
     fun last(c: Context) = prefs(c).getLong("last", 0)

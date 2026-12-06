@@ -184,4 +184,19 @@ class TodoPhoneSyncTest {
         assertNull(TodoSync.waitWords(buildJsonObject { put("error", "not-allowed") }))
         assertNull(TodoSync.waitWords(buildJsonObject { put("ok", true) }))
     }
+
+    @Test
+    fun theServersReasonIsShownInPlainWords() {
+        // its own words when it gave some, plain ones for a code without
+        assertEquals("Your space is full.", TodoSync.problemWords(buildJsonObject { put("error", "full"); put("message", "Your space is full.") }, "a"))
+        assertEquals(org.plentysoftware.connect.ConnectProblem.wordsFor("view-only"), TodoSync.problemWords(buildJsonObject { put("error", "view-only") }, "a"))
+        assertEquals("Not yours.", TodoSync.problemWords(buildJsonObject { put("error", "not-owner"); put("message", "Not yours.") }, "a"))
+        // kept, or a conflict (the server's copy is taken): nothing to say
+        assertNull(TodoSync.problemWords(buildJsonObject { put("ok", true) }, "a"))
+        assertNull(TodoSync.problemWords(buildJsonObject { put("conflict", true) }, "a"))
+        // the first reason, and how many more
+        assertNull(TodoSync.summary(emptyList()) { "+$it" })
+        assertEquals("Full.", TodoSync.summary(listOf("Full.")) { "+$it" })
+        assertEquals("Full. +2", TodoSync.summary(listOf("Full.", "Too big.", "Full.")) { "+$it" })
+    }
 }

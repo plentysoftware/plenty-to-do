@@ -4,6 +4,7 @@ package org.plentysoftware.todo
 class TodoApp : org.fossify.commons.FossifyApp() {
     override fun onCreate() {
         super.onCreate()
+        settingsFiles()
         // Settings > Move your data
         org.plentysoftware.share.PlentyData.app = TodoData
         val restore = { c: android.content.Context, e: org.plentysoftware.bin.PlentyBin.Entry -> TodoStore.get(c).restoreFromBin(e) }
@@ -25,5 +26,36 @@ class TodoApp : org.fossify.commons.FossifyApp() {
             androidx.work.WorkManager.getInstance(this).cancelUniqueWork("sync")
         } catch (_: Exception) {
         }
+    }
+
+    /**
+     * To Do's own settings files, with every setting you can change and its default, so settings files, Move your
+     * data and Sync with your other phone give a new phone all of them (not only the ones it already has). What's
+     * about this phone alone (the tab it was left on, the backup folder on it, its last backup) stays here.
+     */
+    private fun settingsFiles() {
+        val f = org.plentysoftware.settings.PlentySettingsFile
+        f.addFile(TodoPrefs.FILE, defaults = mapOf(
+            "look" to TodoPrefs.STICKY,
+            "list_sort" to "custom",
+            "grid" to true,
+            "new_at_top" to true,
+            "ticked_to_bottom" to true,
+            "day_reminder_at" to 9 * 60,
+            "notify_changes" to true,
+            "notify_new_lists" to true,
+            "shopping_tab" to false,
+            "share_today" to true,
+            "reminders" to true,
+        ))
+        f.phoneOnly(TodoPrefs.FILE, "tab", "welcomed")
+        // the backup password is the shared one (PlentyBackupLock), never in here
+        f.addFile(TodoBackup.FILE, defaults = mapOf("daily" to false, TodoBackup.TO_CONNECT to true))
+        f.phoneOnly(TodoBackup.FILE, "folder", "last", "problem", "server")
+        // only looks and orders To Do has are taken from a file
+        org.plentysoftware.settings.PlentySettingsRules.appTextRules += mapOf(
+            "look" to { v: String -> v in TodoPrefs.LOOKS },
+            "list_sort" to { v: String -> v in TodoPrefs.SORTS },
+        )
     }
 }
