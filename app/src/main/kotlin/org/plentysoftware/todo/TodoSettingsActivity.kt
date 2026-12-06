@@ -208,7 +208,11 @@ class TodoSettingsActivity : TodoBaseActivity() {
             HOME_ASSISTANT, s(R.string.ts_ha), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.ts_ha_desc), listOfNotNull(
                 SettingsSection(
                     null, listOf(
-                        SettingsRow.Action(s(R.string.ts_ha_status), value = { haStatus() }) {},
+                        // tapping it goes where you'd set it up: Plenty Connect when this phone isn't joined, else how to link it
+                        SettingsRow.Action(s(R.string.ts_ha_status), value = { haStatus() }) { a ->
+                            if (!Connect.client(a).isJoined) PlentySettingsScreen.open(a, TodoSettingsActivity::class.java, ConnectPage.ID)
+                            else org.plentysoftware.ui.PlentyDialogs.show(a, s(R.string.ts_ha), s(R.string.ts_ha_note), getString(org.fossify.commons.R.string.ok), {})
+                        },
                     )
                 ),
                 if (linked.isEmpty()) null else SettingsSection(
