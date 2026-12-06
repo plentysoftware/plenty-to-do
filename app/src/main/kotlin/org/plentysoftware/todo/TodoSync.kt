@@ -104,9 +104,26 @@ object TodoSync {
         return (r["message"] as? JsonPrimitive)?.contentOrNull ?: "Your Plenty Connect server couldn't take a change yet. It's kept on this phone and sent again later."
     }
 
+    /**
+     * Why the server didn't keep one change, in plain words (its own when it gave some, see
+     * [org.plentysoftware.connect.ConnectProblem]), or null when it was kept or was a conflict (handled by taking the
+     * server's copy).
+     */
+    internal fun problemWords(r: JsonObject, id: String): String? =
+        waitWords(r) ?: org.plentysoftware.connect.ConnectProblem.of(r, id, TODO, "")?.words
+
+    /** What to show for the changes the server didn't keep: the first reason, and how many more there were. */
+    internal fun summary(words: List<String>, more: (Int) -> String): String? = when {
+        words.isEmpty() -> null
+        words.size == 1 -> words[0]
+        else -> words[0] + " " + more(words.size - 1)
+    }
+
     /** Returns a problem to show (a change the server couldn't take yet), or null when everything went. */
     private fun syncOnce(context: Context): String? {
-        var warning: String? = null
+        // the server's reason for each change it didn't keep (full, too big, view only...), shown on the Plenty
+        // Connect page and as the sync problem
+        val problems = ArrayList<String>()
         val changedLists = HashSet<String>()
         val newLists = HashSet<String>()
         val client = Connect.client(context)
@@ -169,7 +186,12 @@ object TodoSync {
                 val r = e.jsonObject
                 val l = lists.getOrNull(i) ?: return@forEachIndexed
                 if (r["ok"]?.jsonPrimitive?.booleanOrNull == true) ok[l.serverId!!] = r["rev"]?.jsonPrimitive?.longOrNull ?: 0
-                else waitWords(r)?.let { warning = it } ?: refused.add(l.serverId!!)
+                else {
+                    problemWords(r, l.serverId!!)?.let { problems += it }
+                    // full, too big or too many at once: it stays here and goes next time; anything else is taken
+                    // back from the server
+                    if (waitWords(r) == null) refused.add(l.serverId!!)
+                }
             }
             store.markListsSent(ok, refused)
         }
@@ -214,8 +236,11 @@ object TodoSync {
                     }
                     // not yours to change (view-only) or gone: take it back from the server below
                     // the server is full, or it's too big: it stays here, unsent, and goes next time
-                    waitWords(r) != null -> warning = waitWords(r)
-                    else -> if (item.deleted) gone.add(item.id) else refused.add(item.id)
+                    waitWords(r) != null -> problems += waitWords(r)!!
+                    else -> {
+                        problemWords(r, item.id)?.let { problems += it }
+                        if (item.deleted) gone.add(item.id) else refused.add(item.id)
+                    }
                 }
             }
             store.markSent(sent, gone, refused)
@@ -225,7 +250,7 @@ object TodoSync {
         pull(store, client, haLists, changedLists, newLists)
         // a quiet notification per changed list (and for new lists), only while the app isn't open
         if (!fresh) TodoNotify.afterSync(context, changedLists, newLists)
-        return warning
+        return summary(problems) { n -> context.resources.getQuantityString(R.plurals.ts_more_problems, n, n) }
     }
 
     /** Everyone else's changes (and Home Assistant's lists) since the last time. */
