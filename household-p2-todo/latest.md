@@ -1,9 +1,9 @@
 # household-p2-todo: success
 
-- commit: ef5e88ee58bac9c786dac6559269c1e013746932
+- commit: 4bddad4b6eb6e3f4c60a23d771fa222345828be2
 - ref: p2-todo
-- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/47591345933
-- time: 2026-12-06T01:21:42Z
+- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/47593932881
+- time: 2026-12-06T02:01:36Z
 
 ## Errors
 ```
@@ -93,7 +93,7 @@ w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796519369667.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796521820985.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -103,7 +103,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m
+BUILD SUCCESSFUL in 1m 32s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:0D9lZJhpMc5bKFTqg4If1xYQhiTkZn-GpSVDFnHgz0ScjV6dSg", "dev_tPDF3Wm4.", "removed", null], ["s1:mBqwllanSSxYeJIDVEIdjHADPAROBRDtyFr_BQIGmCYh2qYkmZ0", "dev_9WiBhQr5.", "on", null], ["s1:5RjraxvHtisndCq2QkKDOTfmyNxzOG6z8g-IlcaIJbeD3vDd-iaK3KZbBnpqEC-MFNqWkTzV", "dev_ntDuwG8Y.", "on", null]], "records": {"todo": {"dev_9WiBhQr5.": 2, "dev_ntDuwG8Y.": 2, "(other)": 1}}}
-- uninstalled and installed again: {"devices": [["s1:0D9lZJhpMc5bKFTqg4If1xYQhiTkZn-GpSVDFnHgz0ScjV6dSg", "dev_tPDF3Wm4.", "removed", null], ["s1:mBqwllanSSxYeJIDVEIdjHADPAROBRDtyFr_BQIGmCYh2qYkmZ0", "dev_9WiBhQr5.", "on", null], ["s1:5RjraxvHtisndCq2QkKDOTfmyNxzOG6z8g-IlcaIJbeD3vDd-iaK3KZbBnpqEC-MFNqWkTzV", "dev_ntDuwG8Y.", "removed", "dev_HHT_5iqh2Cr4"], ["s1:5RjraxvHtisndCq2QkKDOTfmyNxzOG6z8g-IlcaIJbeD3vDd-iaK3KZbBnpqEC-MFNqWkTzV", "dev_HHT_5iqh.", "on", null]], "records": {"todo": {"dev_9WiBhQr5.": 2, "dev_HHT_5iqh.": 2, "(other)": 1}}}
-- left and joined again: {"devices": [["s1:0D9lZJhpMc5bKFTqg4If1xYQhiTkZn-GpSVDFnHgz0ScjV6dSg", "dev_tPDF3Wm4.", "removed", null], ["s1:mBqwllanSSxYeJIDVEIdjHADPAROBRDtyFr_BQIGmCYh2qYkmZ0", "dev_9WiBhQr5.", "on", null], ["s1:5RjraxvHtisndCq2QkKDOTfmyNxzOG6z8g-IlcaIJbeD3vDd-iaK3KZbBnpqEC-MFNqWkTzV", "dev_ntDuwG8Y.", "removed", "dev_HHT_5iqh2Cr4"], ["s1:5RjraxvHtisndCq2QkKDOTfmyNxzOG6z8g-IlcaIJbeD3vDd-iaK3KZbBnpqEC-MFNqWkTzV", "dev_HHT_5iqh.", "on", null]], "records": {"todo": {"dev_9WiBhQr5.": 2, "dev_HHT_5iqh.": 2, "(other)": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:ZtCP-9SzVclgMHWFZBAmScQafJSpttl37FDa1RXxy1UBPyEcbA", "dev_Ru1Js1fz.", "removed", null], ["s1:Dybw8MD5DGw5Fit06N35pcq88xC2N42QqzUJSNRQ883BuhpnkwU", "dev_vobs-GrN.", "on", null], ["s1:psU6N0UEyHaGvxh6aCHLmDJ9p2NLe3i8_PcLalx_inqS6kOSrDaLKiGjvhLBmHQymRR-t6yE", "dev_klwQr3g8.", "on", null]], "records": {"todo": {"dev_klwQr3g8.": 2, "dev_vobs-GrN.": 2, "(other)": 1}}}
+- uninstalled and installed again: {"devices": [["s1:ZtCP-9SzVclgMHWFZBAmScQafJSpttl37FDa1RXxy1UBPyEcbA", "dev_Ru1Js1fz.", "removed", null], ["s1:Dybw8MD5DGw5Fit06N35pcq88xC2N42QqzUJSNRQ883BuhpnkwU", "dev_vobs-GrN.", "on", null], ["s1:psU6N0UEyHaGvxh6aCHLmDJ9p2NLe3i8_PcLalx_inqS6kOSrDaLKiGjvhLBmHQymRR-t6yE", "dev_klwQr3g8.", "removed", "dev_t2tBJKM6B702"], ["s1:psU6N0UEyHaGvxh6aCHLmDJ9p2NLe3i8_PcLalx_inqS6kOSrDaLKiGjvhLBmHQymRR-t6yE", "dev_t2tBJKM6.", "on", null]], "records": {"todo": {"dev_t2tBJKM6.": 2, "dev_vobs-GrN.": 2, "(other)": 1}}}
+- left and joined again: {"devices": [["s1:ZtCP-9SzVclgMHWFZBAmScQafJSpttl37FDa1RXxy1UBPyEcbA", "dev_Ru1Js1fz.", "removed", null], ["s1:Dybw8MD5DGw5Fit06N35pcq88xC2N42QqzUJSNRQ883BuhpnkwU", "dev_vobs-GrN.", "on", null], ["s1:psU6N0UEyHaGvxh6aCHLmDJ9p2NLe3i8_PcLalx_inqS6kOSrDaLKiGjvhLBmHQymRR-t6yE", "dev_klwQr3g8.", "removed", "dev_t2tBJKM6B702"], ["s1:psU6N0UEyHaGvxh6aCHLmDJ9p2NLe3i8_PcLalx_inqS6kOSrDaLKiGjvhLBmHQymRR-t6yE", "dev_t2tBJKM6.", "on", null]], "records": {"todo": {"dev_t2tBJKM6.": 2, "dev_vobs-GrN.": 2, "(other)": 1}}}
 0 problems
 ```
