@@ -121,7 +121,7 @@ class TodoReminderReceiver : BroadcastReceiver() {
                     TodoReminders.schedule(context)
                 }
                 context.getSystemService(NotificationManager::class.java)?.cancel(id.hashCode())
-                TodoSync.maybeSync(context, force = true)
+                TodoSync.changed(context)
             }
         }
     }

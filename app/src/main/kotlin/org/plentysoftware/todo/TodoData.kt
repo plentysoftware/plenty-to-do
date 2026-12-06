@@ -34,7 +34,7 @@ object TodoData : PlentyDataSource {
             val before = store.items().size
             store.importJson(text)
             TodoReminders.schedule(context)
-            TodoSync.maybeSync(context, force = true)
+            TodoSync.changed(context)
             context.getString(R.string.td_imported, store.items().size - before)
         } else {
             importText(context, text) ?: throw IllegalArgumentException(context.getString(R.string.tb_not_backup))
@@ -62,7 +62,7 @@ object TodoData : PlentyDataSource {
             if (done) store.update(item.copy(done = true))
             added++
         }
-        TodoSync.maybeSync(context, force = true)
+        TodoSync.changed(context)
         return context.getString(R.string.td_imported_list, name, added)
     }
 }

@@ -1,5 +1,6 @@
 package org.plentysoftware.todo
 
+import org.plentysoftware.ui.choose
 import org.plentysoftware.ui.showPlenty
 
 import android.app.DatePickerDialog
@@ -7,7 +8,6 @@ import android.app.TimePickerDialog
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.text.InputType
-import android.text.format.DateFormat
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -27,17 +27,13 @@ import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.todo.databinding.DialogListBinding
 import org.plentysoftware.ui.PlentyUi
 import org.fossify.commons.activities.BaseSimpleActivity
-import org.fossify.commons.dialogs.ConfirmationDialog
-import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.setupDialogStuff
 import org.fossify.commons.extensions.showKeyboard
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.models.RadioItem
 import java.util.Calendar
 
 /** The longest a list's name can be. */
@@ -85,13 +81,18 @@ class ListDialog(val activity: BaseSimpleActivity, val list: TodoList?, private 
         b.listHa.beVisibleIf(ha)
         drawHa()
         b.listHa.setOnClickListener {
-            val lists = TodoSync.haLists(activity)
-            val items = arrayListOf(RadioItem(0, activity.getString(R.string.td_ha_none), ""))
-            lists.entries.forEachIndexed { i, (entity, name) -> items.add(RadioItem(i + 1, name, entity)) }
-            RadioGroupDialog(activity, items, items.firstOrNull { it.value == (haList ?: "") }?.id ?: 0, R.string.td_ha_list) {
-                haList = (it as String).ifEmpty { null }
-                drawHa()
-            }
+            // the shared picker: one row each, a tick on the one it's linked to now
+            val options = listOf<Pair<String?, String>>(null to activity.getString(R.string.td_ha_none)) + TodoSync.haLists(activity).entries.map { it.key to it.value }
+            org.plentysoftware.ui.PlentyDialogs.choose(
+                activity, activity.getString(R.string.td_ha_list), null,
+                options.map { (entity, name) ->
+                    org.plentysoftware.ui.PlentyChoice(name) {
+                        haList = entity
+                        drawHa()
+                    }
+                },
+                picked = options.indexOfFirst { it.first == haList },
+            )
         }
         b.listColors.removeAllViews()
         LIST_COLORS.forEachIndexed { index, c ->
@@ -111,11 +112,20 @@ class ListDialog(val activity: BaseSimpleActivity, val list: TodoList?, private 
         }
         drawColors()
 
-        val builder = activity.getAlertDialogBuilder()
+        val builder = org.plentysoftware.ui.PlentyAlertBuilder(activity)
             .setPositiveButton(org.fossify.commons.R.string.ok, null)
             .setNegativeButton(org.fossify.commons.R.string.cancel, null)
         activity.setupDialogStuff(b.root, builder, if (list == null) (if (shopping) R.string.td_new_shopping_list else R.string.td_new_list) else R.string.td_edit_list) { dialog ->
             dialog.showKeyboard(b.listName)
+            // after the dialog's colours are set: a hint that reads at 4.5:1 on the dialog
+            PlentyUi.readableHint(b.listName)
+            // the keyboard's Done is the same as OK
+            b.listName.setOnEditorActionListener { _, action, _ ->
+                if (action == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) {
+                    dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+                    true
+                } else false
+            }
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val name = b.listName.text.toString().trim()
                 when {
@@ -130,7 +140,7 @@ class ListDialog(val activity: BaseSimpleActivity, val list: TodoList?, private 
                             // from this phone only to your account: it gets a record on the server next sync
                             serverId = if (local) null else list?.serverId)
                         if (list == null) store.addList(new) else store.updateList(list.name, new)
-                        TodoSync.maybeSync(activity, force = true)
+                        TodoSync.changed(activity)
                         dialog.dismiss()
                         done(name)
                     }
@@ -232,13 +242,21 @@ class TodoSheet(
         root.background = PlentyUi.rounded(activity, activity.getProperBackgroundColor(), 28, bottom = false)
         // the handle
         root.addView(View(activity).apply { background = PlentyUi.rounded(activity, PlentyTheme.mix(ink, activity.getProperBackgroundColor(), 0.7f), 3) }, LinearLayout.LayoutParams(PlentyUi.dp(activity, 40), PlentyUi.dp(activity, 5)).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = PlentyUi.dp(activity, 12) })
-        root.addView(PlentyUi.text(activity, activity.getString(if (item == null) R.string.td_new_todo else R.string.td_edit), 1.2f, bold = true).apply { ViewCompat.setAccessibilityHeading(this, true) })
+        val head = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        head.addView(PlentyUi.text(activity, activity.getString(if (item == null) R.string.td_new_todo else R.string.td_edit), 1.2f, bold = true).apply { ViewCompat.setAccessibilityHeading(this, true) },
+            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        // Share with someone: once, by QR code over Wi-Fi, Bluetooth or another app (it comes in as a list there)
+        if (item != null) head.addView(PlentyUi.iconButton(activity, org.fossify.commons.R.drawable.ic_share_vector, activity.getString(R.string.td_share_todo), ink) {
+            val shown = title.text.toString().trim().ifEmpty { item.title }
+            org.plentysoftware.share.SendOnce(activity, shown, TodoText.asText(activity, item.list, listOf(item.copy(title = shown))))
+        })
+        root.addView(head)
         title.apply {
             setText(item?.title.orEmpty())
             hint = activity.getString(if (store.list(list)?.isShopping == true) R.string.td_title_shopping else R.string.td_title)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or InputType.TYPE_TEXT_FLAG_MULTI_LINE
             setTextColor(ink)
-            setHintTextColor(PlentyTheme.mix(ink, activity.getProperBackgroundColor(), 0.45f))
+            PlentyUi.readableHint(this, activity.getProperBackgroundColor())
             textSize = 18f
             minHeight = PlentyUi.dp(activity, 56)
             contentDescription = hint
@@ -251,7 +269,7 @@ class TodoSheet(
             hint = activity.getString(R.string.td_notes)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or InputType.TYPE_TEXT_FLAG_MULTI_LINE
             setTextColor(ink)
-            setHintTextColor(PlentyTheme.mix(ink, activity.getProperBackgroundColor(), 0.45f))
+            PlentyUi.readableHint(this, activity.getProperBackgroundColor())
             minHeight = PlentyUi.dp(activity, 72)
             gravity = Gravity.TOP
             contentDescription = hint
@@ -331,11 +349,11 @@ class TodoSheet(
         if (day != null) {
             val time = minutes
             body.addView(row(listOf(
-                chip(if (time == null) activity.getString(R.string.td_add_time) else DateFormat.getTimeFormat(activity).format(atMinutes(day!!, time)), time != null) { pickTime() },
+                chip(if (time == null) activity.getString(R.string.td_add_time) else TodoText.time(activity, atMinutes(day!!, time).time), time != null) { pickTime() },
             ) + if (time != null) listOf(chip(activity.getString(R.string.td_all_day), false) { minutes = null; draw() }) else emptyList()).apply { setPadding(0, PlentyUi.dp(activity, 8), 0, 0) })
 
             body.addView(label(R.string.td_remind))
-            val dayAt = DateFormat.getTimeFormat(activity).format(atMinutes(today, prefs.dayReminderAt))
+            val dayAt = TodoText.time(activity, atMinutes(today, prefs.dayReminderAt).time)
             val options = if (time != null) {
                 listOf(-1 to activity.getString(R.string.td_remind_off), 0 to activity.getString(R.string.td_remind_at), 10 to activity.getString(R.string.td_remind_10), 60 to activity.getString(R.string.td_remind_60))
             } else {
@@ -374,7 +392,10 @@ class TodoSheet(
         DatePickerDialog(activity, { _, y, m, d ->
             day = Calendar.getInstance().apply { set(y, m, d, 0, 0, 0); set(Calendar.MILLISECOND, 0) }.timeInMillis
             draw()
-        }, start.get(Calendar.YEAR), start.get(Calendar.MONTH), start.get(Calendar.DAY_OF_MONTH)).show()
+        }, start.get(Calendar.YEAR), start.get(Calendar.MONTH), start.get(Calendar.DAY_OF_MONTH)).apply {
+            // weeks start on the day Settings > Format says
+            datePicker.firstDayOfWeek = org.plentysoftware.theme.PlentyRegion.firstDayOfWeek(activity)
+        }.show()
     }
 
     private fun pickTime() {
@@ -382,7 +403,7 @@ class TodoSheet(
         TimePickerDialog(activity, { _, h, m ->
             minutes = h * 60 + m
             draw()
-        }, now / 60, now % 60, DateFormat.is24HourFormat(activity)).show()
+        }, now / 60, now % 60, TodoText.use24Hour(activity)).show()
     }
 
     private fun buttons(): View {
@@ -400,12 +421,16 @@ class TodoSheet(
         }
         if (item != null) {
             line.addView(button(activity.getString(org.fossify.commons.R.string.delete), false, danger = true) {
-                ConfirmationDialog(activity, activity.getString(R.string.td_delete_confirm, item.title), 0, org.fossify.commons.R.string.delete, org.fossify.commons.R.string.cancel) {
-                    store.delete(item.id)
-                    after()
-                    dialog.dismiss()
-                    org.plentysoftware.bin.PlentyBin.tellIfPending(activity)
-                }
+                org.plentysoftware.ui.PlentyDialogs.show(
+                    activity, activity.getString(org.fossify.commons.R.string.delete), activity.getString(R.string.td_delete_confirm, item.title),
+                    activity.getString(org.fossify.commons.R.string.delete), {
+                        store.delete(item.id)
+                        after()
+                        dialog.dismiss()
+                        org.plentysoftware.bin.PlentyBin.tellIfPending(activity)
+                    },
+                    activity.getString(org.fossify.commons.R.string.cancel),
+                )
             })
         }
         line.addView(View(activity), LinearLayout.LayoutParams(0, 1, 1f))
@@ -431,7 +456,7 @@ class TodoSheet(
 
     private fun closeAsking() {
         if (unsaved()) {
-            AlertDialog.Builder(activity)
+            org.plentysoftware.ui.PlentyAlertBuilder(activity)
                 .setMessage(R.string.td_discard)
                 .setPositiveButton(R.string.td_discard_yes) { _, _ -> dialog.dismiss() }
                 .setNegativeButton(R.string.td_keep_editing, null)
@@ -475,6 +500,6 @@ class TodoSheet(
 
     private fun after() {
         TodoReminders.schedule(activity)
-        TodoSync.maybeSync(activity, force = true)
+        TodoSync.changed(activity)
     }
 }

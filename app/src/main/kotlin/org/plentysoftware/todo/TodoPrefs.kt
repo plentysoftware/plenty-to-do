@@ -48,6 +48,11 @@ class TodoPrefs(context: Context) {
         get() = p.getBoolean("shopping_tab", false)
         set(v) = p.edit().putBoolean("shopping_tab", v).apply()
 
+    /** Lets other Plenty apps (Plenty Clock's morning read-out) see what's due today. On to start with. */
+    var shareToday: Boolean
+        get() = p.getBoolean("share_today", true)
+        set(v) = p.edit().putBoolean("share_today", v).apply()
+
     /** The tab the app was left on. */
     var savedTab: String?
         get() = p.getString("tab", null)

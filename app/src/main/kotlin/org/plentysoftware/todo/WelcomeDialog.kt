@@ -49,7 +49,7 @@ class WelcomeDialog(activity: MainActivity) {
         box.addView(android.view.View(activity), LinearLayout.LayoutParams(1, PlentyUi.dp(activity, 10)))
         box.addView(option(TodoPrefs.PLANNER, R.string.td_look_planner, R.string.td_look_planner_text, TodoPrefs.PLANNER_BAR, TodoPrefs.PLANNER_ACCENT))
         box.addView(PlentyUi.text(activity, activity.getString(R.string.td_welcome_later), 0.8f).apply { alpha = 0.75f; setPadding(0, pad / 2, 0, pad) })
-        dialog = AlertDialog.Builder(activity)
+        dialog = org.plentysoftware.ui.PlentyAlertBuilder(activity)
             .setTitle(R.string.td_pick_look)
             .setView(box)
             .setCancelable(false)

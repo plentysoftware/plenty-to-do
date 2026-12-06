@@ -37,6 +37,13 @@ data class TodoList(
     val was: String? = null,
     /** Set on a list read from the server when its record says whether it's pinned and archived (never saved). */
     @kotlinx.serialization.Transient val flagsFromServer: Boolean = false,
+    /**
+     * 0.20: the list's own id on this phone, the same on your other phones (Sync with your other phone, Sync through a
+     * folder). Lists are still known by their names everywhere else; [TodoStore] gives every list one when it's saved.
+     */
+    val key: String = "",
+    /** Set on a list read from a 0.20.0 server's record that says whether it's a shopping list (never saved). */
+    @kotlinx.serialization.Transient val kindFromServer: Boolean = false,
 ) {
     val isShopping get() = kind == "shopping"
     val isHousehold get() = owner == "household"
@@ -108,6 +115,11 @@ class TodoStore internal constructor(private val file: File) {
     @Volatile var unsaved = false
         private set
 
+    init {
+        // before 0.20 lists had no key: give them one now, kept, so they're the same lists on every sync from here on
+        if (data.lists.any { it.key.isEmpty() && !it.deleted }) save(data)
+    }
+
     private fun load(): Data = try {
         if (file.exists()) json.decodeFromString(Data.serializer(), file.readText()) else Data(lists = listOf(TodoList(DEFAULT_LIST)))
     } catch (_: Exception) {
@@ -120,7 +132,8 @@ class TodoStore internal constructor(private val file: File) {
     }
 
     @Synchronized
-    private fun save(new: Data) {
+    private fun save(new0: Data) {
+        val new = withKeys(new0)
         data = new
         val tmp = File(file.parentFile, file.name + ".tmp")
         // a full phone: the change is kept in memory and written with the next one that fits (the file on the
@@ -137,6 +150,20 @@ class TodoStore internal constructor(private val file: File) {
             tmp.delete()
         }
         listeners.toList().forEach { it() }
+    }
+
+    /** Every list has a key of its own (lists that don't yet, or that share one with another list, get a new one). */
+    private fun withKeys(d: Data): Data {
+        val seen = HashSet<String>()
+        var changed = false
+        val lists = d.lists.map { l ->
+            // a deleted list waiting for the server keeps its key, but never takes it from a live one
+            if (l.key.isNotEmpty() && (l.deleted || seen.add(l.key))) l else {
+                changed = true
+                l.copy(key = newKey()).also { seen.add(it.key) }
+            }
+        }
+        return if (changed) d.copy(lists = lists) else d
     }
 
     fun onChange(listener: () -> Unit) = listeners.add(listener)
@@ -311,7 +338,8 @@ class TodoStore internal constructor(private val file: File) {
         haLists.forEach { (entity, name) ->
             // a Home Assistant list nothing here knows about becomes a new list; one you unlinked stays unlinked
             if (lists.none { it.haList == entity || it.name.equals(name, true) }) {
-                val shopping = entity == "todo.shopping_list" || name.contains("shop", true)
+                // Plenty Recipes' shopping items name their list too (ids "<phone>.shop<16 letters>")
+                val shopping = entity == "todo.shopping_list" || name.contains("shop", true) || incoming.any { it.haList == entity && SHOP_ID.containsMatchIn(it.id) }
                 lists = lists + TodoList(name, share = "household", haList = entity, order = (lists.maxOfOrNull { it.order } ?: 0) + 1, kind = if (shopping) "shopping" else "todo")
                 added.add(name)
             }
@@ -384,7 +412,7 @@ class TodoStore internal constructor(private val file: File) {
                 // someone else's list doesn't come in pinned or archived because its owner has it that way
                 val own = d.owner == null
                 lists = lists + named.copy(
-                    order = (lists.maxOfOrNull { it.order } ?: 0) + 1, flagsFromServer = false,
+                    order = (lists.maxOfOrNull { it.order } ?: 0) + 1, flagsFromServer = false, kindFromServer = false,
                     pinned = own && d.pinned, archived = own && d.archived,
                 )
             } else {
@@ -394,8 +422,9 @@ class TodoStore internal constructor(private val file: File) {
                 val flags = d.flagsFromServer && d.owner == null
                 lists = lists.map {
                     if (it === local) named.copy(
-                        order = local.order, pinned = if (flags) d.pinned else local.pinned, archived = if (flags) d.archived else local.archived,
-                        kind = local.kind, color = if (d.color != 0) d.color else local.color, flagsFromServer = false,
+                        key = local.key, order = local.order, pinned = if (flags) d.pinned else local.pinned, archived = if (flags) d.archived else local.archived,
+                        // the web page can make a list a shopping list (or not) since 0.20.0
+                        kind = if (d.kindFromServer) d.kind else local.kind, kindFromServer = false, color = if (d.color != 0) d.color else local.color, flagsFromServer = false,
                     ) else it
                 }
             }
@@ -495,7 +524,8 @@ class TodoStore internal constructor(private val file: File) {
         val ids = data.items.map { it.id }.toSet()
         var lists = data.lists
         var anyFromServer = false
-        imported.lists.filter { !it.deleted && !it.name.startsWith(GONE) && it.name.isNotBlank() }.forEach { l ->
+        // never a name this app keeps for itself (a deleted list waiting, Today, Upcoming), from a file that's been tampered with
+        imported.lists.filter { !it.deleted && !it.name.startsWith("\u0000") && it.name.isNotBlank() }.forEach { l ->
             val here = lists.firstOrNull { !it.deleted && it.name.equals(l.name, true) }
             if (here != null) {
                 if ((l.pinned && !here.pinned) || (l.archived && !here.archived)) {
@@ -516,7 +546,7 @@ class TodoStore internal constructor(private val file: File) {
             }
         }
         val names = lists.filter { !it.deleted }.associateBy { it.name.lowercase() }
-        val items = imported.items.filter { it.id !in ids && !it.deleted }.map { i ->
+        val items = imported.items.filter { it.id !in ids && !it.deleted && !it.list.startsWith("\u0000") && it.list.isNotBlank() }.map { i ->
             // into the list here of that name (whatever its case)
             val into = names[i.list.lowercase()]?.name ?: i.list
             i.copy(list = into, listId = null, rev = 0, dirty = true)
@@ -543,7 +573,7 @@ class TodoStore internal constructor(private val file: File) {
             if (name != null) {
                 listName = name
                 lists = lists + l.copy(
-                    name = name, nameSuffix = "", serverId = null, owner = null, rev = 0, dirty = false, deleted = false, was = null,
+                    name = name, nameSuffix = "", serverId = null, owner = null, rev = 0, dirty = false, deleted = false, was = null, key = newKey(),
                     share = if (l.isTheirs) "private" else l.share, order = (lists.maxOfOrNull { it.order } ?: 0) + 1,
                 )
             }
@@ -559,6 +589,73 @@ class TodoStore internal constructor(private val file: File) {
         back.map { it.list }.distinct().filter { n -> lists.none { it.name == n } }.forEach { n -> lists = lists + TodoList(n, order = (lists.maxOfOrNull { it.order } ?: 0) + 1) }
         save(data.copy(lists = lists, items = data.items + back))
         return true
+    }
+
+    // ------------------------------------------------------------------ your other phone (PlentySync)
+
+    /** The lists kept here (not ones that only exist because to-dos from the server name them), deleted ones left out. */
+    fun keptLists() = data.lists.filter { !it.deleted && !it.name.startsWith(GONE) }
+
+    /** The list with this key. */
+    fun listByKey(key: String) = data.lists.firstOrNull { it.key == key && !it.deleted }
+
+    /** A to-do by id, even one deleted here and waiting for the server to hear. */
+    fun rawItem(id: String) = data.items.firstOrNull { it.id == id }
+
+    /**
+     * A list from your other phone: a new one, or changes to one here ([key]). A list of yours here with the same name
+     * that isn't the same list yet becomes it (both phones made "To do" on their own), rather than a second copy.
+     * Returns the list's key here, or null when it can't be kept (its name is taken by a list that isn't yours).
+     */
+    @Synchronized
+    fun listFromPhone(key: String, name0: String, color: Int, shopping: Boolean, pinned: Boolean, archived: Boolean): String? {
+        val name = name0.trim().take(MAX_NAME).ifEmpty { return null }
+        if (name.startsWith("\u0000")) return null
+        val kind = if (shopping) "shopping" else "todo"
+        val here = listByKey(key)
+        val clash = data.lists.firstOrNull { !it.deleted && it.key != key && it.name.equals(name, true) }
+        if (here == null) {
+            if (clash != null) {
+                // yours, on this phone, not this phone only and not Home Assistant's: the same list
+                if (clash.owner == null && !clash.local && clash.haList == null) {
+                    save(data.copy(lists = data.lists.map { if (it === clash) it.copy(key = key, color = color, kind = kind, pinned = pinned, archived = archived, dirty = it.dirty || sendsFlags(it)) else it }))
+                    return key
+                }
+                return null
+            }
+            save(data.copy(lists = data.lists + TodoList(name, color = color, kind = kind, pinned = pinned, archived = archived, key = key, order = (data.lists.maxOfOrNull { it.order } ?: 0) + 1)))
+            return key
+        }
+        // a name taken here by another list: the change waits (it comes again with the list's next change)
+        if (clash != null && here.name != name) return null
+        val changed = here.copy(name = name, color = color, kind = kind, pinned = pinned, archived = archived)
+        if (changed == here) return key
+        if (here.name != name) {
+            updateList(here.name, changed)
+        } else {
+            val send = here.serverId != null && !here.local
+            save(data.copy(lists = data.lists.map { if (it === here) changed.copy(dirty = send || here.dirty) else it }))
+        }
+        return key
+    }
+
+    /**
+     * A to-do from your other phone, as it is there: kept with its own id and its time of change (so reading it back
+     * isn't a change). Reminders and repeats stay this phone's own.
+     */
+    @Synchronized
+    fun itemFromPhone(incoming: TodoItem) {
+        val here = data.items.firstOrNull { it.id == incoming.id }
+        val list = list(incoming.list)
+        val item = incoming.copy(
+            remind = here?.remind ?: true, remindBefore = here?.remindBefore ?: 0,
+            // ticked on the other phone: the repeat there brings the next one
+            repeat = if (incoming.done && here?.done == false) null else here?.repeat,
+            rev = here?.rev ?: 0, dirty = true, deleted = false, by = null,
+            share = list?.share ?: here?.share ?: "private", haList = list?.haList ?: here?.haList, ha = here?.ha,
+            listId = list?.serverId ?: here?.listId,
+        )
+        save(data.copy(items = if (here != null) data.items.map { if (it === here) item else it } else data.items + item))
     }
 
     // ------------------------------------------------------------------ taking things back (ConnectRestore)
@@ -620,6 +717,10 @@ class TodoStore internal constructor(private val file: File) {
         const val BIN_ITEM = "todo"
         /** The name a deleted list waits under until the server knows (no list can be called this). */
         const val GONE = "\u0000gone:"
+        /** Plenty Recipes' shopping items: "<phone>.shop" and 16 letters and numbers. */
+        val SHOP_ID = Regex("""\.shop[0-9a-f]{16}$""")
+        /** A new list key ("l_" and 20 letters and numbers). */
+        fun newKey() = "l_" + UUID.randomUUID().toString().replace("-", "").take(20)
         @Volatile private var instance: TodoStore? = null
         fun get(context: Context): TodoStore = instance ?: synchronized(this) {
             instance ?: TodoStore(File(context.applicationContext.filesDir, "todo.json")).also {

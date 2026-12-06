@@ -20,7 +20,14 @@ can check it against the code.
 - **App lock**: fingerprint, PIN or pattern (Settings, Privacy and security). PINs and patterns are stored as a
   salted PBKDF2-SHA256 hash, not the PIN itself.
 - **Hide from screenshots**: keeps the app out of screenshots, screen recordings and the recent-apps preview.
-- **Only the permissions it needs**, each explained when it's asked for.
+- **Your other phone** (Other ways to sync, 0.20.0): paired once by QR code, with a six-digit code both phones show;
+  everything between the two phones is encrypted with keys only they have, and only over your own Wi-Fi. A sync
+  folder's file is locked with your backup password (or its own). Lists kept on this phone only never go.
+- **What's due today, for Plenty Clock** (0.20.0): read only, and only an app signed with the Plenty Apps key can
+  read it (`org.plentysoftware.permission.SHARE_TODAY`, protection level signature). It gives the names, lists and
+  times of to-dos due today or overdue, never shopping lists, and nothing at all once *Share what's due today* is off
+  (Settings, Privacy and security).
+- **Only the permissions it needs**, each explained when it's asked for (Settings, Permissions).
 - **Settings files never hold secrets**: saving your settings to a file leaves out PINs, keys, tokens, passwords
   and server addresses.
 
