@@ -1,7 +1,6 @@
 package org.plentysoftware.todo
 
 import android.content.Context
-import android.text.format.DateFormat
 import android.text.format.DateUtils
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -11,9 +10,20 @@ import java.util.Locale
 object TodoText {
     private val DAY_FORMAT = SimpleDateFormat("yyyy-MM-dd", Locale.US)
 
-    fun endOfToday(): Long = Calendar.getInstance().apply {
+    fun endOfToday(): Long = endOfDay(System.currentTimeMillis())
+
+    /** The last moment of [ms]'s day. */
+    fun endOfDay(ms: Long): Long = Calendar.getInstance().apply {
+        timeInMillis = ms
         set(Calendar.HOUR_OF_DAY, 23); set(Calendar.MINUTE, 59); set(Calendar.SECOND, 59); set(Calendar.MILLISECOND, 999)
     }.timeInMillis
+
+    /** 12- or 24-hour time, as Settings > Format says (from the region to start with). */
+    fun use24Hour(context: Context) = org.plentysoftware.theme.PlentyRegion.use24Hour(context)
+
+    /** A time of day, as Settings > Format says: "5:30 pm" or "17:30". */
+    fun time(context: Context, ms: Long): String =
+        SimpleDateFormat(if (use24Hour(context)) "HH:mm" else "h:mm a", Locale.getDefault()).format(java.util.Date(ms))
 
     fun startOfDay(ms: Long): Long = Calendar.getInstance().apply {
         timeInMillis = ms
@@ -51,7 +61,7 @@ object TodoText {
             -1 -> context.getString(R.string.td_yesterday)
             else -> DateUtils.formatDateTime(context, at, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_ABBREV_ALL or DateUtils.FORMAT_NO_YEAR)
         }
-        return if (item.dueDate != null) dayText else dayText + " " + DateFormat.getTimeFormat(context).format(at)
+        return if (item.dueDate != null) dayText else dayText + " " + time(context, at)
     }
 
     /** The list as text: a heading, then "[ ] thing" lines, done ones last as "[x] thing". */

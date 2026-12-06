@@ -1,5 +1,6 @@
 package org.plentysoftware.todo
 
+import org.plentysoftware.ui.choose
 import org.plentysoftware.ui.showPlenty
 
 import android.animation.ObjectAnimator
@@ -71,7 +72,7 @@ class MainActivity : TodoBaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
-        tab = savedInstanceState?.getString("tab") ?: intent.getStringExtra(EXTRA_TAB) ?: prefs.savedTab ?: TODAY
+        tab = (savedInstanceState?.getString("tab") ?: intent.getStringExtra(EXTRA_TAB) ?: prefs.savedTab ?: TODAY).takeIf { it in TABS } ?: TODAY
         top = PlentyTopBar(this)
         binding.mainTop.addView(top)
         top.enableSearch(getString(R.string.td_search)) {
@@ -80,14 +81,7 @@ class MainActivity : TodoBaseActivity() {
         }
         bottom = PlentyBottomBar(this)
         binding.mainBottom.addView(bottom)
-        bottom.onSelect = { id ->
-            if (id == SETTINGS) {
-                startActivity(Intent(this, TodoSettingsActivity::class.java))
-                bottom.select(tab)
-            } else {
-                open(id)
-            }
-        }
+        bottom.onSelect = { id -> open(id) }
         bottom.onReselect = { binding.mainList.smoothScrollToPosition(0) }
         PlentyUi.placeFab(binding.mainNew, bottom)
         binding.mainNew.setOnClickListener { add() }
@@ -128,6 +122,8 @@ class MainActivity : TodoBaseActivity() {
         org.plentysoftware.connect.ConnectSync.schedule(this)
         TodoNotify.appOpen(this)
         if (store.unsaved) toast(R.string.td_phone_full)
+        // after the first delete: where it went, for how long, and Empty bin (once)
+        org.plentysoftware.bin.PlentyBin.tellIfPending(this)
     }
 
     override fun onPause() {
@@ -159,7 +155,6 @@ class MainActivity : TodoBaseActivity() {
             PlentyBottomBar.Tab(TODAY, R.drawable.td_ic_today, getString(R.string.td_today)),
             PlentyBottomBar.Tab(LISTS, R.drawable.td_ic_lists, getString(R.string.td_lists)),
             if (showShopping()) PlentyBottomBar.Tab(SHOPPING, R.drawable.td_ic_cart, getString(R.string.td_shopping)) else null,
-            PlentyBottomBar.Tab(SETTINGS, org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.td_settings)),
         )
         if (tab == SHOPPING && !showShopping()) tab = LISTS
         bottom.setTabs(tabs, tab)
@@ -181,6 +176,8 @@ class MainActivity : TodoBaseActivity() {
         if (isDestroyed) return
         if (tab == SHOPPING && !showShopping()) tab = LISTS
         top.clearActions()
+        // the settings cog sits at the top right, the same in every Plenty app (added after the page's own buttons)
+        val cog = { top.addAction(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.td_settings)) { startActivity(Intent(this, TodoSettingsActivity::class.java)) } }
         when (tab) {
             TODAY -> {
                 top.setTitle(getString(R.string.td_today))
@@ -192,6 +189,7 @@ class MainActivity : TodoBaseActivity() {
                 todayAdapter.submit(todayRows())
                 binding.mainNew.contentDescription = getString(R.string.td_new_todo)
                 binding.mainEmpty.visibility = View.GONE
+                cog()
             }
             else -> {
                 val shopping = tab == SHOPPING
@@ -214,6 +212,7 @@ class MainActivity : TodoBaseActivity() {
                         chip = it
                         draw()
                     }
+                    cog()
                 }
                 val grid = prefs.gridView
                 val lm = binding.mainList.layoutManager
@@ -305,31 +304,23 @@ class MainActivity : TodoBaseActivity() {
 
     private fun openList(name: String) = startActivity(Intent(this, ListActivity::class.java).putExtra(ListActivity.LIST, name))
 
+    /** Sort: the shared menu card, a tick on the order it's in now. */
     private fun sortMenu(anchor: View) {
-        val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
         val now = prefs.listSort
-        menu.menu.add(0, 1, 0, R.string.td_sort_custom).isChecked = now == "custom"
-        menu.menu.add(0, 2, 1, if (now == "az") R.string.td_sort_za else R.string.td_sort_az).isChecked = now == "az" || now == "za"
-        menu.menu.add(0, 3, 2, R.string.td_sort_due).isChecked = now == "due"
-        menu.menu.setGroupCheckable(0, true, true)
-        menu.setOnMenuItemClickListener {
-            prefs.listSort = when (it.itemId) {
-                1 -> "custom"
-                // tapping A–Z again flips it to Z–A
-                2 -> if (now == "az") "za" else "az"
-                else -> "due"
-            }
-            draw()
-            true
-        }
-        menu.show()
+        fun pick(to: String) = { prefs.listSort = to; draw() }
+        org.plentysoftware.ui.PlentyMenu.show(anchor, listOf(
+            org.plentysoftware.ui.PlentyListItem(getString(R.string.td_sort_custom), picked = now == "custom", onPick = pick("custom")),
+            // tapping A–Z again flips it to Z–A
+            org.plentysoftware.ui.PlentyListItem(getString(if (now == "az") R.string.td_sort_za else R.string.td_sort_az), picked = now == "az" || now == "za", onPick = pick(if (now == "az") "za" else "az")),
+            org.plentysoftware.ui.PlentyListItem(getString(R.string.td_sort_due), picked = now == "due", onPick = pick("due")),
+        ))
     }
 
     // ------------------------------------------------------------------ arranging (hold a note)
 
     private fun startArranging(first: TodoList) {
         if (prefs.listSort != "custom") {
-            androidx.appcompat.app.AlertDialog.Builder(this)
+            org.plentysoftware.ui.PlentyAlertBuilder(this)
                 .setMessage(R.string.td_switch_to_custom)
                 .setPositiveButton(R.string.td_switch_yes) { _, _ ->
                     prefs.listSort = "custom"
@@ -364,8 +355,17 @@ class MainActivity : TodoBaseActivity() {
                 names.forEach { store.setListFlags(it, pinned = !allPinned) }
             }
             top.addAction(R.drawable.td_ic_palette, getString(R.string.td_colour)) {
-                val items = ArrayList(LIST_COLORS.mapIndexed { i, _ -> org.fossify.commons.models.RadioItem(i, if (i == 0) getString(R.string.td_colour_auto) else getString(R.string.td_colour_n, i)) })
-                org.fossify.commons.dialogs.RadioGroupDialog(this, items, -1, R.string.td_colour) { i -> names.forEach { n -> store.setListFlags(n, color = LIST_COLORS[i as Int]) } }
+                // the shared picker, each colour with its name (a tick when every picked list has it)
+                val now = lists.map { it.color }.distinct().singleOrNull()
+                org.plentysoftware.ui.PlentyDialogs.choose(
+                    this, getString(R.string.td_colour), null,
+                    LIST_COLORS.mapIndexed { i, c ->
+                        org.plentysoftware.ui.PlentyChoice(if (i == 0) getString(R.string.td_colour_auto) else getString(R.string.td_colour_n, i)) {
+                            names.forEach { n -> store.setListFlags(n, color = c) }
+                        }
+                    },
+                    picked = if (now == null) -1 else LIST_COLORS.indexOf(now),
+                )
             }
             top.addAction(R.drawable.td_ic_archive, getString(if (allArchived) R.string.td_unarchive else R.string.td_archive)) {
                 names.forEach { store.setListFlags(it, archived = !allArchived) }
@@ -662,7 +662,7 @@ class MainActivity : TodoBaseActivity() {
         const val TODAY = "today"
         const val LISTS = "lists"
         const val SHOPPING = "shopping"
-        const val SETTINGS = "settings"
+        private val TABS = setOf(TODAY, LISTS, SHOPPING)
         private const val ALL = "all"
         private const val PINNED = "pinned"
         private const val SHARED = "shared"
@@ -705,7 +705,7 @@ object TodoRows {
         b.todoCheck.setOnCheckedChangeListener { _, checked ->
             store.update(item.copy(done = checked))
             TodoReminders.schedule(activity)
-            TodoSync.maybeSync(activity, force = true)
+            TodoSync.changed(activity)
             if (checked && item.repeat != null) activity.toast(R.string.td_next_one_added)
         }
         b.todoRow.contentDescription = listOf(item.title, detail).filter { it.isNotEmpty() }.joinToString(", ")

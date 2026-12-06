@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-to-do/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-to-do?include_prereleases&label=testing&color=ffcd00"></a>
+  <a href="https://github.com/plentysoftware/plenty-to-do/releases"><img alt="Beta version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-to-do?include_prereleases&label=beta&color=ffcd00"></a>
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">
   <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
@@ -43,22 +43,24 @@
 
 Plenty To Do keeps your to-do and shopping lists on your phone, works offline, and can keep them in step with your household and Home Assistant.
 
-> **Testing.** Plenty To Do is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
+> **Beta.** Plenty To Do is in beta (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(beta)" may not have been tried on a phone yet.
 
 ## What it does
 
-- **Three tabs**: Today, Lists and Shopping, in a coloured bar at the bottom.
+- **Three tabs**: Today, Lists and Shopping, in a coloured bar at the bottom. Settings is the cog at the top right.
 - **Two looks**: Sticky notes or the calmer Planner, picked when you start and changeable any time.
 - **Lists as notes**: A grid of colourful lists you can pin, archive and arrange by dragging.
 - **Due dates and reminders**: Dates, times, reminders before they're due and repeats, with a Done button on the notification.
 - **Shopping**: Shopping lists get their own tab, with ticked items sliding to the bottom.
 - **Shared lists**: Share each list with the household or just some people (each can tick it or only see it) through Plenty Connect, or keep it on this phone only.
 - **Home Assistant**: Keep lists in step with Home Assistant to-do lists through Plenty Connect.
+- **Your other phone**: keep your lists in step with your other phone without a server (paired once with a QR code, encrypted, over Wi-Fi), or through a folder you both sync (Settings › Plenty Connect › Other ways to sync).
+- **Plenty Clock**: Clock's morning read-out can read out what's due today. Only Plenty apps on the phone can see it, and you can turn it off (Settings › Privacy and security).
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
-- **Your data**: everything in one place: automatic backups to a folder and your server, export with tick boxes for exactly what goes in, import, moving to a new phone by QR code over Wi-Fi, and your settings as a file.
+- **Your data** and **Backups**: export and import with tick boxes for exactly what goes in (your settings file too), moving to a new phone by QR code over Wi-Fi, and automatic backups to a folder and your server.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
-- **For tinkerers**: save your settings as a readable JSON file (in Your data), bring them into another phone, and see exactly what the app stores (Advanced).
+- **For tinkerers**: save your settings as a readable JSON file (Your data › Choose what to export), bring them into another phone, and see exactly what the app stores (Your data › What's stored).
 - **Send feedback**: email support (no account needed) or open a GitHub issue, whichever suits you.
 
 ## Install
@@ -86,7 +88,7 @@ real thing (SHA-256):
 <details>
 <summary><b>Reminders come a few minutes late</b></summary>
 
-Android may hold reminders back to save battery. In To Do's **Settings › Notifications**, allow **Exact times** (Alarms and reminders) so they arrive on the minute, and set battery use to **Unrestricted** if they still don't.
+Android may hold reminders back to save battery. In To Do's **Settings › Permissions**, allow **Alarms and reminders** so they arrive on the minute, and set battery use to **Unrestricted** if they still don't.
 
 </details>
 
@@ -128,7 +130,7 @@ Hold a list to select it, then pin it to the top or archive it. Choose **Custom*
 <details>
 <summary><b>Are my lists backed up?</b></summary>
 
-Turn on daily backups (**Settings › Your data › Back up every day**): every list in one file in a folder you pick (the newest 10 kept), and on your Plenty Connect server too. Restoring adds back what's missing and never removes anything.
+Turn on daily backups (**Settings › Backups › Back up every day**): every list in one file in a folder you pick (the newest 10 kept), and on your Plenty Connect server too. Restoring adds back what's missing and never removes anything.
 
 </details>
 
@@ -167,9 +169,9 @@ If you installed from the [Plenty F-Droid repo](https://apps.plentysoftware.org/
 </details>
 
 <details>
-<summary><b>Why is it called "testing"?</b></summary>
+<summary><b>Why is it called "beta"?</b></summary>
 
-Versions starting with 0 (like 0.9.0) are testing releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
+Versions starting with 0 (like 0.20.0) are beta releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
 
 </details>
 
@@ -199,7 +201,7 @@ On your phone. It only leaves when you send it: to your own Plenty Connect serve
 <details>
 <summary><b>How do I back up?</b></summary>
 
-Open **Settings › Backups and moving**. **Export everything** saves one file with all your data, settings and look, locked with a password if you like: keep it somewhere safe, like a USB stick or a cloud folder. Some apps (Notes, To Do and others) also make automatic backups to a folder you pick. With Plenty Connect, your things are on your server too, and the server backs itself up every night.
+Open **Settings › Your data**. **Choose what to export** saves one file with all your data, settings and look, locked with a password if you like: keep it somewhere safe, like a USB stick or a cloud folder. Some apps (Notes, To Do and others) also make automatic backups to a folder you pick (**Settings › Backups**). With Plenty Connect, your things are on your server too, and the server backs itself up every night.
 
 </details>
 
@@ -208,7 +210,7 @@ Open **Settings › Backups and moving**. **Export everything** saves one file w
 
 **With Plenty Connect:** install the apps on the new phone and join (scan the QR code in the Plenty Connect app and tap **Join all my apps**, or answer **Use Plenty Connect?** when an app starts for the first time). Everything of yours comes straight down.
 
-**Without a server:** on the old phone, open **Settings › Backups and moving › Move your data › Send to a phone nearby**. On the new phone, open the same app, then **Move your data › Scan another phone's code**. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
+**Without a server:** on the old phone, open **Settings › Your data › Move to a new phone › Send to a phone nearby**. On the new phone, open the same app, then **Move to a new phone › Scan another phone's code**. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
 
 </details>
 
@@ -289,14 +291,14 @@ Open **Settings › Privacy and security › App lock** and choose fingerprint o
 <details>
 <summary><b>Every app's settings are in the same order</b></summary>
 
-On purpose: **Search settings**, then the app's own settings, **Make it yours** (colours, dark mode, text size), **Notifications**, **Plenty Connect**, **Backups and moving**, **Privacy and security**, and **Help and About**.
+On purpose: **Search settings**, then **Plenty Connect** (and Other ways to sync), **Your data**, **Backups** and **Recycle bin**, the app's own settings, **Notifications**, **Permissions**, **Make it yours**, **Accessibility**, **Language and region** and **Format**, **Privacy and security**, then **Help**, **Send feedback** and **About**.
 
 </details>
 
 <details>
 <summary><b>Can I copy my look and settings to another app or phone?</b></summary>
 
-Yes: **Settings › Backups and moving › Save my settings to a file**, then bring the file in on the other phone. It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset settings** puts every setting back without touching your data or app lock.
+Yes: **Settings › Your data › Choose what to export**, tick **Settings**, then bring the file in on the other phone with **Choose what to import**. It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset settings** puts every setting back without touching your data or app lock.
 
 </details>
 
@@ -312,7 +314,7 @@ Some phones close apps in the background to save battery. In the app's settings,
 <details>
 <summary><b>The app closed unexpectedly</b></summary>
 
-Sorry about that. The next time you open it, it says so and offers **Copy details**. Those details stay on your phone: nothing is sent anywhere. Paste them into a GitHub issue (or **Settings › Help and About › Send feedback**) and we'll fix it.
+Sorry about that. The next time you open it, it says so and offers **Copy details**. Those details stay on your phone: nothing is sent anywhere. Paste them into an email or a GitHub issue (**Settings › Send feedback**) and we'll fix it.
 
 </details>
 
@@ -348,7 +350,7 @@ And the libraries in every Plenty app (Android Jetpack, Material Components, Gli
 
 ## Privacy
 
-No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one.
+No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one. It only goes anywhere else when you choose: your other phone or a sync folder (Other ways to sync, encrypted), a backup folder, a file you export, or someone you share a list with. Other Plenty apps on the same phone (Plenty Clock) can see what's due today, unless you turn that off; no other app can.
 
 ## Part of Plenty Apps
 

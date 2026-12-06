@@ -10,6 +10,10 @@
         android:name="android.permission.USE_FINGERPRINT"
         tools:node="remove" />
 
+    <!-- What's due today, for other Plenty apps (Plenty Clock's morning read-out). Only apps signed with the Plenty
+         Apps key can hold it, so nothing else can read it. Declared the same way in every Plenty app that uses it. -->
+    <permission android:name="org.plentysoftware.permission.SHARE_TODAY" android:protectionLevel="signature" />
+
     <application
         android:name=".TodoApp"
         android:allowBackup="false"
@@ -40,14 +44,21 @@
 
         <activity
             android:name=".TodoSettingsActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/td_settings"
-            android:parentActivityName=".MainActivity">
+            android:parentActivityName=".MainActivity" />
+
+        <!-- Android's "app settings" button opens Settings through this, at the main page only -->
+        <activity-alias
+            android:name=".activities.SettingsEntry"
+            android:exported="true"
+            android:label="@string/settings"
+            android:targetActivity=".TodoSettingsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <receiver
             android:name=".TodoReminderReceiver"
@@ -62,14 +73,12 @@
             </intent-filter>
         </receiver>
 
+        <!-- What's due today (read only), for Plenty apps holding SHARE_TODAY: content://<app id>.today/due -->
         <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.provider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/provider_paths" />
-        </provider>
+            android:name=".TodoTodayProvider"
+            android:authorities="${applicationId}.today"
+            android:exported="true"
+            android:readPermission="org.plentysoftware.permission.SHARE_TODAY"
+            android:writePermission="org.plentysoftware.permission.SHARE_TODAY" />
     </application>
 </manifest>

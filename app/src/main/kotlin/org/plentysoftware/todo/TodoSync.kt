@@ -54,6 +54,15 @@ object TodoSync {
 
     fun haLists(c: Context): Map<String, String> = prefs(c).getStringSet("ha_lists", emptySet())!!.associate { it.substringBefore('\t') to it.substringAfter('\t') }
 
+    /** Something changed here: to Plenty Connect now, and to your other phone soon (if one is paired, and listening). */
+    fun changed(context: Context) {
+        maybeSync(context, force = true)
+        try {
+            org.plentysoftware.sync.PlentySync.soon(context)
+        } catch (_: Exception) {
+        }
+    }
+
     fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
         val app = context.applicationContext
         val client = Connect.client(app)
@@ -68,9 +77,9 @@ object TodoSync {
         }
         ensureBackgroundThread {
             val problem = try {
-                if (Connect.sends(app, TODO)) syncOnce(app)
+                val warning = if (Connect.sends(app, TODO)) syncOnce(app) else null
                 Connect.setLastSync(app, System.currentTimeMillis())
-                null
+                warning
             } catch (e: Exception) {
                 e.message ?: e.javaClass.simpleName
             } finally {
@@ -82,7 +91,22 @@ object TodoSync {
         }
     }
 
-    private fun syncOnce(context: Context) {
+    /**
+     * Server answers that mean a change can't go up yet (0.20.0): the change stays on this phone (sent again next time)
+     * and the server's plain words are shown, rather than the change being dropped.
+     */
+    private val WAIT = setOf("full", "too-big", "slow")
+
+    /** One answer from POST /api/v1/sync: the server's words when it's one of [WAIT], else null. */
+    internal fun waitWords(r: JsonObject): String? {
+        val code = (r["error"] as? JsonPrimitive)?.contentOrNull ?: return null
+        if (code !in WAIT) return null
+        return (r["message"] as? JsonPrimitive)?.contentOrNull ?: "Your Plenty Connect server couldn't take a change yet. It's kept on this phone and sent again later."
+    }
+
+    /** Returns a problem to show (a change the server couldn't take yet), or null when everything went. */
+    private fun syncOnce(context: Context): String? {
+        var warning: String? = null
         val changedLists = HashSet<String>()
         val newLists = HashSet<String>()
         val client = Connect.client(context)
@@ -144,7 +168,8 @@ object TodoSync {
             results.forEachIndexed { i, e ->
                 val r = e.jsonObject
                 val l = lists.getOrNull(i) ?: return@forEachIndexed
-                if (r["ok"]?.jsonPrimitive?.booleanOrNull == true) ok[l.serverId!!] = r["rev"]?.jsonPrimitive?.longOrNull ?: 0 else refused.add(l.serverId!!)
+                if (r["ok"]?.jsonPrimitive?.booleanOrNull == true) ok[l.serverId!!] = r["rev"]?.jsonPrimitive?.longOrNull ?: 0
+                else waitWords(r)?.let { warning = it } ?: refused.add(l.serverId!!)
             }
             store.markListsSent(ok, refused)
         }
@@ -188,6 +213,8 @@ object TodoSync {
                         }
                     }
                     // not yours to change (view-only) or gone: take it back from the server below
+                    // the server is full, or it's too big: it stays here, unsent, and goes next time
+                    waitWords(r) != null -> warning = waitWords(r)
                     else -> if (item.deleted) gone.add(item.id) else refused.add(item.id)
                 }
             }
@@ -198,6 +225,7 @@ object TodoSync {
         pull(store, client, haLists, changedLists, newLists)
         // a quiet notification per changed list (and for new lists), only while the app isn't open
         if (!fresh) TodoNotify.afterSync(context, changedLists, newLists)
+        return warning
     }
 
     /** Everyone else's changes (and Home Assistant's lists) since the last time. */
@@ -249,6 +277,8 @@ object TodoSync {
         put("name", name)
         put("list", name)
         if (l.color != 0) put("color", String.format("#%06X", l.color and 0xFFFFFF))
+        // 0.20.0 servers show shopping lists in their own view on the web page (shopping: true); "type" for older ones
+        put("shopping", l.isShopping)
         if (l.isShopping) put("type", "shopping")
         // your own lists: their pin and Archived (others' lists keep these on each phone)
         if (l.owner == null && l.haList == null) {
@@ -269,10 +299,12 @@ object TodoSync {
             name = name, color = colour, share = ch["share"]?.jsonPrimitive?.contentOrNull ?: "household",
             // your own lists (from your other phones) are just yours
             serverId = id, owner = owner?.takeIf { it != me }, rev = ch["rev"]?.jsonPrimitive?.longOrNull ?: 0,
-            kind = d["type"]?.jsonPrimitive?.contentOrNull?.takeIf { it == "shopping" } ?: "todo",
+            // a shopping list: made on the web page (shopping: true, 0.20.0) or here (type "shopping")
+            kind = if ((d["shopping"] as? JsonPrimitive)?.booleanOrNull == true || (d["type"] as? JsonPrimitive)?.contentOrNull == "shopping") "shopping" else "todo",
             pinned = (d["pinned"] as? JsonPrimitive)?.booleanOrNull == true,
             archived = (d["archived"] as? JsonPrimitive)?.booleanOrNull == true,
             flagsFromServer = d["archived"] != null || d["pinned"] != null,
+            kindFromServer = d["shopping"] is JsonPrimitive,
         )
     }
 
@@ -287,6 +319,8 @@ object TodoSync {
         put("order", item.order)
         item.ha?.let { put("ha", it) }
         item.haList?.let { put("haList", it) }
+        // on a shopping list: the web page shows it with the shopping (Plenty Recipes adds its items the same way)
+        if (list?.isShopping == true) put("shopping", true)
     }
 
     fun fromData(id: String, d: JsonObject, rev: Long, share: String) = TodoItem(

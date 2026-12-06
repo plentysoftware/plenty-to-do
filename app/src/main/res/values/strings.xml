@@ -79,14 +79,10 @@
 
     <!-- Settings -->
     <string name="ts_desc">Your lists, notifications, syncing, your data and how Plenty To Do looks.</string>
-    <string name="ts_on">On</string>
-    <string name="ts_off">Off</string>
     <string name="ts_reminders">Reminders</string>
     <string name="ts_remind">Remind me</string>
     <string name="ts_remind_info">When a to-do has a due time, Plenty To Do shows a notification at that time, with a Done button. To-dos with a day but no time remind at the reminder time for a day. You can turn it off for one to-do when you change it.</string>
-    <string name="ts_exact">Exact times</string>
     <string name="ts_exact_info">Android may hold reminders back a few minutes to save battery. Allowing alarms and reminders makes them arrive on the minute.</string>
-    <string name="ts_exact_off">Not allowed, tap to allow</string>
     <string name="ts_reminders_note">Reminders still come after the phone restarts. The next 40 due to-dos are set at a time.</string>
     <string name="ts_sync_todo">To-dos</string>
     <string name="ts_ha">Home Assistant</string>
@@ -99,16 +95,8 @@
         <item quantity="other">Linked, %1$d lists</item>
     </plurals>
     <string name="ts_ha_note">Link Home Assistant in your Plenty Connect server\'s settings. Then change a list here and pick which Home Assistant list it\'s kept in step with, like the shopping list.</string>
-    <string name="ts_about">About</string>
-    <string name="ts_about_desc">Version, who makes it, and where to find out more.</string>
-    <string name="ts_version">Version</string>
-    <string name="ts_licence">Licence</string>
-    <string name="ts_licence_value">GPL-3.0</string>
-    <string name="ts_source">Source code</string>
-    <string name="ts_privacy">Plenty To Do has no ads, no tracking and no account. Your lists stay on this phone unless you set up syncing.</string>
 
     <!-- Backups -->
-    <string name="tb_backups">Backups</string>
     <string name="tb_now">Back up now</string>
     <string name="tb_never">No backups yet</string>
     <string name="tb_last">Last backup: %1$s</string>
@@ -260,43 +248,18 @@
     <string name="tsl_look">Look and feel</string>
     <string name="tsl_help">Help</string>
     <!-- 0.10: Notifications, Your data, Send feedback, About -->
-    <string name="ts_notifications">Notifications</string>
     <string name="ts_notifications_desc">Reminders when a to-do is due, and a quiet note when someone changes your lists.</string>
     <string name="ts_list_changes">List changes</string>
     <string name="ts_privacy_leaves">What leaves this phone</string>
-    <string name="ts_privacy_leaves_note">Your lists only go where you send them: your own Plenty Connect server (which passes linked lists on to your Home Assistant), a backup folder you pick, a file you export or share, or a phone you send them to. Lists kept on this phone only never go to the server.</string>
+    <string name="ts_privacy_leaves_note">Your lists only go where you send them: your own Plenty Connect server (which passes linked lists on to your Home Assistant), a backup folder you pick, a file you export or share, a phone you send them to, or your other phone or a sync folder if you set those up (Other ways to sync). Lists kept on this phone only never go to the server or your other phone.</string>
     <string name="ts_ha_lists">Home Assistant lists</string>
     <string name="ts_ha_not_here">Not linked here</string>
-    <string name="ts_data_desc">Backups, exports and moving to a new phone. Everything Plenty To Do keeps is yours.</string>
     <string name="tb_now_info">Makes a backup straight away, to your folder and your Plenty Connect server (whichever are set below).</string>
-    <string name="ts_export_import">Export and import</string>
-    <string name="ts_export_some_info">Tick exactly what goes in the file: your lists and to-dos, your settings and look, or your Plenty Connect details.</string>
-    <string name="ts_new_phone">Moving to a new phone</string>
-    <string name="ts_move_info">Send everything to a phone nearby with a QR code, save it to a folder, or share it to another app. On the other phone, bring it in the same way.</string>
-    <string name="ts_settings_file">Settings file</string>
-    <string name="ts_data_note">Bringing anything in always adds to what you have: nothing is removed or written over. With Plenty Connect, your lists also stay in step on all your phones by themselves.</string>
-    <string name="ts_advanced_desc">For tinkerers: what\'s stored on this phone, and putting every setting back to how it started.</string>
-    <string name="ts_feedback_desc">Found a problem or have an idea? Pick whichever way suits you.</string>
-    <string name="ts_feedback_email">Email support</string>
-    <string name="ts_feedback_email_info">Opens your email app with a message to Plenty Software support. The app version and phone model are filled in to help (delete them if you like). No account needed.</string>
-    <string name="ts_feedback_github">Report on GitHub</string>
-    <string name="ts_feedback_github_info">Opens a new issue on Plenty To Do\'s GitHub page, where anyone can see and follow it. Needs a free GitHub account.</string>
-    <string name="ts_feedback_github_value">Needs an account</string>
-    <string name="ts_feedback_note">Not on GitHub? Email is just as good.</string>
-    <string name="ts_feedback_subject">Plenty To Do %1$s feedback</string>
-    <string name="ts_feedback_body">\n\n\n--\nPlenty To Do %1$s\nPhone: %2$s\nAndroid %3$s</string>
-    <string name="ts_feedback_no_email">No email app found. %1$s is copied: paste it into your email.</string>
-    <string name="ts_testing">(testing)</string>
-    <string name="ts_made_by">Made by</string>
-    <string name="ts_made_by_value">Plenty Software</string>
-    <string name="ts_links">Find out more</string>
-    <string name="ts_whats_new">What\'s new</string>
-    <string name="ts_whats_new_value">Release notes</string>
-    <string name="ts_website">Website</string>
-    <string name="ts_security">Security</string>
-    <string name="ts_security_value">How to report</string>
-    <string name="ts_website_value">Plenty Apps</string>
-    <string name="ts_source_value">GitHub</string>
-    <string name="ts_support_value">Email us</string>
-    <string name="ts_support">Support</string>
+    <!-- 0.20.0 -->
+    <string name="td_share_todo">Share this to-do</string>
+    <string name="ts_other_apps">Other Plenty apps</string>
+    <string name="ts_share_today">Share what\'s due today</string>
+    <string name="ts_share_today_info">Lets Plenty Clock read out what\'s due today in its morning read-out: the names of to-dos due today or overdue, and their lists (shopping lists left out). Only Plenty apps on this phone can see it, and nothing leaves the phone.</string>
+    <string name="ts_perm_notifications_why">Reminders when a to-do is due, and a quiet note when someone changes one of your lists.</string>
+    <string name="ts_perm_camera_why">Only to scan a QR code: moving your data, sending a list once, joining Plenty Connect or pairing your other phone. No photos are taken or kept.</string>
 </resources>

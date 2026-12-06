@@ -12,7 +12,6 @@ import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import org.plentysoftware.share.SendOnce
-import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getBottomNavigationBackgroundColor
@@ -75,15 +74,20 @@ class ListActivity : TodoBaseActivity() {
                 R.id.list_archive -> store.list(listName)?.let { l ->
                     store.setListFlags(listName, archived = !l.archived)
                     toast(getString(if (l.archived) R.string.td_unarchived_named else R.string.td_archived_named, listName))
-                    TodoSync.maybeSync(this, force = true)
+                    TodoSync.changed(this)
                     if (!l.archived) finish()
                 }
-                R.id.list_clear_done -> store.clearDone(listName).also { TodoSync.maybeSync(this, force = true); org.plentysoftware.bin.PlentyBin.tellIfPending(this) }
-                R.id.list_delete -> ConfirmationDialog(this, getString(R.string.td_delete_list_confirm, listName), 0, R.string.td_delete_list, org.fossify.commons.R.string.cancel) {
-                    store.deleteList(listName)
-                    TodoSync.maybeSync(this, force = true)
-                    finish()
-                }
+                R.id.list_clear_done -> store.clearDone(listName).also { TodoSync.changed(this); org.plentysoftware.bin.PlentyBin.tellIfPending(this) }
+                R.id.list_delete -> org.plentysoftware.ui.PlentyDialogs.show(
+                    this, getString(R.string.td_delete_list), getString(R.string.td_delete_list_confirm, listName),
+                    getString(R.string.td_delete_list), {
+                        store.deleteList(listName)
+                        TodoSync.changed(this)
+                        // the lists say where it went the first time (the recycle bin, for 30 days)
+                        finish()
+                    },
+                    getString(org.fossify.commons.R.string.cancel),
+                )
                 else -> return@setOnMenuItemClickListener false
             }
             true
@@ -109,7 +113,8 @@ class ListActivity : TodoBaseActivity() {
         binding.root.setBackgroundColor(getProperBackgroundColor())
         binding.listAddBar.setBackgroundColor(getBottomNavigationBackgroundColor())
         binding.listAddText.setTextColor(getProperTextColor())
-        binding.listAddText.setHintTextColor(getProperTextColor() and 0x99FFFFFF.toInt())
+        // a hint that reads at 4.5:1 on the bar (WCAG 2.2 AA)
+        org.plentysoftware.ui.PlentyUi.readableHint(binding.listAddText, getBottomNavigationBackgroundColor())
         binding.listAddButton.applyColorFilter(getProperPrimaryColor())
         binding.listInfo.setTextColor(getProperTextColor())
         draw()
@@ -144,7 +149,7 @@ class ListActivity : TodoBaseActivity() {
         val lines = text.lines().map { it.trim().removePrefix("- ").removePrefix("[ ] ").trim() }.filter { it.isNotEmpty() }
         (if (top) lines.reversed() else lines).forEach { store.addItem(listName, it, top) }
         binding.listAddText.setText("")
-        TodoSync.maybeSync(this, force = true)
+        TodoSync.changed(this)
     }
 
     private fun draw() {
