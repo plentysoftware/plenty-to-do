@@ -4,6 +4,8 @@
 
 **Clearer sync problems.** When your Plenty Connect server doesn't keep a change, the Plenty Connect page now says why in plain words (for example "your space is full" or "you can see this list but not change it"), and how many more changes weren't kept.
 
+**Move to a new phone over Wi-Fi works.** Receiving on the new phone was blocked by Android; it now goes through on your own Wi-Fi. Plain, unencrypted links are only ever used on your own network.
+
 **Small fixes from the shared Plenty code:**
 - The sort menu on Lists and Shopping opens under the top bar instead of over its title.
 - Long setting names and values wrap onto a second line instead of being cut off.
