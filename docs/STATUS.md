@@ -12,7 +12,6 @@ To-do lists, shopping lists and reminders, on the phone, synced with Plenty Conn
 
 - Every To Do setting now reaches a new phone (`plenty_todo` registered with defaults); this phone's own settings stay here.
 - The server's reasons in plain words on the Plenty Connect page.
-- Move to a new phone over Wi-Fi works (network config allows plain http, checked to your own network only).
 - Screens on the shared six-variant check.
 
 ## Held (waiting for Declan's go)
