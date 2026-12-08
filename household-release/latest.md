@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: 1c81f82cb9d36135613a8db6169b0349a1bf3006
+- commit: e126d1badbfa052a4daf7ce99652950cd97235cd
 - ref: main
-- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/47688543781
-- time: 2026-12-06T21:18:18Z
+- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/48148040010
+- time: 2026-12-08T21:39:09Z
 
 ## Errors
 ```
@@ -89,7 +89,7 @@
 - Settings > Language and region > Format > About Temperature: opened a dialog
 - Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Language and region > Format > About Date format: opened a dialog
 - Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Language and region > Format > About Time format: opened a dialog
@@ -102,7 +102,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -117,7 +117,7 @@
 - Settings > Privacy and security > About Share what's due today: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.1 (28): changed something on the page
+- Settings > About > Version, 0.20.3 (29): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:_s7iI54eZ3jvbG06It_IbUt4KhumYUqji-j7tq5txk-i9SL4GA", "dev_TjwvO3TI.", "removed", null], ["s1:5x2o2XpAD1wFNTdYfO6ttqOk7yJIF8GV9F89GK2vRP2qyoiA1yo", "dev_oGa9sdYS.", "on", null], ["s1:1NqRR075otQ5dBNMkLNELvHoF1L81gEeOFh1ftdKCYpfdK9ARMWm_UV8Rw3qilrI6I4jxy4g", "dev_vWzKT5hh.", "on", null]], "records": {"todo": {"dev_oGa9sdYS.": 2, "dev_vWzKT5hh.": 2, "(other)": 1}}}
-- uninstalled and installed again: {"devices": [["s1:_s7iI54eZ3jvbG06It_IbUt4KhumYUqji-j7tq5txk-i9SL4GA", "dev_TjwvO3TI.", "removed", null], ["s1:5x2o2XpAD1wFNTdYfO6ttqOk7yJIF8GV9F89GK2vRP2qyoiA1yo", "dev_oGa9sdYS.", "on", null], ["s1:1NqRR075otQ5dBNMkLNELvHoF1L81gEeOFh1ftdKCYpfdK9ARMWm_UV8Rw3qilrI6I4jxy4g", "dev_vWzKT5hh.", "removed", "dev_2W2yywfxAgSt"], ["s1:1NqRR075otQ5dBNMkLNELvHoF1L81gEeOFh1ftdKCYpfdK9ARMWm_UV8Rw3qilrI6I4jxy4g", "dev_2W2yywfx.", "on", null]], "records": {"todo": {"dev_2W2yywfx.": 2, "dev_oGa9sdYS.": 2, "(other)": 1}}}
-- left and joined again: {"devices": [["s1:_s7iI54eZ3jvbG06It_IbUt4KhumYUqji-j7tq5txk-i9SL4GA", "dev_TjwvO3TI.", "removed", null], ["s1:5x2o2XpAD1wFNTdYfO6ttqOk7yJIF8GV9F89GK2vRP2qyoiA1yo", "dev_oGa9sdYS.", "on", null], ["s1:1NqRR075otQ5dBNMkLNELvHoF1L81gEeOFh1ftdKCYpfdK9ARMWm_UV8Rw3qilrI6I4jxy4g", "dev_vWzKT5hh.", "removed", "dev_2W2yywfxAgSt"], ["s1:1NqRR075otQ5dBNMkLNELvHoF1L81gEeOFh1ftdKCYpfdK9ARMWm_UV8Rw3qilrI6I4jxy4g", "dev_2W2yywfx.", "on", null]], "records": {"todo": {"dev_2W2yywfx.": 2, "dev_oGa9sdYS.": 2, "(other)": 1}}}
-1 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:ZkPynDhZJhugeiun22gMBWn3D6brdH92iDna7rSThVf0RRRyHw", "dev_6SoPjeF0.", "removed", null], ["s1:4ww6c309nVufZuFZsFlNN3rQqO9TIsBwAFyFnf0ADEu7SfLP4yg", "dev_zXXSbR8q.", "on", null], ["s1:uNM1as0oyqiaqCGF2gywim13foS_n76zZtk8zmGNYuSROFD5rra83CP6fe_s7cs-O_6mFJW7", "dev_lGUPKjL-.", "on", null]], "records": {"todo": {"dev_lGUPKjL-.": 2, "dev_zXXSbR8q.": 2, "(other)": 1}}}
+- uninstalled and installed again: {"devices": [["s1:ZkPynDhZJhugeiun22gMBWn3D6brdH92iDna7rSThVf0RRRyHw", "dev_6SoPjeF0.", "removed", null], ["s1:4ww6c309nVufZuFZsFlNN3rQqO9TIsBwAFyFnf0ADEu7SfLP4yg", "dev_zXXSbR8q.", "on", null], ["s1:uNM1as0oyqiaqCGF2gywim13foS_n76zZtk8zmGNYuSROFD5rra83CP6fe_s7cs-O_6mFJW7", "dev_lGUPKjL-.", "removed", "dev_YXJ-gsRfmdM8"], ["s1:uNM1as0oyqiaqCGF2gywim13foS_n76zZtk8zmGNYuSROFD5rra83CP6fe_s7cs-O_6mFJW7", "dev_YXJ-gsRf.", "on", null]], "records": {"todo": {"dev_YXJ-gsRf.": 2, "dev_zXXSbR8q.": 2, "(other)": 1}}}
+- left and joined again: {"devices": [["s1:ZkPynDhZJhugeiun22gMBWn3D6brdH92iDna7rSThVf0RRRyHw", "dev_6SoPjeF0.", "removed", null], ["s1:4ww6c309nVufZuFZsFlNN3rQqO9TIsBwAFyFnf0ADEu7SfLP4yg", "dev_zXXSbR8q.", "on", null], ["s1:uNM1as0oyqiaqCGF2gywim13foS_n76zZtk8zmGNYuSROFD5rra83CP6fe_s7cs-O_6mFJW7", "dev_lGUPKjL-.", "removed", "dev_YXJ-gsRfmdM8"], ["s1:uNM1as0oyqiaqCGF2gywim13foS_n76zZtk8zmGNYuSROFD5rra83CP6fe_s7cs-O_6mFJW7", "dev_YXJ-gsRf.", "on", null]], "records": {"todo": {"dev_YXJ-gsRf.": 2, "dev_zXXSbR8q.": 2, "(other)": 1}}}
+0 problems
 ```
