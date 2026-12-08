@@ -1,16 +1,15 @@
 # screens-small-phone: success
 
-- commit: 1c81f82cb9d36135613a8db6169b0349a1bf3006
+- commit: e126d1badbfa052a4daf7ce99652950cd97235cd
 - ref: main
-- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/47688543778
-- time: 2026-12-06T20:54:47Z
+- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/48148040034
+- time: 2026-12-08T22:32:33Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Lists and look > Move ticked to-dos to the bottom: changed something on the page
 - Settings > Lists and look > About Move ticked to-dos to the bottom: opened a dialog
 - Settings > Lists and look > Always show the Shopping tab: changed something on the page
 - Settings > Lists and look > About Always show the Shopping tab: opened a dialog
@@ -86,7 +85,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -101,7 +100,7 @@
 - Settings > Privacy and security > About Share what's due today: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.1 (28): changed something on the page
+- Settings > About > Version, 0.20.3 (29): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
@@ -110,6 +109,7 @@
 
 ## dark (true black)
 
+- dark (true black): tab Lists, tab 2 of 2: opened To do, Nothing on it yet
 - Settings > Plenty Connect: opened a new screen
 - Settings > Home Assistant: opened a new screen
 - Settings > Other ways to sync: opened a new screen
