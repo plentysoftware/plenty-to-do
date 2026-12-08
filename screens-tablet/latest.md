@@ -1,9 +1,9 @@
 # screens-tablet: success
 
-- commit: 1c81f82cb9d36135613a8db6169b0349a1bf3006
+- commit: e126d1badbfa052a4daf7ce99652950cd97235cd
 - ref: main
-- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/47688543778
-- time: 2026-12-06T21:26:02Z
+- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/48148040034
+- time: 2026-12-08T21:49:44Z
 
 ## Errors
 ```
@@ -50,7 +50,7 @@
 - Settings > Make it yours > About Theme colour: opened a dialog
 - Settings > Make it yours > Corners, Round: opened another app (com.android.chrome)
 - Settings > Make it yours > About Corners: **nothing happened**
-- Settings > Make it yours > Spacing, Normal: **nothing happened**
+- Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
 - Settings > Make it yours > About Spacing: opened a dialog
 - Settings > Make it yours > Names under the tabs, Always: opened a dialog
 - Settings > Make it yours > About Names under the tabs: opened a dialog
@@ -85,7 +85,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -100,7 +100,7 @@
 - Settings > Privacy and security > About Share what's due today: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.1 (28): changed something on the page
+- Settings > About > Version, 0.20.3 (29): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-2 problems
+1 problems
 ```
