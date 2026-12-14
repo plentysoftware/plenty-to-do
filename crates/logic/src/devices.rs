@@ -135,7 +135,7 @@ pub fn folder_round(
         None,
     );
     if !core.scan(now) {
-        return Err(crate::w("plenty_sync_problem"));
+        return Err(crate::w("ta_sync_problem"));
     }
     let key_for = |_: &[u8], _: u32| None;
     let locking = Locking {

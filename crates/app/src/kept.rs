@@ -93,7 +93,10 @@ pub fn sync(phone: &dyn Phone, client: &Client, k: &Arc<Mutex<Todo>>) -> Option<
             now,
         };
         if let Err(e) = client.restore(&r) {
-            phone.log(&format!("sync: restore didn't finish ({})", e.message.len()));
+            phone.log(&format!(
+                "sync: restore didn't finish ({})",
+                e.message.len()
+            ));
         }
     }
     let result = connect::round(phone, &ClientServer(client), k);

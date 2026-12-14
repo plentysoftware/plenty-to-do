@@ -14,40 +14,59 @@ Plenty Core.
 
 - [ ] Three tabs, Today, Lists and Shopping, in a coloured bar at the bottom; Settings is the cog at the top right
   - Engine: [x] the tabs, Shopping only when there's a shopping list or the setting is on, the tab to open on (`shopping`)
+  - App (built 14 Dec, not yet on the phone): `crates/app` BottomBar from `plenty_ui::tabs::Tabs`, Shopping comes and goes after every change; cog on each tab
 - [ ] Two looks, Sticky notes or Planner, picked when you start and changeable any time
   - Engine: [x] `look` (`sticky`, `planner`), its colours (#2A2823/#F5C842, #2F2550/#C9B8FF), the eight note colours and a list's automatic colour from its name (Java's hash, as 0.20.4)
+  - App: Pick your look (ChoiceScreen) after first open, Settings › Lists and look › Look; picking sets both colours (`act::pick_look`); the grid draws notes or Planner cards
 - [ ] Lists as notes: a grid of colourful lists you can pin, archive and arrange by dragging; select several; search; chips
   - Engine: [x] pin, archive, recolour, Custom order (`Store::set_list_flags`, `reorder_lists`) · [x] grid shows 3 to-dos, one column 2 · [x] search by name or any to-do's title or notes · [x] All · Pinned · Shared · Archived
+  - App: ArrangeGrid with pin, hold to select, drag (Custom only; otherwise "Switch to Custom…"), Move earlier/later, Pin · Colour · Archive · ⋮ (Select all, Delete), search, chips, sort menu, ⋮ (one column/grid, Arrange lists)
 - [ ] Due dates and reminders: dates, times, reminders before they're due, repeats, a Done button on the notification
   - Engine: [x] `due` (ms) and `dueDate` ("YYYY-MM-DD"), overdue / today / coming up, "Today 5:30 pm", "Mon, 8 Dec" (`due`) · [x] the six repeats, month ends rolling back, never in the past, wall-clock time across daylight saving (`repeat`) · [x] reminders at the time less 0, 10 or 60 minutes, a day at 9:00 am (the setting), the next 40 (`remind::plan`) · [x] the reminder notification: title, list, Mark done, 0.20.4's id · [x] ticking a repeat brings the next ("Done. The next one is added.")
+  - App: New to-do / Change to-do (FormScreen, When chips, Time, Repeat, Remind me, List, Save pinned, Throw away your changes?); reminders through `plenty_shell::remind` with Mark done (`done:<id>`), `due` channel made first, planned at every start, after each change and sync, and on the shell's Reset; 0.20.4's receiver name kept
 - [ ] Shopping lists get their own tab, ticked items sliding to the bottom
   - Engine: [x] `kind: "shopping"`, sent as `shopping: true` (and `type: "shopping"` for older servers) · [x] left out of Lists, Today, the smart lists and Plenty Clock's read-out · [x] Home Assistant's shopping list comes in as one (`todo.shopping_list`, "shop" in its name, Plenty Recipes' item ids) · [x] the Shopping shortcut
+  - App: Shopping tab, New shopping list, ticked ones in the Done fold; the Shopping shortcut
 - [ ] Shared lists: the household or chosen people (can edit or view only) through Plenty Connect, or this phone only
   - Engine: [x] reading `share` (`private`, `household`, `household:view;…`, `people:…`) · [x] who can change, share and delete (`access`) · [x] view-only lists can't be changed anywhere (list, Today, widgets, editor) · [x] household names that clash get " · Household" / " · Emily" / " (2)" here only · [x] lists this phone only never sent
+  - App: Change list's Where it's kept opens Plenty Core's ShareSheet (account / family with people and rights / this phone only); view-only lists can't be ticked or changed (cards, widgets, editor)
 - [ ] Home Assistant lists through Plenty Connect, both ways
   - Engine: [x] `hello.homeAssistant` read, admin-ticked lists become lists once and stay unlinked if you unlink one · [x] to-dos carry `ha` and `haList` · [x] Settings › Home Assistant: "Needs Plenty Connect" / "Not linked on your server" / "Linked, 3 lists", each list with "Not linked here"
+  - App: Settings › Home Assistant (status, the ticked lists and where they're kept here, how to link), Change list's Home Assistant list, HA badges
 - [ ] Your other device: Sync with another device (QR, encrypted, Wi-Fi) or through a folder
   - Engine: [x] 0.20.4's records both ways (a list by key, a to-do by id), which lists go, both phones' "To do" become one, deletes to the bin, reminders and repeats stay each phone's (`phone`)
+  - App: Sync through a folder (plenty-sync's folder round with To Do's records, `devices.rs`). **Not yet:** Sync with another device over the Wi-Fi (pairing by QR); the row is left off Other ways to sync until it's built
 - [ ] Plenty Clock reads what's due today; off in Privacy and security
   - Engine: [x] the rows, authority, path, permission, columns and type exactly as 0.20.4 (`today`)
+  - App: `TodoTodayProvider` (PlentyTable stub) at `${applicationId}.today`, SHARE_TODAY, 0.20.4's type and columns; Privacy › Share what's due today
 - [ ] Notifications when someone changes a list and when a new list is added
   - Engine: [x] one quiet note per list ("House was changed" · "Tap to open it"), "New list: Garden", 0.20.4's ids, none on the first sync or while open (`notify`)
+  - App: after each background sync while the app is closed (`connect::notify_after`); cleared when the app opens
 - [ ] Plenty Connect: join, sync every 15 minutes or as picked and soon after changes, Sync now, leave
   - Engine: [x] collection `todo`; list records (`data.kind: "list"`) and to-do records both ways, unknown fields kept, null clears (`record`) · [x] the changes sent, answers read (kept, conflict, wait, refused), problems summed up "(2 more changes weren't kept either.)" (`sync`) · [x] every store rule of 0.20.4's sync: unsent changes win, refused changes come back, leaving remembers `was`, joining again or a reinstall takes lists back without copies, an old install's records come back once (`Store`)
+  - App: Plenty Connect page (Plenty Core's), scan or paste a link, the join screen, Use Plenty Connect? at first open (code from another joined app), Sync now, every 15 minutes or as picked (WorkManager), soon after each change, Leave / Leave the server, What this app sends (three switches), the restore of an old install's records, the settings copy; the family door answers other Plenty apps; 0.20.4's join details taken over (`client::take_over`) so nobody rejoins
 - [ ] Your data and Backups: choose what to export and import (settings too), Transfer between devices, daily backups to a folder and the server, restore adds
   - Engine: [x] `plenty-to-do-YYYY-MM-DD-HHmm.json` byte for byte as 0.20.4 (test vectors both ways) · [x] import adds, never removes, pins and Archived carried, server records remembered · [x] the newest 8 backups kept · [x] files over 5 MB refused in words · [x] the bin's entries (`todo_list`, `todo`) as 0.20.4 made them, brought back whole
+  - App: Choose what to export (Lists and to-dos, Settings; Plenty To Do file / .ics / Markdown), Choose what to import (ticks for an Export everything file), Transfer between devices (Take a copy, share, phone nearby over Wi-Fi, scan, from a file), What's stored, Reset all settings; Backups (folder, how often, keep, password, copy on Plenty Connect, Back up now, Restore), daily or weekly in the background sync job
 - [ ] Make it yours and Accessibility (every shared setting honoured)
   - Engine: [x] spoken words for notes, rows, ticks, pins and colours
+  - App: Plenty Core's pages, Widgets first (Add the Today widget, Add a list widget, Widget style, the shortcuts line)
 - [ ] Privacy and security: App lock, Hide from screenshots
+  - App: App lock (lock_glue), Hide from screenshots with the one-time question
 - [ ] For tinkerers: settings as readable JSON, What's stored
   - Engine: [x] every key, default, range and file (`plenty_todo`, `plenty_todo_backup`); phone-only ones and secrets never sent or taken; the settings file's parts (`settings`)
+  - App: settings file in Export everything (Settings ticked) and as its own file; What's stored
 - [ ] Send once (a list as a QR code), Share as text, Share this to-do, Clear done ones, Move to list
   - Engine: [x] the list as text ("[ ] Bins (Tomorrow)", notes indented) and back as a new list, due dates taken off but never the to-do's own brackets (`text`) · [x] Clear done ones to the bin · [x] Move to list ("Moved to House")
+  - App: a list's ⋮: Send once (QR, Wi-Fi when big, else the share sheet), Share as text, Share, Archive, Clear done ones, Delete list; a to-do's menu (hold) and the form's ⋮: Move to list, Share this to-do, Delete
 - [ ] Send feedback: email or GitHub
+  - App: Plenty Core's actions
 - [ ] **New:** Today widget · list widget · Widget style · Delete while selecting with Undo · .ics and Markdown export and import · New to-do and Shopping shortcuts · Quick Settings tile
   - Engine: [x] the widgets' content (`widget`) · [x] Delete only when every list is yours, "2 lists moved to the bin" · [x] .ics `VTODO` both ways (our own reader and writer; events skipped and counted) and Markdown both ways, lists matched by name (`ics`, `markdown`, `data`) · [x] shortcut ids `new_todo`, `shopping`
+  - App: TodayWidget and ListWidget (list picked at setup through PlentyWidgetSetup), Widget style, Delete while selecting with Undo, .ics/.md both ways, shortcuts `new_todo` and `shopping`, the NewTodoTile
 - [ ] **New for every syncing app:** What this app sends, and the Stays on this phone note
   - Engine: [x] three switches (Lists and their to-dos · Shopping lists · To Do's settings) and the filter every sync path uses (`sync::Sends`) · [x] the note, made from `phoneOnly` (a test checks they agree)
+  - App: Plenty Connect page's three switches and the Stays on this phone note
 
 **Permissions:** internet · notifications · exact alarms · start after restart · camera (scanning only). Nothing else.
 
