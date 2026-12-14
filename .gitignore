@@ -12,3 +12,8 @@ local.properties
 /target
 /crates/app/target
 /crates/app/jniLibs
+/crates/app/target
+/crates/app/jniLibs
+android/.gradle/
+android/build/
+android/app/build/
