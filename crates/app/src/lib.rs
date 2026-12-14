@@ -1396,6 +1396,11 @@ fn set_value(
     let changed = {
         let mut t = st.t();
         let c = t.shared.set(key, v);
+        // turning the switch is the person's answer: it sticks (else it's back on at the next start, until the
+        // one-time question is answered)
+        if c && key == "plenty_secure_screen" {
+            t.shared.screenshots_asked = true;
+        }
         if c {
             t.save_app();
         }
@@ -2627,11 +2632,12 @@ fn todo_menu(
             );
         }
         1 => {
+            let style = st.style(phone);
             let text = {
                 let t = st.t();
                 t.store
                     .item(id)
-                    .map(|i| todo::text::todo_as_text(i, phone.now(), &tz(phone), st.style(phone)))
+                    .map(|i| todo::text::todo_as_text(i, phone.now(), &tz(phone), style))
             };
             if let Some(text) = text {
                 phone.share_text(&w("td_share_todo"), &text);
@@ -2711,6 +2717,8 @@ fn list_menu_picked(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, i: usiz
         .map(|l| l.name.clone())
         .or_else(|| Smart::of(&name).map(Smart::title))
         .unwrap_or_default();
+    // the style first: it reads what's kept, which is locked below
+    let style = st.style(phone);
     let text = {
         let t = st.t();
         let zone = tz(phone);
@@ -2718,7 +2726,7 @@ fn list_menu_picked(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, i: usiz
             Some(s) => s.items(&t.store, phone.now(), &zone),
             None => t.store.items(Some(&name)),
         };
-        todo::text::as_text(&title, &items, phone.now(), &zone, st.style(phone))
+        todo::text::as_text(&title, &items, phone.now(), &zone, style)
     };
     match items.get(i).copied() {
         Some("send_once") => send_once(win, phone, &title, &text),
@@ -2982,15 +2990,10 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
         let Some(name) = s.open_list.clone() else {
             return;
         };
+        let style = s.style(phone.as_ref());
         let t = s.t();
         let items = t.store.items(Some(&name));
-        let text = todo::text::as_text(
-            &name,
-            &items,
-            phone.now(),
-            &tz(phone.as_ref()),
-            s.style(phone.as_ref()),
-        );
+        let text = todo::text::as_text(&name, &items, phone.now(), &tz(phone.as_ref()), style);
         drop(t);
         win.set_dialog(0);
         phone.share_text(&name, &text);
