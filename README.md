@@ -54,7 +54,7 @@ Plenty To Do keeps your to-do and shopping lists on your phone, works offline, a
 - **Shopping**: Shopping lists get their own tab, with ticked items sliding to the bottom.
 - **Shared lists**: Share each list with the household or just some people (each can tick it or only see it) through Plenty Connect, or keep it on this phone only.
 - **Home Assistant**: Keep lists in step with Home Assistant to-do lists through Plenty Connect.
-- **Your other phone**: keep your lists in step with your other phone without a server (paired once with a QR code, encrypted, over Wi-Fi), or through a folder you both sync (Settings › Plenty Connect › Other ways to sync).
+- **Your other phone**: keep your lists in step with your other phone without a server (paired once with a QR code, encrypted, over Wi-Fi), or through a folder you both sync (Settings › Other ways to sync). It works with a phone still on 0.20.4.
 - **Plenty Clock**: Clock's morning read-out can read out what's due today. Only Plenty apps on the phone can see it, and you can turn it off (Settings › Privacy and security).
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Your data** and **Backups**: export and import with tick boxes for exactly what goes in (your settings file too), moving to a new phone by QR code over Wi-Fi, and automatic backups to a folder and your server.
@@ -62,6 +62,7 @@ Plenty To Do keeps your to-do and shopping lists on your phone, works offline, a
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
 - **For tinkerers**: save your settings as a readable JSON file (Your data › Choose what to export), bring them into another phone, and see exactly what the app stores (Your data › What's stored).
 - **Send feedback**: email support (no account needed) or open a GitHub issue, whichever suits you.
+- **New in 0.21.0**: home-screen widgets (Today, and any one list) with ticks, New to-do and Shopping shortcuts on the icon, a New to-do tile in Quick Settings, Delete when you've selected lists (with Undo), and .ics and Markdown export and import.
 
 ## Install
 
@@ -130,7 +131,7 @@ Hold a list to select it, then pin it to the top or archive it. Choose **Custom*
 <details>
 <summary><b>Are my lists backed up?</b></summary>
 
-Turn on daily backups (**Settings › Backups › Back up every day**): every list in one file in a folder you pick (the newest 10 kept), and on your Plenty Connect server too. Restoring adds back what's missing and never removes anything.
+Turn on backups (**Settings › Backups › How often**, daily or weekly): every list in one file in a folder you pick (the newest 7 daily ones or 4 weekly ones kept, or as many as you choose), and on your Plenty Connect server too. Restoring adds back what's missing and never removes anything.
 
 </details>
 
@@ -336,15 +337,21 @@ Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-to-do/issu
 
 ## Build
 
+Plenty To Do is written in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core) (the shared Plenty code, a submodule), with its screens in [Slint](https://slint.dev).
+
 ```
 git clone --recurse-submodules https://github.com/plentysoftware/plenty-to-do
 cd plenty-to-do
-./gradlew :app:assembleFossDebug
+cargo test --workspace
+cd crates/app
+ANDROID_JAR="$ANDROID_HOME/platforms/android-36/android.jar" cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release
+cd ../..
+./gradlew -p android assembleDebug
 ```
 
 ## Credits
 
-Built on [Fossify Commons](https://github.com/FossifyOrg/Commons) (GPL-3.0). Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.
+Built on [Plenty Core](https://github.com/plentysoftware/plenty-core) and [Slint](https://slint.dev). Versions up to 0.20.4 were built on [Fossify Commons](https://github.com/FossifyOrg/Commons) (GPL-3.0): thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.
 
 And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
 
@@ -361,7 +368,7 @@ check, and built to keep working for years without anyone's cloud.</p>
 
 <p align="center"><a href="https://apps.plentysoftware.org/talk/"><img src="https://apps.plentysoftware.org/brand/icons/talk.svg" width="52" alt="Plenty Talk" title="Plenty Talk"></a> <a href="https://apps.plentysoftware.org/phone/"><img src="https://apps.plentysoftware.org/brand/icons/phone.svg" width="52" alt="Plenty Phone" title="Plenty Phone"></a> <a href="https://apps.plentysoftware.org/messages/"><img src="https://apps.plentysoftware.org/brand/icons/messages.svg" width="52" alt="Plenty Messages" title="Plenty Messages"></a> <a href="https://apps.plentysoftware.org/contacts/"><img src="https://apps.plentysoftware.org/brand/icons/contacts.svg" width="52" alt="Plenty Contacts" title="Plenty Contacts"></a> <a href="https://apps.plentysoftware.org/calendar/"><img src="https://apps.plentysoftware.org/brand/icons/calendar.svg" width="52" alt="Plenty Calendar" title="Plenty Calendar"></a> <a href="https://apps.plentysoftware.org/notes/"><img src="https://apps.plentysoftware.org/brand/icons/notes.svg" width="52" alt="Plenty Notes" title="Plenty Notes"></a> <a href="https://apps.plentysoftware.org/clock/"><img src="https://apps.plentysoftware.org/brand/icons/clock.svg" width="52" alt="Plenty Clock" title="Plenty Clock"></a> <a href="https://apps.plentysoftware.org/calculator/"><img src="https://apps.plentysoftware.org/brand/icons/calculator.svg" width="52" alt="Plenty Calculator" title="Plenty Calculator"></a> <a href="https://apps.plentysoftware.org/voice-recorder/"><img src="https://apps.plentysoftware.org/brand/icons/voice-recorder.svg" width="52" alt="Plenty Voice Recorder" title="Plenty Voice Recorder"></a> <a href="https://apps.plentysoftware.org/wallet/"><img src="https://apps.plentysoftware.org/brand/icons/wallet.svg" width="52" alt="Plenty Wallet" title="Plenty Wallet"></a> <a href="https://apps.plentysoftware.org/music/"><img src="https://apps.plentysoftware.org/brand/icons/music.svg" width="52" alt="Plenty Music" title="Plenty Music"></a> <a href="https://apps.plentysoftware.org/recipes/"><img src="https://apps.plentysoftware.org/brand/icons/recipes.svg" width="52" alt="Plenty Recipes" title="Plenty Recipes"></a> <a href="https://apps.plentysoftware.org/files/"><img src="https://apps.plentysoftware.org/brand/icons/files.svg" width="52" alt="Plenty Files" title="Plenty Files"></a> <a href="https://apps.plentysoftware.org/weather/"><img src="https://apps.plentysoftware.org/brand/icons/weather.svg" width="52" alt="Plenty Weather" title="Plenty Weather"></a> <a href="https://apps.plentysoftware.org/warranty/"><img src="https://apps.plentysoftware.org/brand/icons/warranty.svg" width="52" alt="Plenty Warranty" title="Plenty Warranty"></a> <a href="https://apps.plentysoftware.org/gallery/"><img src="https://apps.plentysoftware.org/brand/icons/gallery.svg" width="52" alt="Plenty Gallery" title="Plenty Gallery"></a> <a href="https://apps.plentysoftware.org/mail/"><img src="https://apps.plentysoftware.org/brand/icons/mail.svg" width="52" alt="Plenty Mail" title="Plenty Mail"></a> <a href="https://apps.plentysoftware.org/maps/"><img src="https://apps.plentysoftware.org/brand/icons/maps.svg" width="52" alt="Plenty Maps" title="Plenty Maps"></a> <a href="https://apps.plentysoftware.org/plants/"><img src="https://apps.plentysoftware.org/brand/icons/plants.svg" width="52" alt="Plenty Plants" title="Plenty Plants"></a> <a href="https://apps.plentysoftware.org/connect/"><img src="https://apps.plentysoftware.org/brand/icons/connect.svg" width="52" alt="Plenty Connect" title="Plenty Connect"></a></p>
 
-<p align="center"><a href="https://apps.plentysoftware.org/">See all the apps</a> · <a href="https://github.com/plentysoftware/plenty-apps">The shared code</a></p>
+<p align="center"><a href="https://apps.plentysoftware.org/">See all the apps</a> · <a href="https://github.com/plentysoftware/plenty-core">The shared code</a></p>
 
 ## Licence
 
