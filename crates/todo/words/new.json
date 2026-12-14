@@ -60,6 +60,23 @@
     "td_look_planner_line": "Plain cards with a progress bar, on plum and lavender",
     "td_look_info_plain": "Sticky notes: each list a coloured sticky note, on charcoal and yellow. Planner: plain cards with a progress bar, on plum and lavender. Picking one sets its colours; change them any time in Make it yours.",
     "td_pick_look_line": "How your lists show. You can change this any time in Settings › Lists and look.",
-    "td_carry_on": "Carry on"
+    "td_carry_on": "Carry on",
+    "td_sends_title": "What this app sends",
+    "td_sends_lists": "Lists and their to-dos",
+    "td_sends_shopping": "Shopping lists",
+    "td_sends_settings": "To Do's settings",
+    "td_server_wait": "Your Plenty Connect server couldn't take a change yet. It's kept on this phone and sent again later.",
+    "td_format_plenty": "Plenty To Do file",
+    "td_format_ics": "Calendar file (.ics)",
+    "td_format_md": "Markdown (.md)",
+    "td_import_too_big": "That file is too big to bring in. Files up to 5 MB can come in.",
+    "td_import_skipped#one": "%d event was left out: only to-dos come in.",
+    "td_import_skipped#other": "%d events were left out: only to-dos come in.",
+    "td_widget_today_line": "%1$s · %2$s",
+    "td_widget_nothing_today": "Nothing due today.",
+    "td_lists_binned#one": "%d list moved to the bin",
+    "td_lists_binned#other": "%d lists moved to the bin",
+    "td_undo": "Undo",
+    "td_shortcuts_line": "Hold the To Do icon for New to-do and Shopping. The Quick Settings tile opens a new to-do."
   }
 }

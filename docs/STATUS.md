@@ -2,31 +2,36 @@
 
 ## Version
 
-0.20.4 (beta), December 2026. Shared code: plenty-apps 3c7eaa8.
+0.20.4 (beta) released, December 2026 (Kotlin, shared code plenty-apps 3c7eaa8). **0.21.0 in Rust** under way on branch `rust`.
 
-## What it does now
+## The Rust rewrite (branch `rust`)
 
-To-do lists, shopping lists and reminders, on the phone, synced with Plenty Connect or another phone if you like. Two looks (Sticky notes, Planner).
+- **Engine done (14 Dec):** `crates/todo`, the rules and data with no screens, no phone calls and no Plenty Core: records, the store and every sync rule of 0.20.4, due dates, repeats, reminders, Today and the lists, the shopping list, search, settings, sharing as text, .ics and Markdown, the app's own file byte for byte with 0.20.4 (test vectors), phone-to-phone records, the bin, What this app sends, the widgets' content and the words (`words/en.json` made by `tools/words.py`, plus `new.json`). `docs/REWRITE.md` has the inventory with "Engine:" ticks.
+- **Next:** the outline to Declan (handover §13), Plenty Core's pieces in §12, then the app crate on Plenty Core.
 
-## In 0.20.1
+## Decisions made for Declan
 
-- Every To Do setting now reaches a new phone (`plenty_todo` registered with defaults); this phone's own settings stay here.
-- The server's reasons in plain words on the Plenty Connect page.
-- Screens on the shared six-variant check.
+- 14 Dec: the workspace as Calculator's (root `Cargo.toml`, 0.21.0, GPL-3.0-or-later, `crates/todo`); the engine uses only `jiff` (bundled zones) and `serde_json`, as Clock's. Reason: the same layout across the family.
+- 14 Dec: a time on a day with a daylight-saving change, and a day's reminder, are on the wall clock (9:00 am stays 9:00 am); 0.20.4 added minutes to midnight, an hour out on those two days. Reason: the handover asks for daylight-saving checks; people mean the time they picked.
+- 14 Dec: Today and the smart lists leave out shopping lists (handover §5.3, §8; 0.20.4's Today showed them); Coming up is the next 7 calendar days (0.20.4: 8 × 24 hours). Reason: the handover's rule; calendar days are right across clock changes.
+- 14 Dec: 0.20.4's words are kept where it has them (notification "Mark done", "Tap to open it"); the handover's new words are in `new.json` ("Sticky notes", "Plain cards with a progress bar"); a late to-do's detail reads "Due Yesterday". Reason: as Clock (Kotlin's words win unless the handover changes a word on purpose).
+- 14 Dec: a file is read leniently: a list or to-do that can't be read is left out, not the whole file; a JSON file with neither lists nor to-dos is refused in words (0.20.4 said "Added 0 to-dos"); a day must be exactly YYYY-MM-DD (0.20.4 rolled "2026-13-01" on). Reason: outside input never crashes and nothing is lost.
+- 14 Dec: importing a list whose " · Household" suffix is dropped takes its to-dos along (0.20.4 left them under the old name as a stray list). Reason: a data fix; nothing else changes.
+- 14 Dec: Reminder time for a day is kept to 0:00 to 23:59 (0.20.4 had no range); name lengths are counted in characters (0.20.4: UTF-16 units). Reason: a bad file can't set an impossible time; an emoji counts once.
+- 14 Dec: What this app sends for To Do is three switches: Lists and their to-dos · Shopping lists · To Do's settings (all on). The Stays on this phone note: lists kept on this phone only, reminders and repeats, the backup folder, each widget's list. Reason: the family pattern (Standard 3.2.0 §8.3); To Do's kinds are its two kinds of list.
+- 14 Dec: .ics is our own small reader and writer, not the `icalendar` crate: times written in UTC, floating times read in the phone's zone, a `UID` kept as the to-do's id when it's safe and not taken, a repeat the app can't do comes in as no repeat. Markdown notes are indented four spaces. Reason: two crates only, and bad files give words, never a crash.
+- 14 Dec: fields from elsewhere are kept on records and in the phone's own store, but not written in exports and backups. Reason: files stay byte for byte 0.20.4's.
+- 14 Dec: the engine reads `share` values with its own small copy of the shared rules (same cases as `plenty-model`), and makes ids from the standard library's random hasher. Reason: the engine stays free of Plenty Core and extra crates.
+- 14 Dec: backups keep the newest 8 (Standard; 0.20.4 kept 10); the file name is unchanged. Reason: handover §4 #16.
 
 ## Held (waiting for Declan's go)
 
 - Nothing.
 
-## Known issues
+## For the Plenty Core chat (handover §12, not the engine's)
 
-- None known. See the latest screens report for checker noise.
-
-## Click-test first
-
-- Move to a new phone from an old phone to a new one, over Wi-Fi.
-- Settings › Your data › export with Settings ticked, then import on another phone: the look and sort come across.
+- Arrangeable grid · form screen with one pinned Save · choice cards · a bottom bar that gains or loses a tab · list widgets · Undo messages · exact alarms with Done that survive restarts and clock changes · the content provider door.
 
 ## For the Plenty Connect chat
 
-- Nothing.
+- Handover §12: Standard §19.6 note, §18 and the layout sheet (widgets, shortcuts, tile; sort · ⋮ · cog), page 7, §9 formats (.ics, Markdown), the listing. Nothing for the server.

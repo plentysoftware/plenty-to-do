@@ -1,0 +1,62 @@
+# Plenty To Do in Rust: the definition of done
+
+Copied from `docs/handovers/20261214 Plenty To Do design handover 1.0.0.md` §10. Tick each one off against the new
+app. A line is ticked only when the whole of it works in the new app; what the engine (`crates/todo`) already does
+for a line is noted under it as "Engine:". The engine is the rules and data only: no screens, no phone calls, no
+Plenty Core.
+
+## Screens
+
+- First open · Use Plenty Connect? · Pick your look · Today · Lists (both looks, grid and one column) · Shopping · Selecting and arranging · Inside a list · New to-do / Change to-do · Change list (dialog) · the sort and ⋮ menus · Send once (QR) · Settings and every page in §7 · Recycle bin · Widgets (Today, list) · the tile
+  - Engine: [x] Pick your look's two looks, their words and colours (`settings::Look`) · [x] Today's three groups, labels ("Today · Monday 14 December") and empty words (`views::today`) · [x] Lists and Shopping: chips, search, sort, pinned first, the empty and no-match words, "No lists yet" (`views::notes`, `Chip`, `ListSort`) · [x] each note's count, preview, "and 2 more", Planner's "2 of 6 done" and bar, badge, pin words, spoken words (`views::summary`) · [x] the sort menu (A to Z, tapped again, Z to A) · [x] selecting: "2 selected", Pin/Unpin, Archive/Take out of Archived, Delete only for your own lists (`views::selection`) · [x] inside a list: the Done fold, its words, empty lines, the line saying where it's kept, the ⋮ (`views::list_rows`, `info_line`, `list_menu`) · [x] the smart lists Today and Upcoming (`views::Smart`) · [x] New to-do / Change to-do: When chips, time, Repeat, Remind me, List, Save, "Throw away your changes?" (`form::TodoForm`, `due::when_chips`, `remind::choices`) · [x] Change list: name checks in 0.20.4's order, colour choices, shopping, where it's kept, Home Assistant list (`form::ListForm`, `look::colour_choices`) · [x] the bottom bar's tabs (`shopping::tabs`) · [x] the widgets' content (`widget`)
+
+## Features (from the website listing, checked against the code)
+
+- [ ] Three tabs, Today, Lists and Shopping, in a coloured bar at the bottom; Settings is the cog at the top right
+  - Engine: [x] the tabs, Shopping only when there's a shopping list or the setting is on, the tab to open on (`shopping`)
+- [ ] Two looks, Sticky notes or Planner, picked when you start and changeable any time
+  - Engine: [x] `look` (`sticky`, `planner`), its colours (#2A2823/#F5C842, #2F2550/#C9B8FF), the eight note colours and a list's automatic colour from its name (Java's hash, as 0.20.4)
+- [ ] Lists as notes: a grid of colourful lists you can pin, archive and arrange by dragging; select several; search; chips
+  - Engine: [x] pin, archive, recolour, Custom order (`Store::set_list_flags`, `reorder_lists`) · [x] grid shows 3 to-dos, one column 2 · [x] search by name or any to-do's title or notes · [x] All · Pinned · Shared · Archived
+- [ ] Due dates and reminders: dates, times, reminders before they're due, repeats, a Done button on the notification
+  - Engine: [x] `due` (ms) and `dueDate` ("YYYY-MM-DD"), overdue / today / coming up, "Today 5:30 pm", "Mon, 8 Dec" (`due`) · [x] the six repeats, month ends rolling back, never in the past, wall-clock time across daylight saving (`repeat`) · [x] reminders at the time less 0, 10 or 60 minutes, a day at 9:00 am (the setting), the next 40 (`remind::plan`) · [x] the reminder notification: title, list, Mark done, 0.20.4's id · [x] ticking a repeat brings the next ("Done. The next one is added.")
+- [ ] Shopping lists get their own tab, ticked items sliding to the bottom
+  - Engine: [x] `kind: "shopping"`, sent as `shopping: true` (and `type: "shopping"` for older servers) · [x] left out of Lists, Today, the smart lists and Plenty Clock's read-out · [x] Home Assistant's shopping list comes in as one (`todo.shopping_list`, "shop" in its name, Plenty Recipes' item ids) · [x] the Shopping shortcut
+- [ ] Shared lists: the household or chosen people (can edit or view only) through Plenty Connect, or this phone only
+  - Engine: [x] reading `share` (`private`, `household`, `household:view;…`, `people:…`) · [x] who can change, share and delete (`access`) · [x] view-only lists can't be changed anywhere (list, Today, widgets, editor) · [x] household names that clash get " · Household" / " · Sarah" / " (2)" here only · [x] lists this phone only never sent
+- [ ] Home Assistant lists through Plenty Connect, both ways
+  - Engine: [x] `hello.homeAssistant` read, admin-ticked lists become lists once and stay unlinked if you unlink one · [x] to-dos carry `ha` and `haList` · [x] Settings › Home Assistant: "Needs Plenty Connect" / "Not linked on your server" / "Linked, 3 lists", each list with "Not linked here"
+- [ ] Your other device: Sync with another device (QR, encrypted, Wi-Fi) or through a folder
+  - Engine: [x] 0.20.4's records both ways (a list by key, a to-do by id), which lists go, both phones' "To do" become one, deletes to the bin, reminders and repeats stay each phone's (`phone`)
+- [ ] Plenty Clock reads what's due today; off in Privacy and security
+  - Engine: [x] the rows, authority, path, permission, columns and type exactly as 0.20.4 (`today`)
+- [ ] Notifications when someone changes a list and when a new list is added
+  - Engine: [x] one quiet note per list ("House was changed" · "Tap to open it"), "New list: Garden", 0.20.4's ids, none on the first sync or while open (`notify`)
+- [ ] Plenty Connect: join, sync every 15 minutes or as picked and soon after changes, Sync now, leave
+  - Engine: [x] collection `todo`; list records (`data.kind: "list"`) and to-do records both ways, unknown fields kept, null clears (`record`) · [x] the changes sent, answers read (kept, conflict, wait, refused), problems summed up "(2 more changes weren't kept either.)" (`sync`) · [x] every store rule of 0.20.4's sync: unsent changes win, refused changes come back, leaving remembers `was`, joining again or a reinstall takes lists back without copies, an old install's records come back once (`Store`)
+- [ ] Your data and Backups: choose what to export and import (settings too), Transfer between devices, daily backups to a folder and the server, restore adds
+  - Engine: [x] `plenty-to-do-YYYY-MM-DD-HHmm.json` byte for byte as 0.20.4 (test vectors both ways) · [x] import adds, never removes, pins and Archived carried, server records remembered · [x] the newest 8 backups kept · [x] files over 5 MB refused in words · [x] the bin's entries (`todo_list`, `todo`) as 0.20.4 made them, brought back whole
+- [ ] Make it yours and Accessibility (every shared setting honoured)
+  - Engine: [x] spoken words for notes, rows, ticks, pins and colours
+- [ ] Privacy and security: App lock, Hide from screenshots
+- [ ] For tinkerers: settings as readable JSON, What's stored
+  - Engine: [x] every key, default, range and file (`plenty_todo`, `plenty_todo_backup`); phone-only ones and secrets never sent or taken; the settings file's parts (`settings`)
+- [ ] Send once (a list as a QR code), Share as text, Share this to-do, Clear done ones, Move to list
+  - Engine: [x] the list as text ("[ ] Bins (Tomorrow)", notes indented) and back as a new list, due dates taken off but never the to-do's own brackets (`text`) · [x] Clear done ones to the bin · [x] Move to list ("Moved to House")
+- [ ] Send feedback: email or GitHub
+- [ ] **New:** Today widget · list widget · Widget style · Delete while selecting with Undo · .ics and Markdown export and import · New to-do and Shopping shortcuts · Quick Settings tile
+  - Engine: [x] the widgets' content (`widget`) · [x] Delete only when every list is yours, "2 lists moved to the bin" · [x] .ics `VTODO` both ways (our own reader and writer; events skipped and counted) and Markdown both ways, lists matched by name (`ics`, `markdown`, `data`) · [x] shortcut ids `new_todo`, `shopping`
+- [ ] **New for every syncing app:** What this app sends, and the Stays on this phone note
+  - Engine: [x] three switches (Lists and their to-dos · Shopping lists · To Do's settings) and the filter every sync path uses (`sync::Sends`) · [x] the note, made from `phoneOnly` (a test checks they agree)
+
+**Permissions:** internet · notifications · exact alarms · start after restart · camera (scanning only). Nothing else.
+
+**Notifications:** reminders (`due`, with Done) · list changes (`changes`).
+  - Engine: [x] both channel ids and their content
+
+**Other apps:** the `today` provider for Plenty Clock, signature-protected.
+  - Engine: [x] its rows and every fixed name
+
+## The rules the engine must keep (handover §8)
+
+- [x] Lists known by name, unique whatever the case; each with its own `key` · [x] shopping lists only in Shopping · [x] the default list made once · [x] due and dueDate, overdue / today / coming up · [x] repeats this phone's own, month ends roll back · [x] reminders less 0/10/60 min, a day at the day reminder time, 40 at a time · [x] pins and Archived: yours on Plenty Connect, others' here · [x] view-only lists can't be changed · [x] Custom, A to Z, Z to A, by due date (no date last), pinned first · [x] limits 200 / 2,000 / 5,000 · [x] "Your phone is full…" (the word; the store keeps changes in memory) · [x] a file it can't read kept aside as `todo.json.unreadable-<time>`
