@@ -44,6 +44,7 @@ plenty_ui::lock_glue!(TodoWindow);
 #[cfg(target_os = "android")]
 mod android;
 pub mod kept;
+mod othersync;
 
 /// To Do's own icons (`ui/icons`), for its Settings rows.
 fn app_icon(name: &str) -> Option<&'static [u8]> {
@@ -98,6 +99,10 @@ pub trait AppPhone: Phone {
     }
     /// The phone's own 12 or 24-hour choice.
     fn phone_24(&self) -> Option<bool> {
+        None
+    }
+    /// The first day of the week (1 Sunday … 7 Saturday) from the phone's calendar, for its region or `country`.
+    fn first_day(&self, _country: Option<&str>) -> Option<i32> {
         None
     }
     /// Android's version, for feedback.
@@ -183,6 +188,67 @@ pub trait AppPhone: Phone {
     fn code_from(&self, _package: &str) -> Result<plenty_sync::link::JoinLink, String> {
         Err(w("plenty_connect_bad_link"))
     }
+    /// Other ways to sync's place (pairs, the folder, its keys), sealed by the Keystore; None on a computer.
+    fn sync_keep(&self) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+        None
+    }
+    /// One sync with your other phones and the folder, away from the screen; `then` hears how it went.
+    fn other_sync(
+        &self,
+        _listen_ms: i64,
+        _manual: bool,
+        then: Box<dyn FnOnce(plenty_sync::phone::runner::Ran) + Send>,
+    ) {
+        then(plenty_sync::phone::runner::Ran::default());
+    }
+    /// Pairs with another phone: showing a code (`scanned` None, `show` gets the link) or with a scanned one;
+    /// `check` asks the person to check the six digits; `then` hears the other phone's name.
+    fn pair(
+        &self,
+        _scanned: Option<String>,
+        _show: Box<dyn Fn(String) + Send + Sync>,
+        _check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        _stop: Arc<std::sync::atomic::AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>,
+    ) {
+        then(Err(plenty_sync::phone::runner::PairProblem::NoWifi));
+    }
+    /// Pairings in To Do's sister apps on this phone that this one hasn't got.
+    fn pair_offers(
+        &self,
+        _mine: Vec<String>,
+        then: Box<dyn FnOnce(Vec<plenty_sync::family::PairOffer>) + Send>,
+    ) {
+        then(Vec::new());
+    }
+    /// The other Plenty apps here that use the pairing `id`.
+    fn pair_used_by(&self, _id: String, then: Box<dyn FnOnce(Vec<String>) + Send>) {
+        then(Vec::new());
+    }
+    /// Unpairs `id` in every Plenty app here.
+    fn unpair_everywhere(&self, _id: String) {}
+    /// Stops syncing through the folder (this phone's file taken out of it).
+    fn stop_folder(&self) {}
+    /// Another app's name on the screen, from its package.
+    fn app_label(&self, _package: &str) -> Option<String> {
+        None
+    }
+}
+
+/// Shows a QR code to scan (pairing), with Done to close it.
+fn show_code(win: &TodoWindow, title: &str, link: &str, hint: &str) {
+    win.set_so_title(title.into());
+    let qr = plenty_ui::qr::rgba(link, 6);
+    win.set_so_has_code(qr.is_some());
+    if let Some((wd, ht, px)) = qr {
+        let buf = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(&px, wd, ht);
+        win.set_so_code(slint::Image::from_rgba8(buf));
+    }
+    win.set_so_code_label(w("plenty_sync_pair_title").into());
+    win.set_so_line(hint.into());
+    win.set_so_another(w("plenty_done").into());
+    win.set_so_done(w("cancel").into());
+    win.set_dialog(13);
 }
 
 /// What's on screen besides what's kept.
@@ -227,6 +293,8 @@ struct Ui {
     sync_now: SyncNow,
     welcome: Option<(String, plenty_sync::family::Status)>,
     people: Vec<(String, String)>,
+    /// The first day of the week, from the phone's calendar (set each time the region is worked out).
+    first_day: std::cell::Cell<Option<i32>>,
 }
 
 /// New to-do or Change to-do.
@@ -248,12 +316,21 @@ impl Ui {
     }
 
     fn region(&self, phone: &dyn AppPhone) -> Region {
-        Region::new(
+        let r = Region::new(
             self.t().shared.region.clone(),
             &self.country,
             None,
             phone.phone_24(),
-        )
+        );
+        // the phone's own calendar says which day starts the week (Australia: Monday), as 0.20.4 read it
+        let day = if r.follows_phone() {
+            phone.first_day(None)
+        } else {
+            phone.first_day(Some(r.country()))
+        };
+        let r = r.with_phone_first_day(day);
+        self.first_day.set(Some(r.defaults().first_day));
+        r
     }
 
     fn style(&self, phone: &dyn AppPhone) -> TimeStyle {
@@ -276,6 +353,7 @@ impl Ui {
             your_data: vec![],
             lock: (t.lock.on, t.lock.after_ms),
             online: vec![],
+            phone_first_day: self.first_day.get(),
         }
     }
 }
@@ -1079,6 +1157,11 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
     if let Some(p) = pages::page(&t, id, a) {
         return Some(p);
     }
+    drop(t);
+    if let Some(p) = othersync::page(st, phone, id) {
+        return Some(p);
+    }
+    let t = st.t();
     match id {
         ids::PRIVACY => Some(pages::privacy(&t, t.lock.on, t.lock.after_ms)),
         ids::BACKUPS => Some(todo_logic::data::backups_page(
@@ -1131,40 +1214,12 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
                 },
             ))
         }
-        ids::OTHER_SYNC | plenty_ui::settings::FOLDER => {
-            let o = plenty_ui::settings::OtherSync {
-                app: w("app_name"),
-                phone: false,
-                folder: true,
-                paired: vec![],
-                running: false,
-                folder_name: t
-                    .own
-                    .sync_folder
-                    .as_deref()
-                    .map(todo_logic::data::folder_name),
-                lock: "none".into(),
-                folder_last: t.own.folder_last,
-                folder_problem: t.own.folder_problem.clone(),
-                every: t.own.sync_minutes,
-                now: phone.now(),
-            };
-            Some(if id == ids::OTHER_SYNC {
-                let mut p = plenty_ui::settings::other_sync(&o);
-                p.sections.push(plenty_ui::settings::make::section(
-                    None,
-                    vec![plenty_ui::settings::make::note(&w("ta_pair_note"))],
-                ));
-                p
-            } else {
-                plenty_ui::settings::folder_sync(&o)
-            })
-        }
         _ => None,
     }
 }
 
 fn show_settings(win: &TodoWindow, st: &Ui, phone: &dyn AppPhone) {
+    let _ = st.region(phone);
     let cx = st.ctx();
     let (page, ic) = {
         let s = st.t().shared.clone();
@@ -1679,6 +1734,11 @@ fn open_at(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, place: &str) {
     } else if place == "today" {
         st.tabs.go("today");
         show_frame(win, st, phone);
+    } else if place == SETTINGS_PLACE {
+        // Android's app-settings button
+        st.nav = Nav::default();
+        show_settings(win, st, phone);
+        win.set_screen(1);
     } else if let Some(widget) = plenty_shell::widget::setting_up(place) {
         let lists: Vec<(String, String)> = st
             .t()
@@ -1702,6 +1762,10 @@ fn open_at(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, place: &str) {
         }
     }
 }
+
+/// Where Android's app-settings button opens the app (the shell's `SETTINGS_ACTION`, through 0.20.4's
+/// `activities.SettingsEntry` alias).
+pub const SETTINGS_PLACE: &str = "settings";
 
 /// Runs the app in `win`. `files`: the app's files folder (None on a computer); `opened_at`: where it was opened.
 pub fn run(
@@ -1758,7 +1822,9 @@ pub fn run(
         sync_now: SyncNow::Idle,
         welcome: None,
         people: phone.client().map(|c| c.people()).unwrap_or_default(),
+        first_day: std::cell::Cell::new(None),
     }));
+    let _ = st.borrow().region(phone.as_ref());
     {
         let s = st.borrow();
         apply_look(win, &s);
@@ -1810,6 +1876,8 @@ pub fn run(
         show_frame(win, &mut st.borrow_mut(), phone.as_ref());
     }
     wire(win, &st, &phone);
+    othersync::set_screen(win, &st, &phone);
+    othersync::schedule(phone.as_ref(), st.borrow().t().own.sync_minutes);
     if !first {
         if let Some(place) = opened_at.as_deref() {
             open_at(win, &mut st.borrow_mut(), phone.as_ref(), place);
@@ -2719,6 +2787,13 @@ fn send_once(win: &TodoWindow, phone: &dyn AppPhone, title: &str, text: &str) {
 fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
     on!(win, st, phone, on_dialog_back, || {
         let d = win.get_dialog();
+        if d == 13 {
+            othersync::code_closed();
+        }
+        if d == 5 {
+            let was = st.borrow_mut().confirming.take();
+            othersync::cancelled(was.as_deref());
+        }
         if d == 12 {
             win.set_dialog(11);
         } else if d == 1 {
@@ -2761,7 +2836,8 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
         confirmed(&win, &mut s, phone.as_ref(), &what);
     });
     on!(win, st, phone, on_confirm_cancelled, || {
-        st.borrow_mut().confirming = None;
+        let was = st.borrow_mut().confirming.take();
+        othersync::cancelled(was.as_deref());
     });
     on!(win, st, phone, on_text_done, |text| {
         let mut s = st.borrow_mut();
@@ -2889,6 +2965,11 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
         win.set_dialog(11);
     });
     on!(win, st, phone, on_so_another_way, || {
+        // the pairing code's Done: the code stops working
+        if othersync::code_closed() {
+            win.set_dialog(0);
+            return;
+        }
         let s = st.borrow();
         let Some(name) = s.open_list.clone() else {
             return;
@@ -2906,7 +2987,9 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
         win.set_dialog(0);
         phone.share_text(&name, &text);
     });
-    on!(win, st, phone, on_so_closed, || {});
+    on!(win, st, phone, on_so_closed, || {
+        othersync::code_closed();
+    });
     on!(win, st, phone, on_pick_done, |data, settings, format| {
         let mut s = st.borrow_mut();
         win.set_dialog(0);
@@ -2947,7 +3030,14 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
     on!(win, st, phone, on_pw_done, |text| {
         let mut s = st.borrow_mut();
         let what = s.pass_for.clone();
-        if what == "backup_password" {
+        if what == "folder_pw" {
+            if text.trim().is_empty() {
+                win.set_pw_problem(w("ta_password_empty").into());
+                return;
+            }
+            win.set_dialog(0);
+            othersync::folder_password(&win, &s, phone.as_ref(), &text);
+        } else if what == "backup_password" {
             if text.trim().is_empty() {
                 win.set_pw_problem(w("ta_password_empty").into());
                 return;
@@ -3050,6 +3140,9 @@ fn take_copy(
 
 /// A choice made for something of To Do's.
 fn chose_own(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str, v: &str) {
+    if othersync::chose(win, st, phone, what, v) {
+        return;
+    }
     match what {
         "colour" => {
             let names = st.selection.ids().to_vec();
@@ -3121,6 +3214,9 @@ fn chose_own(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str, v:
 }
 
 fn confirmed(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str) {
+    if othersync::confirmed(win, st, phone, what) {
+        return;
+    }
     match what {
         "switch_custom" => {
             let mut t = st.t();
@@ -3238,6 +3334,9 @@ fn settings_action(
     id: &str,
     row: Option<&Row>,
 ) {
+    if othersync::action(win, st, phone, id) {
+        return;
+    }
     match id {
         "scan" | "move_scan" | "connect_scan" => {
             let w3 = win.as_weak();
@@ -3300,30 +3399,6 @@ fn settings_action(
             &w("cancel"),
             true,
         ),
-        "choose_folder" => {
-            let k = st.k.clone();
-            let w3 = win.as_weak();
-            phone.pick_folder(Box::new(move |tree| {
-                let Some(tree) = tree else { return };
-                {
-                    let mut t = kept::lock(&k);
-                    t.own.sync_folder = Some(tree);
-                    t.save_app();
-                }
-                let _ = slint::invoke_from_event_loop(move || {
-                    if let Some(win) = w3.upgrade() {
-                        win.invoke_tick();
-                    }
-                });
-            }));
-        }
-        "folder_sync_now" => phone.run_job(act::SYNC_JOB, false),
-        "folder_stop" => {
-            let mut t = st.t();
-            t.own.sync_folder = None;
-            t.save_app();
-        }
-        "folder_lock" => say(win, Some(w("plenty_sync_folder_info"))),
         "choose_export" => {
             st.picking = Some(None);
             show_pick(win, true, true, true);
@@ -3584,7 +3659,10 @@ fn wire_settings(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
             }
             Tapped::Set(k, v) => set_value(&win, &mut s, phone.as_ref(), &k, &v, Some(&row)),
             Tapped::Action(id) => {
-                settings_action(&win, &mut s, phone.as_ref(), &id, Some(row.base()))
+                // a paired phone, or another app's pairing: which one is its row
+                if !othersync::row_action(&win, &mut s, phone.as_ref(), &id, r as usize) {
+                    settings_action(&win, &mut s, phone.as_ref(), &id, Some(row.base()))
+                }
             }
             Tapped::Colour => {
                 if let Row::Colour {

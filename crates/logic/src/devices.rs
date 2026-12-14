@@ -4,15 +4,13 @@
 
 use std::sync::{Arc, Mutex, MutexGuard};
 
-use plenty_sync::phone::core::{Core, Records, Store as PhoneStore};
-use plenty_sync::phone::folder::{self, Folder, Locking, Memory};
-use plenty_sync::phone::ledger::Ledger;
-use serde_json::{json, Map, Value};
+use plenty_sync::phone::core::{Records, Store as PhoneStore};
+use plenty_sync::phone::folder::Folder;
+use plenty_sync::phone::keep::Keep;
+use plenty_sync::phone::runner::{self, App, Nearby, Ran};
+use serde_json::{Map, Value};
 
-use crate::keep::{write_whole, Todo};
-
-/// The ledger's file (this app's own, in `files`).
-pub const LEDGER_FILE: &str = "todo-devices.json";
+use crate::keep::Todo;
 
 /// To Do's records for plenty-sync.
 pub struct TodoRecords {
@@ -43,6 +41,16 @@ impl PhoneStore for TodoRecords {
         ))
     }
 
+    fn include(&self, _c: &str, _local: &str, data: &Map<String, Value>) -> bool {
+        let t = self.t();
+        todo::phone::include(&t.store, data, self.connect_keeps, &t.own.sends)
+    }
+
+    // the same id on every phone: a list's key, a to-do's id (0.20.4's)
+    fn shared_id_of(&self, _c: &str, local: &str, _data: &Map<String, Value>) -> Option<String> {
+        Some(local.to_string())
+    }
+
     fn changed_of(&self, _c: &str, data: &Map<String, Value>) -> Option<i64> {
         data.get("updated").and_then(Value::as_i64)
     }
@@ -70,106 +78,174 @@ impl PhoneStore for TodoRecords {
     }
 }
 
-fn read_json(path: &std::path::Path) -> Value {
-    std::fs::read_to_string(path)
-        .ok()
-        .and_then(|s| serde_json::from_str(&s).ok())
-        .unwrap_or(Value::Null)
-}
+/// The app's key, as other phones know it (0.20.4's).
+pub const APP: &str = crate::APP;
+/// The background job that syncs with your other phones and the folder, at the next whole interval on the clock (so
+/// paired phones meet).
+pub const OTHER_JOB: &str = "other_sync";
 
-/// This phone's ledger and the folder's memory, as kept.
-pub fn load(files: Option<&std::path::Path>, me: &str) -> (Ledger, Memory) {
-    let v = files
-        .map(|f| read_json(&f.join(LEDGER_FILE)))
-        .unwrap_or(Value::Null);
-    let ledger = v
-        .get("ledger")
-        .and_then(Ledger::from_json)
-        .filter(|l| l.me == me)
-        .unwrap_or_else(|| Ledger::new(me));
-    let mut memory = Memory::default();
-    if let Some(seen) = v.get("seen").and_then(Value::as_object) {
-        memory.seen = seen
-            .iter()
-            .filter_map(|(k, v)| Some((k.clone(), v.as_str()?.to_string())))
-            .collect();
-    }
-    memory.written = v.get("written").and_then(Value::as_i64);
-    (ledger, memory)
-}
-
-/// Keeps the ledger and the folder's memory.
-pub fn save(files: Option<&std::path::Path>, ledger: &Ledger, memory: &Memory) {
-    if let Some(f) = files {
-        let v = json!({"ledger": ledger.to_json(), "seen": memory.seen, "written": memory.written});
-        write_whole(&f.join(LEDGER_FILE), v.to_string().as_bytes());
-    }
-}
-
-/// One round with the sync folder (not locked: the folder's own place keeps it; a locked folder is plenty-sync's).
-/// Returns how many things changed here, or the problem in words.
-pub fn folder_round(
+/// To Do's side of one sync with your other phones and the folder (Plenty Core's runner), for a background job or
+/// Sync now, away from the screen. Afterwards, if anything changed here: saved, reminders planned again, the
+/// widgets, and Plenty Connect told (0.20.4's `TodoPhoneSync.synced`).
+#[allow(clippy::too_many_arguments)]
+pub fn run<'f>(
+    phone: &dyn crate::phone::Phone,
     kept: &Arc<Mutex<Todo>>,
-    dir: &dyn Folder,
-    me: &str,
+    keep: &Keep,
+    nearby: &dyn Nearby,
+    open_folder: &dyn Fn(&str) -> Option<Box<dyn Folder + 'f>>,
+    backup_password: &dyn Fn() -> Option<String>,
     name: &str,
-    connect_keeps: bool,
-    now: i64,
-) -> Result<usize, String> {
-    let files = kept
-        .lock()
-        .unwrap_or_else(|e| e.into_inner())
-        .files()
-        .map(std::path::Path::to_path_buf);
-    let (ledger, mut memory) = load(files.as_deref(), me);
+    joined: bool,
+    listen_ms: i64,
+    manual: bool,
+) -> Ran {
+    let now = phone.now();
     let store = TodoRecords {
         kept: kept.clone(),
-        connect_keeps,
+        connect_keeps: joined,
         now,
     };
-    let mut core = Core::new(
-        ledger,
-        vec![todo::sync::COLLECTION.into()],
-        vec!["listId"],
-        &store,
-        None,
-    );
-    if !core.scan(now) {
-        return Err(crate::w("ta_sync_problem"));
-    }
-    let key_for = |_: &[u8], _: u32| None;
-    let locking = Locking {
-        own: None,
-        key_for: &key_for,
+    let app = App {
+        app: APP,
+        name,
+        collections: vec![todo::sync::COLLECTION.to_string()],
+        store: &store,
+        phone: true,
+        folder: true,
+        files: false,
     };
-    let r = folder::round(&mut core, crate::APP, name, dir, &locking, &mut memory, now);
-    save(files.as_deref(), &core.ledger, &memory);
-    match r.problem.or(core.problem.clone()) {
-        Some(p) => Err(p),
-        None => Ok(core.changed),
+    let clock = || {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_millis() as i64)
+            .unwrap_or(now)
+    };
+    let ran = runner::run(
+        keep,
+        &app,
+        nearby,
+        open_folder,
+        backup_password,
+        listen_ms,
+        manual,
+        &clock,
+    );
+    if ran.changed > 0 {
+        let mut t = kept.lock().unwrap_or_else(|e| e.into_inner());
+        t.save();
+        crate::remind::replan(phone, &t);
+        drop(t);
+        phone.widgets_changed();
+        if joined {
+            phone.run_job(crate::act::SYNC_JOB, true);
+        }
+    }
+    phone.log(&format!(
+        "other sync: {} changed{}",
+        ran.changed,
+        if ran.problem.is_some() {
+            ", a problem"
+        } else {
+            ""
+        }
+    ));
+    ran
+}
+
+/// The next background sync with your other phones and the folder, at the next whole interval on the clock, if
+/// anything is set up.
+pub fn schedule(phone: &dyn crate::phone::Phone, keep: &Keep, minutes: i64) {
+    if keep.is_set_up(phone.now()) {
+        let ms = runner::delay_to_slot(phone.now(), minutes.max(15));
+        phone.run_later(OTHER_JOB, ms / 1000);
     }
 }
 
 #[cfg(test)]
+#[allow(clippy::unwrap_used, clippy::indexing_slicing)]
 mod tests {
     use super::*;
-    use crate::fake::MONDAY_8AM;
+    use crate::fake::{Fake, MONDAY_8AM};
     use plenty_sync::phone::folder::DirFolder;
+    use std::net::{Ipv4Addr, SocketAddr};
+
+    struct Sealer;
+    impl plenty_sync::phone::keep::Sealer for Sealer {
+        fn seal(&self, plain: &[u8]) -> Result<Vec<u8>, String> {
+            let mut out = vec![7u8; 12];
+            out.extend(plain.iter().map(|b| b ^ 0x5a));
+            out.extend([0u8; 16]);
+            Ok(out)
+        }
+        fn open(&self, sealed: &[u8]) -> Option<Vec<u8>> {
+            let body = sealed.get(12..sealed.len().checked_sub(16)?)?;
+            Some(body.iter().map(|b| b ^ 0x5a).collect())
+        }
+    }
+
+    struct NoWifi;
+    impl Nearby for NoWifi {
+        fn local_address(&self) -> Option<Ipv4Addr> {
+            None
+        }
+        fn advertise(&self, _names: &[String], _port: u16) -> Box<dyn Send> {
+            Box::new(())
+        }
+        fn look(&self, _names: &[String], _wait_ms: i64) -> Vec<(String, SocketAddr)> {
+            Vec::new()
+        }
+    }
+
+    fn round(phone: &Fake, k: &Arc<Mutex<Todo>>, keep: &Keep, shared: &std::path::Path) -> Ran {
+        let dir = shared.to_path_buf();
+        let open =
+            move |_: &str| -> Option<Box<dyn Folder>> { Some(Box::new(DirFolder(dir.clone()))) };
+        run(
+            phone,
+            k,
+            keep,
+            &NoWifi,
+            &open,
+            &|| Some("both phones".into()),
+            "Phone",
+            false,
+            0,
+            true,
+        )
+    }
 
     #[test]
-    fn two_phones_meet_in_a_folder() {
+    fn two_phones_meet_in_a_folder_with_the_switches_honoured() {
         let shared = tempfile::tempdir().unwrap();
         let a_files = tempfile::tempdir().unwrap();
         let b_files = tempfile::tempdir().unwrap();
+        let a_keep = Keep::new(a_files.path().join("plenty_sync"), Box::new(Sealer));
+        let b_keep = Keep::new(b_files.path().join("plenty_sync"), Box::new(Sealer));
+        let addr = shared.path().to_string_lossy().to_string();
+        a_keep.set_folder(Some(&addr), Some("Sync"));
+        b_keep.set_folder(Some(&addr), Some("Sync"));
         let mut a = Todo::open(Some(a_files.path()), MONDAY_8AM);
         a.store.add_item("To do", "Bins", true, MONDAY_8AM);
+        let mut g = todo::record::TodoList::new("Groceries");
+        g.kind = todo::record::KIND_SHOPPING.into();
+        a.store.add_list(g);
+        a.store.add_item("Groceries", "Milk", true, MONDAY_8AM);
         let a = Arc::new(Mutex::new(a));
-        let b = Arc::new(Mutex::new(Todo::open(Some(b_files.path()), MONDAY_8AM)));
-        let dir = DirFolder(shared.path().to_path_buf());
-        folder_round(&a, &dir, "phone-aaaa", "Phone A", false, MONDAY_8AM).unwrap();
-        folder_round(&b, &dir, "phone-bbbb", "Phone B", false, MONDAY_8AM + 1000).unwrap();
+        let mut b = Todo::open(Some(b_files.path()), MONDAY_8AM);
+        // shopping lists are switched off on B: neither sent nor taken
+        b.own.sends.shopping = false;
+        let b = Arc::new(Mutex::new(b));
+        let phone = Fake::new();
+        let r = round(&phone, &a, &a_keep, shared.path());
+        assert_eq!(r.problem, None);
+        phone.now.set(MONDAY_8AM + 1000);
+        let r = round(&phone, &b, &b_keep, shared.path());
+        assert_eq!(r.problem, None);
+        assert!(r.changed > 0);
         let bt = b.lock().unwrap();
         assert!(bt.store.items(None).iter().any(|i| i.title == "Bins"));
+        assert!(!bt.store.items(None).iter().any(|i| i.title == "Milk"));
         // both phones' "To do" are one list
         assert_eq!(
             bt.store
@@ -179,5 +255,7 @@ mod tests {
                 .count(),
             1
         );
+        // the reminders were planned again after the change
+        assert!(phone.widgets.get() > 0);
     }
 }

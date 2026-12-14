@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Plenty Connect (your own server), and Transfer between devices over the Wi-Fi -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Sync with another device: finding your paired phone on the Wi-Fi (as 0.20.4) -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- reminders, and a quiet note when someone changes a list -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- reminders on the minute (Alarms and reminders), and set again after the phone restarts, as 0.20.4 -->

@@ -56,14 +56,6 @@ pub struct Own {
     pub backup_keep: Option<usize>,
     /// The list to-dos were last added to.
     pub last_list: String,
-    /// Sync through a folder: the picked folder's address.
-    pub sync_folder: Option<String>,
-    /// The folder's last sync (ms) and problem.
-    pub folder_last: i64,
-    /// The folder's last problem.
-    pub folder_problem: Option<String>,
-    /// The phones paired for Sync with another device: (id, name, last sync, problem).
-    pub paired: Vec<(String, String, i64, Option<String>)>,
     /// The first delete in the app has explained the bin.
     pub bin_explained: bool,
     /// Your person id on Plenty Connect, as last heard.
@@ -83,10 +75,6 @@ impl Default for Own {
             backup_every: "OFF".into(),
             backup_keep: None,
             last_list: String::new(),
-            sync_folder: None,
-            folder_last: 0,
-            folder_problem: None,
-            paired: Vec::new(),
             bin_explained: false,
             person: None,
         }
@@ -237,25 +225,6 @@ impl Todo {
         own.backup_every = s("backup_every").unwrap_or_else(|| "OFF".into());
         own.backup_keep = i("backup_keep").and_then(|n| usize::try_from(n).ok());
         own.last_list = s("last_list").unwrap_or_default();
-        own.sync_folder = s("sync_folder");
-        own.folder_last = i("folder_last").unwrap_or(0);
-        own.folder_problem = s("folder_problem");
-        own.paired = p
-            .get("paired")
-            .and_then(Value::as_array)
-            .map(|a| {
-                a.iter()
-                    .filter_map(|e| {
-                        Some((
-                            e.get("id")?.as_str()?.to_string(),
-                            e.get("name")?.as_str()?.to_string(),
-                            e.get("last").and_then(Value::as_i64).unwrap_or(0),
-                            e.get("problem").and_then(Value::as_str).map(str::to_string),
-                        ))
-                    })
-                    .collect()
-            })
-            .unwrap_or_default();
         own.bin_explained = b("bin_explained", false);
         own.person = s("person");
     }
@@ -377,10 +346,6 @@ impl Todo {
             "backup_every": own.backup_every,
             "backup_keep": own.backup_keep,
             "last_list": own.last_list,
-            "sync_folder": own.sync_folder,
-            "folder_last": own.folder_last,
-            "folder_problem": own.folder_problem,
-            "paired": own.paired.iter().map(|(id, n, l, p)| json!({"id": id, "name": n, "last": l, "problem": p})).collect::<Vec<_>>(),
             "bin_explained": own.bin_explained,
             "person": own.person,
         });
@@ -549,14 +514,12 @@ mod tests {
         let mut t = Todo::open(Some(&files), 10);
         t.store.add_item("To do", "Bins", true, 5);
         t.own.widgets.insert(7, "k1".into());
-        t.own.paired.push(("p1".into(), "Pixel".into(), 3, None));
         t.lock.on = true;
         let e = t.store.delete_list("To do", 6).unwrap();
         t.to_bin(e, 6);
         assert!(t.save());
         let back = Todo::open(Some(&files), 10);
         assert_eq!(back.own.widgets.get(&7).map(String::as_str), Some("k1"));
-        assert_eq!(back.own.paired.len(), 1);
         assert!(back.lock.on);
         assert_eq!(back.bin.len(), 1);
         let mut back = back;

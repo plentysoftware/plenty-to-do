@@ -53,6 +53,8 @@ pub trait Phone {
     fn set_shortcuts(&self, _list: &[(String, String, String, String)]) {}
     /// Runs To Do's background job `job` soon (a sync after a change), on a network when `network`.
     fn run_job(&self, _job: &str, _network: bool) {}
+    /// Runs To Do's background job `job` once, in about `secs` seconds (the next sync with your other phones).
+    fn run_later(&self, _job: &str, _secs: i64) {}
     /// Runs the job every so many minutes (Plenty Connect's background sync), or stops it with 0.
     fn every(&self, _job: &str, _minutes: i64) {}
     /// Whether the app is open on the screen now (list-change notifications wait until it isn't).
