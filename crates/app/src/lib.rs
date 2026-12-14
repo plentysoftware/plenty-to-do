@@ -1370,7 +1370,7 @@ fn set_value(
         let mut t = st.t();
         let own = pages::set(&mut t, key, v);
         if own {
-            crate::kept::lock(&st.k).save_app();
+            t.save_app();
         }
         own
     };
@@ -2580,11 +2580,13 @@ fn menu_picked(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, which: i32, 
         }
         6 => {
             let Some(id) = st.held.clone() else { return };
-            let can = st
-                .t()
-                .store
-                .item(&id)
-                .is_some_and(|it| act::can_change_list(&st.t(), &it.list));
+            // one look at what's kept (locking it twice in one go would wait for ever)
+            let can = {
+                let t = st.t();
+                t.store
+                    .item(&id)
+                    .is_some_and(|it| act::can_change_list(&t, &it.list))
+            };
             let in_list = st
                 .open_list
                 .as_deref()
