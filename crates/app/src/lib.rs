@@ -1852,13 +1852,19 @@ pub fn run(
             .joined_here()
             .filter(|_| !phone.client().is_some_and(|c| c.is_joined()));
         if let Some((pkg, status)) = here {
+            // the other app by its name on the phone ("Plenty Connect"), and what To Do syncs: its three kinds
             let jh = plenty_ui::first_open::JoinedHere {
-                app: plenty_sync::family::app_id(&pkg).to_string(),
+                app: phone
+                    .app_label(&pkg)
+                    .unwrap_or_else(|| "Plenty Connect".into()),
                 house: status.house.clone().unwrap_or_default(),
                 person: status.person.clone(),
             };
-            let uc =
-                plenty_ui::first_open::use_connect(&jh, &w("app_home_name"), &[w("ts_sync_todo")]);
+            let syncs: Vec<String> = todo::sync::SendKind::ALL
+                .iter()
+                .map(|k| k.words())
+                .collect();
+            let uc = plenty_ui::first_open::use_connect(&jh, &w("app_home_name"), &syncs);
             win.set_fo_title(uc.title.into());
             win.set_fo_body(uc.body.into());
             win.set_fo_tagline(uc.tagline.into());
@@ -2428,7 +2434,7 @@ fn wire_form(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
                 s.time_for = "form".into();
                 win.set_tp_title(w("td_pick_time").into());
                 win.set_tp_other(w("td_all_day").into());
-                show_time(&win, &s);
+                show_time(&win, &s, phone.as_ref());
                 win.set_dialog(20);
             }
             "repeat" => {
@@ -2466,11 +2472,13 @@ fn wire_form(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
     });
 }
 
-fn show_time(win: &TodoWindow, st: &Ui) {
-    let shown = st.ptime.shown(false);
+fn show_time(win: &TodoWindow, st: &Ui, phone: &dyn AppPhone) {
+    // the phone's (or Format's) 12 or 24-hour clock, as the rest of the app
+    let h24 = st.style(phone).h24;
+    let shown = st.ptime.shown(h24);
     win.set_tp_hour(shown.hour.into());
     win.set_tp_minute(shown.minute.into());
-    win.set_tp_h24(false);
+    win.set_tp_h24(h24);
     win.set_tp_pm(shown.pm);
     win.set_tp_words(shown.words.into());
 }
@@ -2847,12 +2855,12 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
     on!(win, st, phone, on_tp_stepped, |p, by| {
         let mut s = st.borrow_mut();
         s.ptime.step(p, by);
-        show_time(&win, &s);
+        show_time(&win, &s, phone.as_ref());
     });
     on!(win, st, phone, on_tp_half, |pm| {
         let mut s = st.borrow_mut();
         s.ptime.set_pm(pm);
-        show_time(&win, &s);
+        show_time(&win, &s, phone.as_ref());
     });
     on!(win, st, phone, on_tp_use, || {
         let mut s = st.borrow_mut();
@@ -3529,7 +3537,7 @@ fn settings_action(
             st.time_for = "day_reminder".into();
             win.set_tp_title(w("td_day_reminder").into());
             win.set_tp_other(SharedString::new());
-            show_time(win, st);
+            show_time(win, st, phone);
             win.set_dialog(20);
         }
         "td_ha_status" => {

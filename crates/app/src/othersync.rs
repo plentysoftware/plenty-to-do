@@ -536,8 +536,6 @@ pub(crate) fn folder_password(win: &TodoWindow, st: &Ui, phone: &dyn AppPhone, p
         keep.set_lock(Lock::Own);
         if let Err(e) = keep.set_folder_password(Some(pass)) {
             say(win, Some(e));
-        } else {
-            say(win, Some(w("plenty_sync_password_set")));
         }
     }
     show_settings(win, st, phone);

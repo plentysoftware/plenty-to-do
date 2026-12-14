@@ -258,4 +258,61 @@ mod tests {
         // the reminders were planned again after the change
         assert!(phone.widgets.get() > 0);
     }
+
+    /// A second phone on this computer, for checking the folder sync against a real phone: the folder copied from
+    /// the phone (`TODO_FOLDER`), this pretend phone's own files (`TODO_PEER`), the folder's own password
+    /// (`TODO_FOLDER_PW`). Run with `--ignored --nocapture`; it prints what it has after the round.
+    #[test]
+    #[ignore]
+    fn a_pretend_phone_on_this_computer() {
+        let (Ok(folder), Ok(peer), Ok(pw)) = (
+            std::env::var("TODO_FOLDER"),
+            std::env::var("TODO_PEER"),
+            std::env::var("TODO_FOLDER_PW"),
+        ) else {
+            return;
+        };
+        let peer = std::path::PathBuf::from(peer);
+        std::fs::create_dir_all(&peer).unwrap();
+        let keep = Keep::new(peer.join("plenty_sync"), Box::new(Sealer));
+        keep.set_folder(Some(&folder), Some("TodoSyncTest"));
+        keep.set_lock(plenty_sync::phone::keep::Lock::Own);
+        keep.set_folder_password(Some(&pw)).unwrap();
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_millis() as i64;
+        let mut t = Todo::open(Some(&peer), now);
+        if !t
+            .store
+            .items(None)
+            .iter()
+            .any(|i| i.title == "From the computer")
+        {
+            t.store.add_item("To do", "From the computer", true, now);
+            t.save();
+        }
+        let k = Arc::new(Mutex::new(t));
+        let phone = Fake::new();
+        phone.now.set(now);
+        let dir = std::path::PathBuf::from(&folder);
+        let open =
+            move |_: &str| -> Option<Box<dyn Folder>> { Some(Box::new(DirFolder(dir.clone()))) };
+        let r = run(
+            &phone,
+            &k,
+            &keep,
+            &NoWifi,
+            &open,
+            &|| None,
+            "Computer",
+            false,
+            0,
+            true,
+        );
+        println!("ran: {r:?}");
+        for i in k.lock().unwrap().store.items(None) {
+            println!("to-do: {} | {} | done {}", i.list, i.title, i.done);
+        }
+    }
 }
