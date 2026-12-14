@@ -2,7 +2,7 @@
 
 ## Version
 
-0.20.4 (beta) released, December 2026 (Kotlin). **0.21.0 in Rust ready on branch `rust`, not released** (Plenty Core `todo-core3`: core-0120 merged, plus `PlentyOpen` and `widget::opened_action`).
+**0.21.0 (beta), released 15 Dec 2026** (tag `v0.21.0` at 66c64ac): rewritten in Rust on Plenty Core 0.13.0 (released); `main` = `rust`. 0.20.4 (Kotlin) is the fallback release. Workflows cache Rust builds. Still Kotlin-era: the Screens and Household workflows.
 
 ## The Rust rewrite (branch `rust`)
 
