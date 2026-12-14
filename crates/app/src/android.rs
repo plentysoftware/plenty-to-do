@@ -16,6 +16,9 @@ use todo_logic::phone::{Note, Phone};
 use crate::kept;
 use crate::TodoWindow;
 
+/// The background job that draws the widgets again.
+const WIDGETS_JOB: &str = "widgets";
+
 /// The app is on the screen now.
 static OPEN: AtomicBool = AtomicBool::new(false);
 /// Plenty Connect's client, made once.
@@ -104,7 +107,14 @@ macro_rules! shell_phone {
                 plenty_shell::remind::exact_allowed(self.0)
             }
             fn widgets_changed(&self) {
-                let _ = plenty_shell::widget::refresh_all(self.0);
+                // drawn by a background job, never here: drawing asks the widget hook, which reads what's kept,
+                // and the caller may hold it (a deadlock on this thread)
+                let _ = plenty_shell::background::schedule(
+                    self.0,
+                    WIDGETS_JOB,
+                    plenty_shell::background::When::Once(0),
+                    false,
+                );
             }
             fn set_shortcuts(&self, list: &[(String, String, String, String)]) {
                 let l: Vec<(&str, &str, &str, &str)> = list
@@ -467,6 +477,10 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
     let files = p.files();
     let k = kept::kept(files.as_deref(), now());
     let phone = Hook(p);
+    if job == WIDGETS_JOB {
+        let _ = plenty_shell::widget::refresh_all(p);
+        return true;
+    }
     if job.starts_with(todo_logic::act::SYNC_JOB) {
         let c = client(p);
         let joined = c.as_ref().is_some_and(|c| c.is_joined());
