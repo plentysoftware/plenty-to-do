@@ -1772,6 +1772,9 @@ fn open_at(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, place: &str) {
 /// `activities.SettingsEntry` alias).
 pub const SETTINGS_PLACE: &str = "settings";
 
+/// Where a `plentyconnect://join` link opens the app: this, then the link.
+pub const JOIN_PLACE: &str = "join_link:";
+
 /// Runs the app in `win`. `files`: the app's files folder (None on a computer); `opened_at`: where it was opened.
 pub fn run(
     win: &TodoWindow,
@@ -1889,7 +1892,13 @@ pub fn run(
     wire(win, &st, &phone);
     othersync::set_screen(win, &st, &phone);
     othersync::schedule(phone.as_ref(), st.borrow().t().own.sync_minutes);
-    if !first {
+    if let Some(link) = opened_at
+        .as_deref()
+        .and_then(|p| p.strip_prefix(JOIN_PLACE))
+    {
+        // opened with a join link: the join screen, first open or not (as 0.20.4)
+        start_join(win, &mut st.borrow_mut(), phone.as_ref(), link);
+    } else if !first {
         if let Some(place) = opened_at.as_deref() {
             open_at(win, &mut st.borrow_mut(), phone.as_ref(), place);
         }

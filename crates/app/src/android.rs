@@ -684,11 +684,17 @@ fn android_main(app: slint::android::AndroidApp) {
     };
     OPEN.store(true, Ordering::Relaxed);
     let files = phone.files();
-    let opened = plenty_shell::widget::opened_at(phone, &[]).or_else(|| {
-        (plenty_shell::widget::opened_action(phone).as_deref()
-            == Some(plenty_shell::widget::SETTINGS_ACTION))
-        .then(|| crate::SETTINGS_PLACE.to_string())
-    });
+    let opened = plenty_shell::widget::opened_at(phone, &[])
+        .or_else(|| {
+            // a plentyconnect://join link (the server's QR code, opened by the camera)
+            plenty_shell::widget::opened_link(phone, "plentyconnect")
+                .map(|l| format!("{}{l}", crate::JOIN_PLACE))
+        })
+        .or_else(|| {
+            (plenty_shell::widget::opened_action(phone).as_deref()
+                == Some(plenty_shell::widget::SETTINGS_ACTION))
+            .then(|| crate::SETTINGS_PLACE.to_string())
+        });
     if let Ok(w) = TodoWindow::new() {
         crate::run(&w, files, Rc::new(Android(phone)), opened);
         let _ = slint::ComponentHandle::run(&w);
