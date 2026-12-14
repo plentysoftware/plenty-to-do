@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Today widget (handover §6.1): the header in the app colour with "Today", the date and how many, and a +;
+     then the to-dos with their circles. Rust (todo-logic's widgets) says what each view shows. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/td_widget_bg" android:clipToOutline="true">
+    <LinearLayout android:id="@+id/w_head" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:background="@drawable/td_widget_bg" android:paddingStart="16dp"
+        android:paddingEnd="8dp" android:paddingTop="8dp" android:paddingBottom="8dp" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView android:id="@+id/w_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFFFF" android:textSize="18sp" android:textStyle="bold" android:text="@string/td_widget_today" />
+            <TextView android:id="@+id/w_line" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFFFF" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+        <ImageView android:id="@+id/w_add" android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp"
+            android:background="@drawable/td_add_bg" android:src="@drawable/td_ic_add"
+            android:contentDescription="@string/td_tile_new" />
+    </LinearLayout>
+    <ListView android:id="@+id/w_list" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:divider="@null" android:paddingStart="8dp" android:paddingEnd="8dp" />
+    <TextView android:id="@+id/w_empty" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:gravity="center" android:textColor="#FFB8B8B8" android:textSize="15sp"
+        android:text="@string/td_widget_empty" />
+</LinearLayout>

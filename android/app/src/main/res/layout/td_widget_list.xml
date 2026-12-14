@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A list widget (handover §6.1): the list's name and how many to do, then its open to-dos with boxes to tick. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/td_widget_bg" android:padding="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <TextView android:id="@+id/w_name" android:layout_width="0dp" android:layout_height="48dp"
+            android:layout_weight="1" android:gravity="center_vertical" android:textColor="#FFFFFFFF"
+            android:textSize="18sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/w_count" android:layout_width="wrap_content" android:layout_height="48dp"
+            android:gravity="center_vertical" android:textColor="#FFB8B8B8" android:textSize="14sp" />
+    </LinearLayout>
+    <ListView android:id="@+id/w_list" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:divider="@null" />
+    <TextView android:id="@+id/w_empty" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:gravity="center" android:textColor="#FFB8B8B8" android:textSize="15sp" />
+</LinearLayout>
