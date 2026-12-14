@@ -1464,11 +1464,17 @@ fn local_stamp(phone: &dyn Phone) -> String {
     )
 }
 
+/// Writes a backup into a folder: (folder, bytes, name, local time, how many to keep).
+pub type BackupInto<'a> = dyn Fn(&str, &[u8], &str, &str, usize) -> Result<(), String> + 'a;
+
+/// What the app does as it's left (false) and comes back (true).
+type Life = RefCell<Option<Box<dyn Fn(bool)>>>;
+
 /// Back up now (and the scheduled one): to the folder, and a copy on Plenty Connect when that's on.
 pub fn back_up(
     phone: &dyn Phone,
     client: Option<Arc<plenty_sync::Client>>,
-    into: &dyn Fn(&str, &[u8], &str, &str, usize) -> Result<(), String>,
+    into: &BackupInto<'_>,
     k: &Arc<Mutex<Todo>>,
 ) -> Result<(), String> {
     let (name, bytes, folder, keep, to_connect) = {
@@ -1635,7 +1641,7 @@ macro_rules! on {
 
 thread_local! {
     /// What the app does as it's left (false) and comes back (true): App lock's clock, notifications cleared.
-    static LIFE: RefCell<Option<Box<dyn Fn(bool)>>> = const { RefCell::new(None) };
+    static LIFE: Life = const { RefCell::new(None) };
 }
 
 /// Android's Stop (false) and Start (true), from the app's start-up (android.rs).
