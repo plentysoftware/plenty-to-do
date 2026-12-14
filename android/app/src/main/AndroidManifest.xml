@@ -30,6 +30,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
+        <!-- Plenty Connect: the server's QR code holds a plentyconnect://join link, which the phone's camera opens
+             here (0.20.4's activity name, kept so links that name it still work) -->
+        <activity-alias android:name="org.plentysoftware.connect.ConnectJoinActivity" android:exported="true"
+            android:label="@string/app_home_name" android:targetActivity="android.app.NativeActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_to_do" />
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="plentyconnect" android:host="join" />
+            </intent-filter>
+        </activity-alias>
         <!-- Android's app-settings button: 0.20.4's alias name -->
         <activity-alias android:name="org.plentysoftware.todo.activities.SettingsEntry" android:exported="true"
             android:label="@string/settings" android:targetActivity="android.app.NativeActivity">
