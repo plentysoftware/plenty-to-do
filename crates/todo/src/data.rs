@@ -17,8 +17,6 @@ use crate::words::{count, fill, w};
 
 /// The biggest file looked at.
 pub const MAX_IMPORT_BYTES: usize = 5 * 1024 * 1024;
-/// How many backups a folder keeps (the Standard's 8; 0.20.4 kept 10).
-pub const BACKUPS_KEPT: usize = 8;
 /// Backups and exports start with this.
 pub const FILE_PREFIX: &str = "plenty-to-do-";
 
@@ -100,15 +98,16 @@ pub fn export(store: &Store, format: Format, at: DateTime) -> Export {
     }
 }
 
-/// The backups in a folder to remove: all but the newest [`BACKUPS_KEPT`] of To Do's (by name, newest last).
-pub fn backups_to_remove(names: &[String]) -> Vec<String> {
+/// The backups in a folder to remove: all but the newest `keep` of To Do's (by name). `keep` is Plenty Core's
+/// (`plenty_backup::schedule::default_keep`: 7 for once a day, 4 for once a week, or the person's choice).
+pub fn backups_to_remove(names: &[String], keep: usize) -> Vec<String> {
     let mut ours: Vec<&String> = names
         .iter()
         .filter(|n| n.starts_with(FILE_PREFIX))
         .collect();
     ours.sort();
     ours.reverse();
-    ours.into_iter().skip(BACKUPS_KEPT).cloned().collect()
+    ours.into_iter().skip(keep).cloned().collect()
 }
 
 /// Why a file couldn't be brought in.
@@ -300,7 +299,7 @@ mod tests {
             .chain(["other.json".to_string()])
             .collect();
         assert_eq!(
-            backups_to_remove(&names),
+            backups_to_remove(&names, 8),
             [
                 "plenty-to-do-2026-12-03-0900.json",
                 "plenty-to-do-2026-12-02-0900.json",

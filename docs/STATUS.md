@@ -22,7 +22,7 @@
 - 14 Dec: .ics is our own small reader and writer, not the `icalendar` crate: times written in UTC, floating times read in the phone's zone, a `UID` kept as the to-do's id when it's safe and not taken, a repeat the app can't do comes in as no repeat. Markdown notes are indented four spaces. Reason: two crates only, and bad files give words, never a crash.
 - 14 Dec: fields from elsewhere are kept on records and in the phone's own store, but not written in exports and backups. Reason: files stay byte for byte 0.20.4's.
 - 14 Dec: the engine reads `share` values with its own small copy of the shared rules (same cases as `plenty-model`), and makes ids from the standard library's random hasher. Reason: the engine stays free of Plenty Core and extra crates.
-- 14 Dec: backups keep the newest 8 (Standard; 0.20.4 kept 10); the file name is unchanged. Reason: handover §4 #16.
+- 14 Dec: backups follow Plenty Core's rule (Declan's answer, Standard 3.2.0 §9.5): once a day keeping the newest 7, once a week keeping 4, or the person's choice (0.20.4 kept 10); the file name is unchanged.
 
 ## Held (waiting for Declan's go)
 
