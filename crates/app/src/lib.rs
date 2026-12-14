@@ -744,9 +744,6 @@ fn show_list(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 ..Line::default()
             });
         }
-        if !can_change(Some(l), &me) {
-            lines.push(quiet(w("td_view_only")));
-        }
     }
     if let Some(s) = smart {
         lines.push(Line {
@@ -770,7 +767,9 @@ fn show_list(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone) {
             .iter()
             .map(|i| line_of(i, &t, smart.is_some(), now, &zone, style)),
     );
-    if let Some(e) = rows.empty {
+    // a view-only list's info line already says so; "Type below to add" would be wrong there
+    let view_only = list.as_ref().is_some_and(|l| !can_change(Some(l), &me));
+    if let Some(e) = rows.empty.filter(|_| !view_only) {
         lines.push(quiet(e));
     }
     if let Some(f) = rows.fold {
