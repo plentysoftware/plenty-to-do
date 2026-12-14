@@ -2,44 +2,38 @@
 
 ## Version
 
-0.20.4 (beta) released, December 2026 (Kotlin, shared code plenty-apps 3c7eaa8). **0.21.0 in Rust** under way on branch `rust`.
+0.20.4 (beta) released, December 2026 (Kotlin). **0.21.0 in Rust ready on branch `rust`, not released** (Plenty Core `todo-core3`: core-0120 merged, plus `PlentyOpen` and `widget::opened_action`).
 
 ## The Rust rewrite (branch `rust`)
 
-- **Engine done (14 Dec):** `crates/todo`, the rules and data with no screens, no phone calls and no Plenty Core: records, the store and every sync rule of 0.20.4, due dates, repeats, reminders, Today and the lists, the shopping list, search, settings, sharing as text, .ics and Markdown, the app's own file byte for byte with 0.20.4 (test vectors), phone-to-phone records, the bin, What this app sends, the widgets' content and the words (`words/en.json` made by `tools/words.py`, plus `new.json`). `docs/REWRITE.md` has the inventory with "Engine:" ticks.
-- **App built (14–15 Dec), not yet on the phone:** `crates/logic` (app logic through a Phone trait, 25 tests on the computer: the takeover, reminders, every change, a Plenty Connect round with a fake server, Your data, the folder sync between two phones, the widgets, the today door, the pages), `crates/app` (Slint on plenty-ui, `android.rs` with the hooks), `android/` (one APK per processor, VERSION_CODE 31), `build.yml` and `release.yml`. Plenty Core: the submodule at `todo-core` 18dd65b, unchanged.
-- **Left:** Sync with another device over the Wi-Fi (pairing); dragging a to-do inside a list (hold gives Move earlier/later); the app-settings button opening Settings itself; the screen checks and household checks (the old Kotlin workflows); everything on the phone.
+- Engine `crates/todo`, logic `crates/logic`, app `crates/app` (Slint on plenty-ui), `android/` (VERSION_CODE 31). `docs/REWRITE.md` ticks each line checked on the Pixel 9a (15 Dec).
+- Checked on the phone: first open, Today, Lists (both looks), Shopping, inside a list, the to-do screen, reminders with the app closed and Mark done, the takeover from 0.20.4 (lists, look, App lock PIN, bin, Plenty Connect still joined, sync folder and its password, backup folder, reminders before opening), Plenty Connect on a local test server (household list in, "was changed" note), the folder sync both ways (with 0.20.4 and a second "phone" on the computer), Your data, Backups, shortcuts, the app-settings button, Settings and About.
+- Not checked on the phone (why in the progress doc): pairing two phones over Wi-Fi (one phone), widgets and the tile (would change Declan's home screen), Clock reading the today door (debug builds can't hold SHARE_TODAY: release Weather owns it), after a restart or a time-zone change (not allowed tonight).
 
 ## Decisions made for Declan
 
-- 14 Dec: the workspace as Calculator's (root `Cargo.toml`, 0.21.0, GPL-3.0-or-later, `crates/todo`); the engine uses only `jiff` (bundled zones) and `serde_json`, as Clock's. Reason: the same layout across the family.
-- 14 Dec: a time on a day with a daylight-saving change, and a day's reminder, are on the wall clock (9:00 am stays 9:00 am); 0.20.4 added minutes to midnight, an hour out on those two days. Reason: the handover asks for daylight-saving checks; people mean the time they picked.
-- 14 Dec: Today and the smart lists leave out shopping lists (handover §5.3, §8; 0.20.4's Today showed them); Coming up is the next 7 calendar days (0.20.4: 8 × 24 hours). Reason: the handover's rule; calendar days are right across clock changes.
-- 14 Dec: 0.20.4's words are kept where it has them (notification "Mark done", "Tap to open it"); the handover's new words are in `new.json` ("Sticky notes", "Plain cards with a progress bar"); a late to-do's detail reads "Due Yesterday". Reason: as Clock (Kotlin's words win unless the handover changes a word on purpose).
-- 14 Dec: a file is read leniently: a list or to-do that can't be read is left out, not the whole file; a JSON file with neither lists nor to-dos is refused in words (0.20.4 said "Added 0 to-dos"); a day must be exactly YYYY-MM-DD (0.20.4 rolled "2026-13-01" on). Reason: outside input never crashes and nothing is lost.
-- 14 Dec: importing a list whose " · Household" suffix is dropped takes its to-dos along (0.20.4 left them under the old name as a stray list). Reason: a data fix; nothing else changes.
-- 14 Dec: Reminder time for a day is kept to 0:00 to 23:59 (0.20.4 had no range); name lengths are counted in characters (0.20.4: UTF-16 units). Reason: a bad file can't set an impossible time; an emoji counts once.
-- 14 Dec: What this app sends for To Do is three switches: Lists and their to-dos · Shopping lists · To Do's settings (all on). The Stays on this phone note: lists kept on this phone only, reminders and repeats, the backup folder, each widget's list. Reason: the family pattern (Standard 3.2.0 §8.3); To Do's kinds are its two kinds of list.
-- 14 Dec: .ics is our own small reader and writer, not the `icalendar` crate: times written in UTC, floating times read in the phone's zone, a `UID` kept as the to-do's id when it's safe and not taken, a repeat the app can't do comes in as no repeat. Markdown notes are indented four spaces. Reason: two crates only, and bad files give words, never a crash.
-- 14 Dec: fields from elsewhere are kept on records and in the phone's own store, but not written in exports and backups. Reason: files stay byte for byte 0.20.4's.
-- 14 Dec: the engine reads `share` values with its own small copy of the shared rules (same cases as `plenty-model`), and makes ids from the standard library's random hasher. Reason: the engine stays free of Plenty Core and extra crates.
-- 14 Dec: backups follow Plenty Core's rule (Declan's answer, Standard 3.2.0 §9.5): once a day keeping the newest 7, once a week keeping 4, or the person's choice (0.20.4 kept 10); the file name is unchanged.
+- 14 Dec: Calculator's workspace layout; the engine uses only `jiff` and `serde_json`; .ics and Markdown are our own small reader and writer. Reason: the family's layout, two crates.
+- 14 Dec: times on a daylight-saving day and a day's reminder stay on the wall clock; Today and the smart lists leave out shopping lists; Coming up is the next 7 calendar days. Reason: the handover's rules.
+- 14 Dec: 0.20.4's words kept where it has them; new words in `new.json`. Files read leniently (a bad list or to-do is left out, never the file); a day is exactly YYYY-MM-DD; names counted in characters; Reminder time for a day kept to 0:00 to 23:59.
+- 14 Dec: an imported " · Household" list takes its to-dos along. Fields from elsewhere are kept but not written in exports, so files stay byte for byte 0.20.4's.
+- 14 Dec: What this app sends: Lists and their to-dos · Shopping lists · To Do's settings (all on), honoured by Plenty Connect, the other phone and the folder, both ways.
+- 14 Dec: backups follow Plenty Core (7 a day, 4 a week, or the person's choice); the file name is unchanged.
+- 15 Dec: one copy of what's kept per process behind a lock; `todo.json` where 0.20.4 kept it, the rest in `todo-app.json`; 0.20.4's settings, bin and Plenty Connect details read once and left in place.
+- 15 Dec: every sync runs as the background job `sync` (Plenty Connect, then a short round with your other phones and the folder, then a due backup); `other_sync` runs at the next whole interval so paired phones meet.
+- 15 Dec: Sync with another device and through a folder use Plenty Core's runner as Clock does, with 0.20.4's ids (a list's key, a to-do's id), its keep (`plenty_sync`, Keystore `plenty_sync_keys`) and its status settings, so pairings and the folder carry over.
+- 15 Dec: a to-do moves inside a list with Move earlier / Move later (hold it), not dragging. For the Plenty Core chat: a draggable row list.
+- 15 Dec: the app-settings button and plentyconnect://join links go through Plenty Core's `PlentyOpen` under 0.20.4's names, so they open To Do afresh at Settings or the join screen even while it's open.
+- 15 Dec: widgets are drawn by a background job, never while what's kept is held; nothing reads the clock style while holding it (both were hangs).
+- 15 Dec: turning Hide from screenshots off counts as answering the one-time question (else it came back on at the next start). For the Plenty Core chat: the same in `Shared::set`.
+- 15 Dec: Use Plenty Connect? names the other app and lists To Do's three kinds (0.20.4 said "To-dos"). A repeat chosen on a day with no time takes 9:00 am.
 
-- 15 Dec (app): one copy of what's kept for the whole process behind a lock (`crates/app/src/kept.rs`), so the screens, reminder and notification hooks, widgets, the door and background jobs never lose each other's changes; `todo.json` stays where 0.20.4 kept it, everything else in `todo-app.json`; 0.20.4's settings files, bin and Plenty Connect details are read once and left in place. Reason: the same data, no move.
-- 15 Dec (app): every sync runs as the background job `sync` (Sync now included), soon after each change and every 15 minutes or as picked; the folder round and a due backup run in the same job. Reason: one path, nothing on the screen's thread.
-- 15 Dec (app): a to-do is moved inside a list with Move earlier and Move later from its hold menu, not by dragging (plenty-ui's ArrangeGrid is for cards, not rows). For the Plenty Core chat: a draggable row list.
-- 15 Dec (app): Sync with another device (Wi-Fi pairing) isn't offered yet; the folder sync is. Other ways to sync shows only the folder until pairing is built. Reason: honest about what works.
-- 15 Dec (app): Android's app-settings button opens To Do as normal (the alias is kept so the button stays); opening Settings directly needs the shell to say which alias started the app. For the Plenty Core chat.
-- 15 Dec (app): a repeat chosen on a day with no time takes 9:00 am (the engine repeats from a time). Widget and today door names: `TodayWidget`, `ListWidget`, `NewTodoTile` (0.20.4 had none); the door keeps `TodoTodayProvider`.
+## Held (waiting for Declan's go): nothing
 
-## Held (waiting for Declan's go)
+## For the Plenty Core chat
 
-- Nothing.
-
-## For the Plenty Core chat (handover §12, not the engine's)
-
-- Arrangeable grid · form screen with one pinned Save · choice cards · a bottom bar that gains or loses a tab · list widgets · Undo messages · exact alarms with Done that survive restarts and clock changes · the content provider door.
+- A draggable row list · the screenshot switch answering the question (`Shared::set`) · ArrangeGrid's cards touch with no gap between rows, and one column is narrower on the right · 0.20.4's WorkManager job `PlentySyncWorker` stays scheduled after the takeover (fails quietly each time) · the accessibility tree keeps the lock screen's keys after it closes, and is empty while cards wiggle in arrange mode.
+- From the handover §12: arrangeable grid, form screen, choice cards, tab bar, list widgets, Undo messages, exact alarms, the content provider door.
 
 ## For the Plenty Connect chat
 
-- Handover §12: Standard §19.6 note, §18 and the layout sheet (widgets, shortcuts, tile; sort · ⋮ · cog), page 7, §9 formats (.ics, Markdown), the listing. Nothing for the server.
+- Handover §12: Standard §19.6 note, §18 and the layout sheet, page 7, §9 formats (.ics, Markdown), the listing. Nothing for the server.
