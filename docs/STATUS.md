@@ -7,7 +7,8 @@
 ## The Rust rewrite (branch `rust`)
 
 - **Engine done (14 Dec):** `crates/todo`, the rules and data with no screens, no phone calls and no Plenty Core: records, the store and every sync rule of 0.20.4, due dates, repeats, reminders, Today and the lists, the shopping list, search, settings, sharing as text, .ics and Markdown, the app's own file byte for byte with 0.20.4 (test vectors), phone-to-phone records, the bin, What this app sends, the widgets' content and the words (`words/en.json` made by `tools/words.py`, plus `new.json`). `docs/REWRITE.md` has the inventory with "Engine:" ticks.
-- **Next:** the outline to Declan (handover §13), Plenty Core's pieces in §12, then the app crate on Plenty Core.
+- **App built (14–15 Dec), not yet on the phone:** `crates/logic` (app logic through a Phone trait, 25 tests on the computer: the takeover, reminders, every change, a Plenty Connect round with a fake server, Your data, the folder sync between two phones, the widgets, the today door, the pages), `crates/app` (Slint on plenty-ui, `android.rs` with the hooks), `android/` (one APK per processor, VERSION_CODE 31), `build.yml` and `release.yml`. Plenty Core: the submodule at `todo-core` 18dd65b, unchanged.
+- **Left:** Sync with another device over the Wi-Fi (pairing); dragging a to-do inside a list (hold gives Move earlier/later); the app-settings button opening Settings itself; the screen checks and household checks (the old Kotlin workflows); everything on the phone.
 
 ## Decisions made for Declan
 
@@ -23,6 +24,13 @@
 - 14 Dec: fields from elsewhere are kept on records and in the phone's own store, but not written in exports and backups. Reason: files stay byte for byte 0.20.4's.
 - 14 Dec: the engine reads `share` values with its own small copy of the shared rules (same cases as `plenty-model`), and makes ids from the standard library's random hasher. Reason: the engine stays free of Plenty Core and extra crates.
 - 14 Dec: backups follow Plenty Core's rule (Declan's answer, Standard 3.2.0 §9.5): once a day keeping the newest 7, once a week keeping 4, or the person's choice (0.20.4 kept 10); the file name is unchanged.
+
+- 15 Dec (app): one copy of what's kept for the whole process behind a lock (`crates/app/src/kept.rs`), so the screens, reminder and notification hooks, widgets, the door and background jobs never lose each other's changes; `todo.json` stays where 0.20.4 kept it, everything else in `todo-app.json`; 0.20.4's settings files, bin and Plenty Connect details are read once and left in place. Reason: the same data, no move.
+- 15 Dec (app): every sync runs as the background job `sync` (Sync now included), soon after each change and every 15 minutes or as picked; the folder round and a due backup run in the same job. Reason: one path, nothing on the screen's thread.
+- 15 Dec (app): a to-do is moved inside a list with Move earlier and Move later from its hold menu, not by dragging (plenty-ui's ArrangeGrid is for cards, not rows). For the Plenty Core chat: a draggable row list.
+- 15 Dec (app): Sync with another device (Wi-Fi pairing) isn't offered yet; the folder sync is. Other ways to sync shows only the folder until pairing is built. Reason: honest about what works.
+- 15 Dec (app): Android's app-settings button opens To Do as normal (the alias is kept so the button stays); opening Settings directly needs the shell to say which alias started the app. For the Plenty Core chat.
+- 15 Dec (app): a repeat chosen on a day with no time takes 9:00 am (the engine repeats from a time). Widget and today door names: `TodayWidget`, `ListWidget`, `NewTodoTile` (0.20.4 had none); the door keeps `TodoTodayProvider`.
 
 ## Held (waiting for Declan's go)
 
