@@ -1,15 +1,39 @@
 # screens-sideways: success
 
-- commit: c33d46f198b47bc217460bf386daf5f75c73b5fa
+- commit: 3c2a8dabd8d14fdb6ad2f0f5209d9912a2832746
 - ref: main
-- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/48389515023
-- time: 2026-12-09T21:16:14Z
+- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/49176048168
+- time: 2026-12-14T05:06:02Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+- Settings > Your data > What's stored: opened a dialog
+- Settings > Your data > About What's stored: opened a dialog
+- Settings > Backups: opened a new screen
+- Settings > Backups > Back up now, No backups yet: changed something on the page
+- Settings > Backups > About Back up now: opened a dialog
+- Settings > Backups > Back up every day: changed something on the page
+- Settings > Backups > About Back up every day: opened a dialog
+- Settings > Backups > Folder, Pick a folder: opened another app (com.google.android.documentsui)
+- Settings > Backups > About Folder: opened a dialog
+- Settings > Backups > Back up now: **nothing happened**
+- Settings > Backups > Password for backups: opened a dialog
+- Settings > Backups > About Password for backups: opened a dialog
+- Settings > Backups > Restore from a backup: opened another app (com.google.android.documentsui)
+- Settings > Backups > About Restore from a backup: opened a dialog
+- Settings > Recycle bin: opened a new screen
+- Settings > Lists and look: opened a new screen
+- Settings > Lists and look > Look, Sticky note: opened a dialog
+- Settings > Lists and look > About Look: opened a dialog
+- Settings > Lists and look > Sort, Custom: opened a dialog
+- Settings > Lists and look > About Sort: opened a dialog
+- Settings > Lists and look > View, Grid: opened a dialog
+- Settings > Lists and look > New to-dos go, At the top: opened a dialog
+- Settings > Lists and look > Move ticked to-dos to the bottom: changed something on the page
+- Settings > Lists and look > About Move ticked to-dos to the bottom: opened a dialog
 - Settings > Lists and look > Always show the Shopping tab: changed something on the page
 - Settings > Lists and look > About Always show the Shopping tab: opened a dialog
 - Settings > Notifications: opened a new screen
@@ -83,30 +107,6 @@
 - Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
-- Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
-- Settings > Format > About Date format: opened a dialog
-- Settings > Format > Time format, Region default: 12-hour: opened a dialog
-- Settings > Format > About Time format: opened a dialog
-- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
-- Settings > Format > About First day of the week: opened a dialog
-- Settings > Privacy and security: opened a new screen
-- Settings > Privacy and security > App lock, Off: opened a dialog
-- Settings > Privacy and security > About App lock: opened a dialog
-- Settings > Privacy and security > Hide from screenshots: changed something on the page
-- Settings > Privacy and security > About Hide from screenshots: opened a dialog
-- Settings > Privacy and security > Share what's due today: changed something on the page
-- Settings > Privacy and security > About Share what's due today: opened a dialog
-- Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen
-- Settings > About > Version, 0.20.4 (30): changed something on the page
-- Settings > About > About Version: opened a dialog
-- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-- Settings > About > Privacy: opened another app (com.android.chrome)
-- Settings > About > About Privacy: opened a dialog
-- Settings > About > What's new: opened a web page in the browser
-- Settings > About > Fossify: opened another app (com.android.chrome)
-- Settings > About > About Fossify: opened a dialog
 
 ## dark (true black)
 

@@ -575,209 +575,104 @@ Settings > Format > Currency, Region default: US Dollar (USD)
 
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 
-![Settings > Format > About Currency](shots/113-settings-format-about-currency.png)  
-Settings > Format > About Currency
-
-- Settings > Format > About Currency: opened a dialog
-
-![Settings > Format > Date format, Region default: 12/09/2026](shots/114-settings-format-date-format-region-default-12-09-2026.png)  
-Settings > Format > Date format, Region default: 12/09/2026
-
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
-
-![Settings > Format > About Date format](shots/115-settings-format-about-date-format.png)  
-Settings > Format > About Date format
-
-- Settings > Format > About Date format: opened a dialog
-
-![Settings > Format > Time format, Region default: 12-hour](shots/116-settings-format-time-format-region-default-12-hour.png)  
-Settings > Format > Time format, Region default: 12-hour
-
-- Settings > Format > Time format, Region default: 12-hour: opened a dialog
-
-![Settings > Format > About Time format](shots/117-settings-format-about-time-format.png)  
-Settings > Format > About Time format
-
-- Settings > Format > About Time format: opened a dialog
-
-![Settings > Format > First day of the week, Region default: Sunday](shots/118-settings-format-first-day-of-the-week-region-default-sunday.png)  
-Settings > Format > First day of the week, Region default: Sunday
-
-- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
-
-![Settings > Format > About First day of the week](shots/119-settings-format-about-first-day-of-the-week.png)  
-Settings > Format > About First day of the week
-
-- Settings > Format > About First day of the week: opened a dialog
-
-![Settings > Privacy and security](shots/120-settings-privacy-and-security.png)  
-Settings > Privacy and security
-
-- Settings > Privacy and security: opened a new screen
-
-![Settings > Privacy and security > App lock, Off](shots/121-settings-privacy-and-security-app-lock-off.png)  
-Settings > Privacy and security > App lock, Off
-
-- Settings > Privacy and security > App lock, Off: opened a dialog
-
-![Settings > Privacy and security > About App lock](shots/122-settings-privacy-and-security-about-app-lock.png)  
-Settings > Privacy and security > About App lock
-
-- Settings > Privacy and security > About App lock: opened a dialog
-
-- Settings > Privacy and security > Hide from screenshots: changed something on the page
-
-![Settings > Privacy and security > Hide from screenshots (changed)](shots/123-settings-privacy-and-security-hide-from-screenshots-changed.png)  
-Settings > Privacy and security > Hide from screenshots (changed)
-
-![Settings > Privacy and security > About Hide from screenshots](shots/124-settings-privacy-and-security-about-hide-from-screenshots.png)  
-Settings > Privacy and security > About Hide from screenshots
-
-- Settings > Privacy and security > About Hide from screenshots: opened a dialog
-
-- Settings > Privacy and security > Share what's due today: changed something on the page
-
-![Settings > Privacy and security > Share what's due today (changed)](shots/125-settings-privacy-and-security-share-what-s-due-today-changed.png)  
-Settings > Privacy and security > Share what's due today (changed)
-
-![Settings > Privacy and security > About Share what's due today](shots/126-settings-privacy-and-security-about-share-what-s-due-today.png)  
-Settings > Privacy and security > About Share what's due today
-
-- Settings > Privacy and security > About Share what's due today: opened a dialog
-
-- Settings > Help: opened another app (com.android.chrome)
-
-![Settings > About](shots/127-settings-about.png)  
-Settings > About
-
-- Settings > About: opened a new screen
-
-- Settings > About > Version, 0.20.4 (30): changed something on the page
-
-![Settings > About > Version, 0.20.4 (30) (changed)](shots/128-settings-about-version-0-20-4-30-changed.png)  
-Settings > About > Version, 0.20.4 (30) (changed)
-
-![Settings > About > About Version](shots/129-settings-about-about-version.png)  
-Settings > About > About Version
-
-- Settings > About > About Version: opened a dialog
-
-- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-
-- Settings > About > Privacy: opened another app (com.android.chrome)
-
-![Settings > About > About Privacy](shots/130-settings-about-about-privacy.png)  
-Settings > About > About Privacy
-
-- Settings > About > About Privacy: opened a dialog
-
-- Settings > About > What's new: opened a web page in the browser
-
-- Settings > About > Fossify: opened another app (com.android.chrome)
-
-![Settings > About > About Fossify](shots/131-settings-about-about-fossify.png)  
-Settings > About > About Fossify
-
-- Settings > About > About Fossify: opened a dialog
-
 
 ## dark (true black)
 
 
-![dark (true black): first open 1](shots/132-dark-true-black-first-open-1.png)  
+![dark (true black): first open 1](shots/113-dark-true-black-first-open-1.png)  
 dark (true black): first open 1
 
-![dark (true black): first open 2](shots/133-dark-true-black-first-open-2.png)  
+![dark (true black): first open 2](shots/114-dark-true-black-first-open-2.png)  
 dark (true black): first open 2
 
-![dark (true black): first open 3](shots/134-dark-true-black-first-open-3.png)  
+![dark (true black): first open 3](shots/115-dark-true-black-first-open-3.png)  
 dark (true black): first open 3
 
-![dark (true black): first open 4](shots/135-dark-true-black-first-open-4.png)  
+![dark (true black): first open 4](shots/116-dark-true-black-first-open-4.png)  
 dark (true black): first open 4
 
-![dark (true black): first open 5](shots/136-dark-true-black-first-open-5.png)  
+![dark (true black): first open 5](shots/117-dark-true-black-first-open-5.png)  
 dark (true black): first open 5
 
-![dark (true black): main screen](shots/137-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/118-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): settings](shots/138-dark-true-black-settings.png)  
+![dark (true black): settings](shots/119-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plenty Connect](shots/139-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/120-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Home Assistant](shots/140-settings-home-assistant.png)  
+![Settings > Home Assistant](shots/121-settings-home-assistant.png)  
 Settings > Home Assistant
 
 - Settings > Home Assistant: opened a new screen
 
-![Settings > Other ways to sync](shots/141-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/122-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen
 
-![Settings > Your data](shots/142-settings-your-data.png)  
+![Settings > Your data](shots/123-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Backups](shots/143-settings-backups.png)  
+![Settings > Backups](shots/124-settings-backups.png)  
 Settings > Backups
 
 - Settings > Backups: opened a new screen
 
-![Settings > Recycle bin](shots/144-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/125-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Lists and look](shots/145-settings-lists-and-look.png)  
+![Settings > Lists and look](shots/126-settings-lists-and-look.png)  
 Settings > Lists and look
 
 - Settings > Lists and look: opened a new screen
 
-![Settings > Notifications](shots/146-settings-notifications.png)  
+![Settings > Notifications](shots/127-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
-![Settings > Permissions](shots/147-settings-permissions.png)  
+![Settings > Permissions](shots/128-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/148-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/129-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/149-settings-accessibility.png)  
+![Settings > Accessibility](shots/130-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/150-settings-language-and-region.png)  
+![Settings > Language and region](shots/131-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/151-settings-format.png)  
+![Settings > Format](shots/132-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/152-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/133-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/153-settings-about.png)  
+![Settings > About](shots/134-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -786,5 +681,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/154-app-drawer.png)  
+![app drawer](shots/135-app-drawer.png)  
 app drawer
