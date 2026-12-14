@@ -104,7 +104,7 @@ macro_rules! shell_phone {
                 plenty_shell::remind::exact_allowed(self.0)
             }
             fn widgets_changed(&self) {
-                let _ = plenty_shell::widget::refresh(self.0);
+                let _ = plenty_shell::widget::refresh_all(self.0);
             }
             fn set_shortcuts(&self, list: &[(String, String, String, String)]) {
                 let l: Vec<(&str, &str, &str, &str)> = list
@@ -119,6 +119,14 @@ macro_rules! shell_phone {
                     job,
                     plenty_shell::background::When::Once(0),
                     network,
+                );
+            }
+            fn run_later(&self, job: &str, secs: i64) {
+                let _ = plenty_shell::background::schedule(
+                    self.0,
+                    job,
+                    plenty_shell::background::When::Once(secs.max(0)),
+                    false,
                 );
             }
             fn every(&self, job: &str, minutes: i64) {
@@ -306,42 +314,152 @@ impl crate::AppPhone for Android<'static> {
         let answer = plenty_shell::family::ask(self.0, package, "code", None, None);
         plenty_sync::family::code_from(answer.as_ref())
     }
+    fn first_day(&self, country: Option<&str>) -> Option<i32> {
+        plenty_shell::phone::first_day(self.0, country)
+    }
+    fn sync_keep(&self) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+        sync_keep(self.0)
+    }
+    fn other_sync(
+        &self,
+        listen_ms: i64,
+        manual: bool,
+        then: Box<dyn FnOnce(plenty_sync::phone::runner::Ran) + Send>,
+    ) {
+        let p = self.0;
+        std::thread::spawn(move || then(other_sync_here(p, listen_ms, manual)));
+    }
+    fn pair(
+        &self,
+        scanned: Option<String>,
+        show: Box<dyn Fn(String) + Send + Sync>,
+        check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        stop: Arc<AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>,
+    ) {
+        use plenty_sync::phone::runner::{pair_scan, pair_show, PairProblem};
+        let p = self.0;
+        std::thread::spawn(move || {
+            let (Some(keep), Ok(wifi)) = (sync_keep(p), plenty_shell::nearby::Wifi::new(p)) else {
+                then(Err(PairProblem::NoWifi));
+                return;
+            };
+            let name = plenty_shell::phone::device_name(p);
+            let ask = |n: &str, c: &str| check(n.to_string(), c.to_string());
+            let r = match scanned {
+                Some(text) => pair_scan(&keep, todo_logic::APP, &name, &wifi, &text, &ask, &now),
+                None => pair_show(
+                    &keep,
+                    todo_logic::APP,
+                    &name,
+                    &wifi,
+                    &|l| show(l.to_string()),
+                    &ask,
+                    &stop,
+                    &now,
+                ),
+            };
+            if r.is_ok() {
+                p.log("other sync: paired");
+            }
+            then(r);
+        });
+    }
+    fn pair_offers(
+        &self,
+        mine: Vec<String>,
+        then: Box<dyn FnOnce(Vec<plenty_sync::family::PairOffer>) + Send>,
+    ) {
+        let p = self.0;
+        std::thread::spawn(move || then(plenty_shell::family::pair_offers(p, &mine)));
+    }
+    fn pair_used_by(&self, id: String, then: Box<dyn FnOnce(Vec<String>) + Send>) {
+        let p = self.0;
+        std::thread::spawn(move || then(plenty_shell::family::pair_used_by(p, &id)));
+    }
+    fn unpair_everywhere(&self, id: String) {
+        let p = self.0;
+        std::thread::spawn(move || plenty_shell::family::unpair_everywhere(p, &id));
+    }
+    fn stop_folder(&self) {
+        if let Some(keep) = sync_keep(self.0) {
+            let tree = keep.status().folder;
+            let folder = tree
+                .as_deref()
+                .map(|t| plenty_shell::files::TreeFolder::new(self.0, t));
+            plenty_sync::phone::runner::stop_folder(
+                &keep,
+                todo_logic::APP,
+                folder
+                    .as_ref()
+                    .map(|f| f as &dyn plenty_sync::phone::folder::Folder),
+            );
+        }
+    }
+    fn app_label(&self, package: &str) -> Option<String> {
+        plenty_shell::family::app_label(self.0, package)
+    }
 }
 
-/// The sync folder's round, through Android's folder.
-fn folder_round(p: &ShellPhone, k: &Arc<std::sync::Mutex<todo_logic::keep::Todo>>, joined: bool) {
-    let Some(tree) = kept::lock(k).own.sync_folder.clone() else {
-        return;
-    };
-    let folder = plenty_shell::files::TreeFolder::new(p, &tree);
-    let me = plenty_shell::phone::install(p);
-    let me: String = me
-        .chars()
-        .filter(|c| c.is_ascii_alphanumeric() || *c == '-' || *c == '_')
-        .take(40)
-        .collect();
-    let me = if me.len() < 8 {
-        format!("todo-{me:0>8}")
-    } else {
-        me
-    };
-    let r = todo_logic::devices::folder_round(
-        k,
-        &folder,
-        &me,
-        &plenty_shell::phone::device_name(p),
-        joined,
-        now(),
-    );
-    let mut t = kept::lock(k);
-    match r {
-        Ok(_) => {
-            t.own.folder_last = now();
-            t.own.folder_problem = None;
-        }
-        Err(e) => t.own.folder_problem = Some(e),
+/// Other ways to sync's place (0.20.4's `<no-backup>/plenty_sync`, sealed by `plenty_sync_keys`), made once; 0.20.4's
+/// status settings (`plenty_connect_othersync`) taken over the first time, so its pairings and folder carry over.
+fn sync_keep(p: &ShellPhone) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+    static KEEP: OnceLock<Arc<plenty_sync::phone::keep::Keep>> = OnceLock::new();
+    if let Some(k) = KEEP.get() {
+        return Some(k.clone());
     }
-    t.save();
+    let dir = p.no_backup()?.join("plenty_sync");
+    let sealer = plenty_shell::secret::KeystoreSealer::sync(p).ok()?;
+    let keep = plenty_sync::phone::keep::Keep::new(dir, Box::new(sealer));
+    if !keep.has_status() {
+        let xml = p
+            .files()
+            .and_then(|f| {
+                f.parent()
+                    .map(|d| d.join("shared_prefs/plenty_connect_othersync.xml"))
+            })
+            .and_then(|f| std::fs::read_to_string(f).ok());
+        let prefs: serde_json::Map<String, serde_json::Value> = xml
+            .and_then(|x| plenty_store::takeover::read_prefs(&x).ok())
+            .map(|m| m.iter().map(|(k, v)| (k.clone(), v.plain())).collect())
+            .unwrap_or_default();
+        keep.take_over(&prefs);
+    }
+    Some(KEEP.get_or_init(|| Arc::new(keep)).clone())
+}
+
+/// One sync with your other phones and the folder, here and now (a background job, or Sync now's thread).
+fn other_sync_here(
+    p: &ShellPhone,
+    listen_ms: i64,
+    manual: bool,
+) -> plenty_sync::phone::runner::Ran {
+    let (Some(keep), Ok(wifi)) = (sync_keep(p), plenty_shell::nearby::Wifi::new(p)) else {
+        return plenty_sync::phone::runner::Ran::default();
+    };
+    let k = kept::kept(p.files().as_deref(), now());
+    let open = |tree: &str| -> Option<Box<dyn plenty_sync::phone::folder::Folder + '_>> {
+        Some(Box::new(plenty_shell::files::TreeFolder::new(p, tree)))
+    };
+    let password = || plenty_shell::secret::backup_password(p);
+    let name = plenty_shell::phone::device_name(p);
+    let joined = client(p).is_some_and(|c| c.is_joined());
+    let ran = todo_logic::devices::run(
+        &Hook(p),
+        &k,
+        &keep,
+        &wifi,
+        &open,
+        &password,
+        &name,
+        joined,
+        listen_ms,
+        manual,
+    );
+    if ran.changed > 0 {
+        kept::refresh_ui();
+    }
+    ran
 }
 
 /// To Do's background jobs: a sync (Plenty Connect, then the sync folder), and a backup when one is due.
@@ -355,7 +473,10 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
         if let Some(c) = c.filter(|c| c.is_joined()) {
             kept::sync(&phone, &c, &k);
         }
-        folder_round(p, &k, joined);
+        // your other phones and the folder: a short round after a change
+        if sync_keep(p).is_some_and(|keep| keep.is_set_up(now())) {
+            other_sync_here(p, plenty_sync::phone::runner::QUICK_MS, false);
+        }
         let due = todo_logic::data::due(&kept::lock(&k), joined, now());
         if due {
             let _ = crate::back_up(
@@ -364,6 +485,14 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
                 &|t, b, n, l, keep| backup_into(p, t, b, n, l, keep),
                 &k,
             );
+        }
+        kept::refresh_ui();
+    } else if job == todo_logic::devices::OTHER_JOB {
+        other_sync_here(p, plenty_sync::phone::runner::BACKGROUND_MS, false);
+        // the next round at the next whole interval, on every paired phone alike
+        if let Some(keep) = sync_keep(p) {
+            let minutes = kept::lock(&k).own.sync_minutes;
+            todo_logic::devices::schedule(&phone, &keep, minutes);
         }
         kept::refresh_ui();
     }
@@ -400,7 +529,7 @@ fn widget_hook(
     tap: Option<&str>,
     p: &ShellPhone,
 ) -> Option<plenty_shell::widget::WidgetView> {
-    let provider = plenty_shell::widget::provider(p, widget).unwrap_or_default();
+    let provider = plenty_shell::widget::provider_of(p, widget).unwrap_or_default();
     let files = p.files();
     let k = kept::kept(files.as_deref(), now());
     let phone = Hook(p);
@@ -490,6 +619,16 @@ impl plenty_sync::family::Door for TodoDoor<'_> {
         t.save();
         kept::refresh_ui();
     }
+    fn pairings(&self) -> Vec<plenty_sync::family::Pairing> {
+        sync_keep(self.0)
+            .map(|k| plenty_sync::phone::runner::pairings(&k, now()))
+            .unwrap_or_default()
+    }
+    fn unpair(&self, id: &str) -> bool {
+        sync_keep(self.0)
+            .and_then(|k| k.remove_pair(id, true, now()))
+            .is_some()
+    }
     fn interval(&self, minutes: i32) {
         let k = kept::kept(self.0.files().as_deref(), now());
         let mut t = kept::lock(&k);
@@ -531,7 +670,11 @@ fn android_main(app: slint::android::AndroidApp) {
     };
     OPEN.store(true, Ordering::Relaxed);
     let files = phone.files();
-    let opened = plenty_shell::widget::opened_at(phone, &[]);
+    let opened = plenty_shell::widget::opened_at(phone, &[]).or_else(|| {
+        (plenty_shell::widget::opened_action(phone).as_deref()
+            == Some(plenty_shell::widget::SETTINGS_ACTION))
+        .then(|| crate::SETTINGS_PLACE.to_string())
+    });
     if let Ok(w) = TodoWindow::new() {
         crate::run(&w, files, Rc::new(Android(phone)), opened);
         let _ = slint::ComponentHandle::run(&w);
