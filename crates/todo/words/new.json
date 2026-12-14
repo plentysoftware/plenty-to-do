@@ -135,6 +135,14 @@
     "ta_add_time": "Add a time",
     "ta_remove_time": "No time (all day)",
     "ta_pair_note": "Lists kept on this phone only never go.",
-    "ts_shopping_tab_line": "It shows by itself once there's a shopping list"
+    "ts_shopping_tab_line": "It shows by itself once there's a shopping list",
+    "ta_use": "Use",
+    "ta_copied": "Copied: %1$s",
+    "ta_bin_moved": "Moved to the recycle bin",
+    "ta_scan_prompt": "Scan the QR code",
+    "ta_joining": "Joining…",
+    "ta_leave_info": "Your lists stay on this phone. Join again any time and they're taken back without copies.",
+    "ta_password_empty": "Type a password first",
+    "ta_sync_problem": "Your lists couldn't be read for syncing."
   }
 }

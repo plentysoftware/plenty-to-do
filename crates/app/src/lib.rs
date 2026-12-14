@@ -113,7 +113,13 @@ pub trait AppPhone: Phone {
         Err(w("plenty_move_failed"))
     }
     /// Saves a file where the person picks; `then` hears whether it was written.
-    fn save_file(&self, _name: &str, _mime: &str, _bytes: Vec<u8>, then: Box<dyn FnOnce(bool) + Send>) {
+    fn save_file(
+        &self,
+        _name: &str,
+        _mime: &str,
+        _bytes: Vec<u8>,
+        then: Box<dyn FnOnce(bool) + Send>,
+    ) {
         then(false);
     }
     /// Opens a file the person picks.
@@ -147,7 +153,14 @@ pub trait AppPhone: Phone {
         Err(w("plenty_move_failed"))
     }
     /// A backup into a picked folder (Plenty Core's `schedule::run`): the newest `keep` stay.
-    fn backup_into(&self, _tree: &str, _bytes: &[u8], _name: &str, _local: &str, _keep: usize) -> Result<(), String> {
+    fn backup_into(
+        &self,
+        _tree: &str,
+        _bytes: &[u8],
+        _name: &str,
+        _local: &str,
+        _keep: usize,
+    ) -> Result<(), String> {
         Err(w("ta_backup_where"))
     }
     /// This phone's Wi-Fi address and the app's package, for sending over the Wi-Fi.
@@ -315,7 +328,14 @@ fn menu(win: &TodoWindow, items: &[(String, bool, bool)], which: i32) {
     win.set_menu_was(which);
 }
 
-fn choose(win: &TodoWindow, st: &mut Ui, what: &str, title: &str, options: Vec<(String, String)>, now: &str) {
+fn choose(
+    win: &TodoWindow,
+    st: &mut Ui,
+    what: &str,
+    title: &str,
+    options: Vec<(String, String)>,
+    now: &str,
+) {
     win.set_choice_title(title.into());
     win.set_choice_index(options.iter().position(|(v, _)| v == now).unwrap_or(0) as i32);
     win.set_choice_options(strings(options.iter().map(|(_, n)| n.clone()).collect()));
@@ -324,7 +344,16 @@ fn choose(win: &TodoWindow, st: &mut Ui, what: &str, title: &str, options: Vec<(
 }
 
 #[allow(clippy::too_many_arguments)]
-fn confirm(win: &TodoWindow, st: &mut Ui, what: &str, title: &str, body: &str, button: &str, cancel: &str, danger: bool) {
+fn confirm(
+    win: &TodoWindow,
+    st: &mut Ui,
+    what: &str,
+    title: &str,
+    body: &str,
+    button: &str,
+    cancel: &str,
+    danger: bool,
+) {
     st.confirming = Some(what.into());
     win.set_confirm_title(title.into());
     win.set_confirm_body(body.into());
@@ -388,7 +417,14 @@ fn show_frame(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone) {
     }
 }
 
-fn line_of(item: &TodoItem, t: &Todo, show_list: bool, now: i64, zone: &jiff::tz::TimeZone, style: TimeStyle) -> Line {
+fn line_of(
+    item: &TodoItem,
+    t: &Todo,
+    show_list: bool,
+    now: i64,
+    zone: &jiff::tz::TimeZone,
+    style: TimeStyle,
+) -> Line {
     let list = t.store.list(&item.list);
     let detail = views::detail_line(item, show_list, now, zone, style);
     Line {
@@ -431,16 +467,28 @@ fn show_today(win: &TodoWindow, st: &Ui, phone: &dyn AppPhone) {
     let mut lines = Vec::new();
     if !v.overdue.is_empty() {
         lines.push(label(views::overdue_label(), true));
-        lines.extend(v.overdue.iter().map(|i| line_of(i, &t, true, now, &zone, style)));
+        lines.extend(
+            v.overdue
+                .iter()
+                .map(|i| line_of(i, &t, true, now, &zone, style)),
+        );
     }
     lines.push(label(views::today_label(now, &zone), false));
     if let Some(e) = &v.empty {
         lines.push(quiet(e.clone()));
     }
-    lines.extend(v.today.iter().map(|i| line_of(i, &t, true, now, &zone, style)));
+    lines.extend(
+        v.today
+            .iter()
+            .map(|i| line_of(i, &t, true, now, &zone, style)),
+    );
     if !v.coming.is_empty() {
         lines.push(label(views::coming_label(), false));
-        lines.extend(v.coming.iter().map(|i| line_of(i, &t, true, now, &zone, style)));
+        lines.extend(
+            v.coming
+                .iter()
+                .map(|i| line_of(i, &t, true, now, &zone, style)),
+        );
     }
     win.set_today_lines(ModelRc::new(VecModel::from(lines)));
 }
@@ -471,16 +519,33 @@ fn show_lists(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 let ha = s.badge == Some(views::Badge::HomeAssistant);
                 GridCard {
                     title: l.name.clone().into(),
-                    count: if sticky { s.count.clone() } else { s.done_of.clone() }.into(),
+                    count: if sticky {
+                        s.count.clone()
+                    } else {
+                        s.done_of.clone()
+                    }
+                    .into(),
                     rows: strings(s.preview.clone()),
                     more: s.more.clone().unwrap_or_default().into(),
                     badge: s.badge.map(|b| b.words()).unwrap_or_default().into(),
-                    badge_colour: if ha { colour(0x18BCF2) } else { colour(0x2A2A2A) },
-                    badge_ink: if ha { colour(0x1A1A1A) } else { colour(0xFFFFFF) },
+                    badge_colour: if ha {
+                        colour(0x18BCF2)
+                    } else {
+                        colour(0x2A2A2A)
+                    },
+                    badge_ink: if ha {
+                        colour(0x1A1A1A)
+                    } else {
+                        colour(0xFFFFFF)
+                    },
                     coloured: sticky,
                     colour: argb(todo::look::note_colour(l)),
                     ink: colour(0x2A2A2A),
-                    progress: if sticky { -1.0 } else { f32::from(s.progress) / 100.0 },
+                    progress: if sticky {
+                        -1.0
+                    } else {
+                        f32::from(s.progress) / 100.0
+                    },
                     round: !sticky,
                     can_pin: true,
                     pinned: l.pinned,
@@ -499,7 +564,14 @@ fn show_lists(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone) {
     st.selection.keep(names.iter().map(String::as_str));
     st.shown = names;
     win.set_lists_title(w(if shopping { "td_shopping" } else { "td_lists" }).into());
-    win.set_lists_hint(w(if shopping { "td_search_shopping" } else { "td_search_lists" }).into());
+    win.set_lists_hint(
+        w(if shopping {
+            "td_search_shopping"
+        } else {
+            "td_search_lists"
+        })
+        .into(),
+    );
     win.set_chips(strings(chips.iter().map(|c| c.words()).collect()));
     win.set_chip(st.chip as i32);
     win.set_cards(ModelRc::new(VecModel::from(cards)));
@@ -511,7 +583,14 @@ fn show_lists(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone) {
         win.set_no_lists_line(line.into());
         win.set_no_lists_button(button.into());
     }
-    win.set_new_list_label(w(if shopping { "td_new_shopping_list" } else { "td_new_list" }).into());
+    win.set_new_list_label(
+        w(if shopping {
+            "td_new_shopping_list"
+        } else {
+            "td_new_list"
+        })
+        .into(),
+    );
     win.set_can_drag(sort == ListSort::Custom);
     win.set_selecting(st.selection.is_on());
     win.set_select_count(st.selection.count_words().into());
@@ -559,7 +638,9 @@ fn share_words(st: &Ui, share: &str) -> String {
 }
 
 fn show_list(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone) {
-    let Some(name) = st.open_list.clone() else { return };
+    let Some(name) = st.open_list.clone() else {
+        return;
+    };
     let now = phone.now();
     let zone = tz(phone);
     let style = st.style(phone);
@@ -600,8 +681,17 @@ fn show_list(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone) {
         Some(s) => s.items(&t.store, now, &zone),
         None => t.store.items(Some(&name)),
     };
-    let rows = views::list_rows(items, t.settings.bool("ticked_to_bottom"), st.show_done, smart.is_some());
-    lines.extend(rows.open.iter().map(|i| line_of(i, &t, smart.is_some(), now, &zone, style)));
+    let rows = views::list_rows(
+        items,
+        t.settings.bool("ticked_to_bottom"),
+        st.show_done,
+        smart.is_some(),
+    );
+    lines.extend(
+        rows.open
+            .iter()
+            .map(|i| line_of(i, &t, smart.is_some(), now, &zone, style)),
+    );
     if let Some(e) = rows.empty {
         lines.push(quiet(e));
     }
@@ -612,9 +702,18 @@ fn show_list(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone) {
             ..Line::default()
         });
     }
-    lines.extend(rows.done.iter().map(|i| line_of(i, &t, smart.is_some(), now, &zone, style)));
+    lines.extend(
+        rows.done
+            .iter()
+            .map(|i| line_of(i, &t, smart.is_some(), now, &zone, style)),
+    );
     let m = views::list_menu(list.as_ref(), smart.is_some(), &me);
-    win.set_list_title(smart.map(Smart::title).unwrap_or_else(|| name.clone()).into());
+    win.set_list_title(
+        smart
+            .map(Smart::title)
+            .unwrap_or_else(|| name.clone())
+            .into(),
+    );
     win.set_list_lines(ModelRc::new(VecModel::from(lines)));
     win.set_list_can_change(m.change_list);
     win.set_list_can_add(m.add_bar);
@@ -629,7 +728,14 @@ fn show_list(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone) {
 
 // ---------------------------------------------------------------- New to-do and Change to-do
 
-fn open_form(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, item: Option<TodoItem>, list: Option<String>, day_today: bool) {
+fn open_form(
+    win: &TodoWindow,
+    st: &mut Ui,
+    phone: &dyn AppPhone,
+    item: Option<TodoItem>,
+    list: Option<String>,
+    day_today: bool,
+) {
     let zone = tz(phone);
     let form = match &item {
         Some(i) => TodoForm::of(i, &zone),
@@ -638,7 +744,11 @@ fn open_form(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, item: Option<T
             let list = list
                 .filter(|l| Smart::of(l).is_none() && t.store.list(l).is_some())
                 .unwrap_or_else(|| {
-                    if !t.own.last_list.is_empty() && t.store.list(&t.own.last_list).is_some_and(|l| !l.is_shopping()) {
+                    if !t.own.last_list.is_empty()
+                        && t.store
+                            .list(&t.own.last_list)
+                            .is_some_and(|l| !l.is_shopping())
+                    {
                         t.own.last_list.clone()
                     } else {
                         views::list_for_new_todo(&t.store, &act::me(&t))
@@ -648,14 +758,32 @@ fn open_form(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, item: Option<T
             TodoForm::new(&list, day)
         }
     };
-    win.set_fm_title(w(if item.is_some() { "td_edit" } else { "td_new_todo" }).into());
+    win.set_fm_title(
+        w(if item.is_some() {
+            "td_edit"
+        } else {
+            "td_new_todo"
+        })
+        .into(),
+    );
     win.set_fm_name(form.title.clone().into());
     win.set_fm_notes(form.notes.clone().into());
     win.set_fm_name_problem(SharedString::new());
     win.set_fm_has_menu(item.is_some());
     win.set_fm_asking(false);
-    let shopping = st.t().store.list(&form.list).is_some_and(|l| l.is_shopping());
-    win.set_fm_name_label(w(if shopping { "td_title_shopping" } else { "td_title" }).into());
+    let shopping = st
+        .t()
+        .store
+        .list(&form.list)
+        .is_some_and(|l| l.is_shopping());
+    win.set_fm_name_label(
+        w(if shopping {
+            "td_title_shopping"
+        } else {
+            "td_title"
+        })
+        .into(),
+    );
     st.form = Some(FormSt {
         start: form.clone(),
         form,
@@ -693,7 +821,12 @@ fn show_form(win: &TodoWindow, st: &Ui, phone: &dyn AppPhone) {
     };
     let mut rows = vec![row("time", "td_pick_time", time, "calendar")];
     if f.form.day.is_some() {
-        rows.push(row("repeat", "td_repeat", todo::repeat::label(f.form.repeat.as_deref()), "repeat"));
+        rows.push(row(
+            "repeat",
+            "td_repeat",
+            todo::repeat::label(f.form.repeat.as_deref()),
+            "repeat",
+        ));
         rows.push(row("remind", "ts_remind", remind, "bell"));
     }
     rows.push(row("list", "td_list", f.form.list.clone(), "list"));
@@ -728,7 +861,9 @@ fn save_form(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let result = {
         let mut t = st.t();
         let top = t.settings.bool("new_at_top");
-        let r = f.form.save(&mut t.store, f.item.as_ref(), top, phone.now(), &zone);
+        let r = f
+            .form
+            .save(&mut t.store, f.item.as_ref(), top, phone.now(), &zone);
         if r.is_ok() {
             t.own.last_list = f.form.list.clone();
             act::changed(phone, &mut t);
@@ -776,13 +911,20 @@ fn open_ld(win: &TodoWindow, st: &mut Ui, old: Option<TodoList>, shopping: bool)
             .collect::<Vec<_>>(),
     )));
     win.set_ld_colours_spoken(strings(choices.iter().map(|(_, n)| n.clone()).collect()));
-    win.set_ld_colour(choices.iter().position(|(v, _)| *v == form.color).unwrap_or(0) as i32);
-    win.set_ld_title(w(match (&old, shopping || form.shopping) {
-        (Some(_), _) => "td_edit_list",
-        (None, true) => "td_new_shopping_list",
-        (None, false) => "td_new_list",
-    })
-    .into());
+    win.set_ld_colour(
+        choices
+            .iter()
+            .position(|(v, _)| *v == form.color)
+            .unwrap_or(0) as i32,
+    );
+    win.set_ld_title(
+        w(match (&old, shopping || form.shopping) {
+            (Some(_), _) => "td_edit_list",
+            (None, true) => "td_new_shopping_list",
+            (None, false) => "td_new_list",
+        })
+        .into(),
+    );
     win.set_ld_name(form.name.clone().into());
     win.set_ld_name_label(w("td_list_name").into());
     win.set_ld_problem(SharedString::new());
@@ -806,7 +948,8 @@ fn show_ld(win: &TodoWindow, st: &Ui) {
     let Some(ld) = &st.ld else { return };
     let t = st.t();
     let me = act::me(&t);
-    let can_share = todo::access::can_share(ld.old.as_ref(), &me) && ld.old.as_ref().is_none_or(|l| l.ha_list.is_none());
+    let can_share = todo::access::can_share(ld.old.as_ref(), &me)
+        && ld.old.as_ref().is_none_or(|l| l.ha_list.is_none());
     let where_words = match place_of(&ld.form) {
         plenty_ui::share::Place::Device => w("td_on_phone_only"),
         _ => share_words(st, &ld.form.share),
@@ -819,7 +962,14 @@ fn show_ld(win: &TodoWindow, st: &Ui) {
         .form
         .ha_list
         .as_ref()
-        .and_then(|e| t.own.hello.ha_lists.iter().find(|(x, _)| x == e).map(|(_, n)| n.clone()))
+        .and_then(|e| {
+            t.own
+                .hello
+                .ha_lists
+                .iter()
+                .find(|(x, _)| x == e)
+                .map(|(_, n)| n.clone())
+        })
         .unwrap_or_else(|| w("td_ha_none"));
     win.set_ld_ha(ha.into());
 }
@@ -843,7 +993,9 @@ fn open_sheet(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone) {
         place_of(&ld.form),
         &st.people,
         joined,
-        ld.old.as_ref().is_none_or(|l| l.local || l.server_id.is_none()),
+        ld.old
+            .as_ref()
+            .is_none_or(|l| l.local || l.server_id.is_none()),
         joined,
     );
     st.sheet = Some(sheet);
@@ -921,7 +1073,8 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
         exact: phone.exact_allowed(),
         camera: phone.camera_allowed(),
         joined,
-        h24: Region::new(t.shared.region.clone(), &st.country, None, phone.phone_24()).use_24_hour(),
+        h24: Region::new(t.shared.region.clone(), &st.country, None, phone.phone_24())
+            .use_24_hour(),
     };
     if let Some(p) = pages::page(&t, id, a) {
         return Some(p);
@@ -949,32 +1102,34 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
                     )
                 })
             };
-            Some(plenty_ui::settings::connect(&plenty_ui::settings::Connect {
-                description: None,
-                note: None,
-                joined,
-                needs_rejoin: c.is_some_and(|c| c.needs_rejoin()),
-                server: c.and_then(|c| c.server_name()),
-                person: c.and_then(|c| c.person_name()),
-                device: c.and_then(|c| c.device_name()),
-                home: c.and_then(|c| c.home()),
-                away: c.and_then(|c| c.away()),
-                encrypted: match c {
-                    Some(c) if c.needs_rejoin() => plenty_ui::settings::Encrypted::Rejoin,
-                    Some(c) if c.is_key_checked() => plenty_ui::settings::Encrypted::Yes,
-                    Some(c) if c.is_encrypted() => plenty_ui::settings::Encrypted::Unchecked,
-                    _ => plenty_ui::settings::Encrypted::No,
+            Some(plenty_ui::settings::connect(
+                &plenty_ui::settings::Connect {
+                    description: None,
+                    note: None,
+                    joined,
+                    needs_rejoin: c.is_some_and(|c| c.needs_rejoin()),
+                    server: c.and_then(|c| c.server_name()),
+                    person: c.and_then(|c| c.person_name()),
+                    device: c.and_then(|c| c.device_name()),
+                    home: c.and_then(|c| c.home()),
+                    away: c.and_then(|c| c.away()),
+                    encrypted: match c {
+                        Some(c) if c.needs_rejoin() => plenty_ui::settings::Encrypted::Rejoin,
+                        Some(c) if c.is_key_checked() => plenty_ui::settings::Encrypted::Yes,
+                        Some(c) if c.is_encrypted() => plenty_ui::settings::Encrypted::Unchecked,
+                        _ => plenty_ui::settings::Encrypted::No,
+                    },
+                    last_sync: t.own.last_sync,
+                    now: phone.now(),
+                    last_problem: t.own.last_problem.clone(),
+                    sync_now: st.sync_now.clone(),
+                    waiting_for: None,
+                    every: t.own.sync_minutes,
+                    kinds: pages::kinds(&t),
+                    stays_here: pages::stays_here(),
+                    welcome_back: welcome,
                 },
-                last_sync: t.own.last_sync,
-                now: phone.now(),
-                last_problem: t.own.last_problem.clone(),
-                sync_now: st.sync_now.clone(),
-                waiting_for: None,
-                every: t.own.sync_minutes,
-                kinds: pages::kinds(&t),
-                stays_here: pages::stays_here(),
-                welcome_back: welcome,
-            }))
+            ))
         }
         ids::OTHER_SYNC | plenty_ui::settings::FOLDER => {
             let o = plenty_ui::settings::OtherSync {
@@ -983,7 +1138,11 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
                 folder: true,
                 paired: vec![],
                 running: false,
-                folder_name: t.own.sync_folder.as_deref().map(todo_logic::data::folder_name),
+                folder_name: t
+                    .own
+                    .sync_folder
+                    .as_deref()
+                    .map(todo_logic::data::folder_name),
                 lock: "none".into(),
                 folder_last: t.own.folder_last,
                 folder_problem: t.own.folder_problem.clone(),
@@ -1010,7 +1169,10 @@ fn show_settings(win: &TodoWindow, st: &Ui, phone: &dyn AppPhone) {
     let (page, ic) = {
         let s = st.t().shared.clone();
         let own = |id: &str| own_page(st, phone, id);
-        (st.nav.page(&s, &cx, &own), st.nav.header_icon(&s, &cx, &own))
+        (
+            st.nav.page(&s, &cx, &own),
+            st.nav.header_icon(&s, &cx, &own),
+        )
     };
     win.set_settings_title(page.title.clone().into());
     win.set_settings_header(
@@ -1051,7 +1213,14 @@ fn show_bin(win: &TodoWindow, st: &Ui, phone: &dyn AppPhone) {
                 format!("{} · {}", b.title, b.detail)
             }
             .into(),
-            line: plenty_ui::bin::line(b.at, now, i64::from(offset), &r.date_format(), r.use_24_hour()).into(),
+            line: plenty_ui::bin::line(
+                b.at,
+                now,
+                i64::from(offset),
+                &r.date_format(),
+                r.use_24_hour(),
+            )
+            .into(),
         })
         .collect();
     win.set_bin_items(ModelRc::new(VecModel::from(items)));
@@ -1076,7 +1245,14 @@ fn apply_look(win: &TodoWindow, st: &Ui) {
 }
 
 /// A Settings value: To Do's own, What this app sends, a Plenty Connect or Backups choice, or a shared one.
-fn set_value(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str, v: &Value, row: Option<&Row>) {
+fn set_value(
+    win: &TodoWindow,
+    st: &mut Ui,
+    phone: &dyn AppPhone,
+    key: &str,
+    v: &Value,
+    row: Option<&Row>,
+) {
     if let Some(kind) = row.and_then(Row::sends_kind) {
         let mut t = st.t();
         todo_logic::connect::set_sends(&mut t, kind, matches!(v, Value::Bool(true)));
@@ -1113,7 +1289,12 @@ fn set_value(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str, v: 
         "plenty_backup_password" => {
             if matches!(v, Value::Bool(true)) {
                 st.pass_for = "backup_password".into();
-                ask_password(win, &w("plenty_backup_password"), &w("plenty_backup_password_info"), &w("ta_ok"));
+                ask_password(
+                    win,
+                    &w("plenty_backup_password"),
+                    &w("plenty_backup_password_info"),
+                    &w("ta_ok"),
+                );
             } else {
                 let _ = phone.set_backup_password(None);
             }
@@ -1142,7 +1323,10 @@ fn set_value(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str, v: 
         if key == "reminders" && matches!(v, Value::Bool(true)) && !phone.notifications_allowed() {
             phone.ask("notifications");
         }
-        if key.starts_with("notify_") && matches!(v, Value::Bool(true)) && !phone.notifications_allowed() {
+        if key.starts_with("notify_")
+            && matches!(v, Value::Bool(true))
+            && !phone.notifications_allowed()
+        {
             phone.ask("notifications");
         }
         if key == "look" && st.t().settings.text("look") != was_look {
@@ -1166,7 +1350,8 @@ fn set_value(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, key: &str, v: 
         if key == "plenty_secure_screen" {
             phone.secure_screen(st.t().shared.hide_screens);
         }
-        if key == "plenty_widget_style" || key == "plenty_bar_color" || key == "plenty_accent_color" {
+        if key == "plenty_widget_style" || key == "plenty_bar_color" || key == "plenty_accent_color"
+        {
             phone.widgets_changed();
         }
         apply_look(win, st);
@@ -1186,10 +1371,35 @@ fn ask_password(win: &TodoWindow, title: &str, body: &str, main: &str) {
 
 fn show_pick(win: &TodoWindow, export: bool, data: bool, settings: bool) {
     use plenty_ui::words::word;
-    win.set_pick_title(word(if export { "plenty_data_choose_export" } else { "plenty_data_choose_import" }).into());
-    win.set_pick_intro(word(if export { "plenty_pick_export_intro" } else { "plenty_pick_import_intro" }).into());
-    win.set_pick_main(word(if export { "plenty_everything_export" } else { "plenty_everything_import" }).into());
-    win.set_pick_data_label(w("td_sends_lists").replace(" and their to-dos", " and to-dos").into());
+    win.set_pick_title(
+        word(if export {
+            "plenty_data_choose_export"
+        } else {
+            "plenty_data_choose_import"
+        })
+        .into(),
+    );
+    win.set_pick_intro(
+        word(if export {
+            "plenty_pick_export_intro"
+        } else {
+            "plenty_pick_import_intro"
+        })
+        .into(),
+    );
+    win.set_pick_main(
+        word(if export {
+            "plenty_everything_export"
+        } else {
+            "plenty_everything_import"
+        })
+        .into(),
+    );
+    win.set_pick_data_label(
+        w("td_sends_lists")
+            .replace(" and their to-dos", " and to-dos")
+            .into(),
+    );
     win.set_pick_settings_label(word("plenty_everything_part_settings").into());
     win.set_pick_has_data(data);
     win.set_pick_has_settings(settings);
@@ -1202,11 +1412,23 @@ fn show_pick(win: &TodoWindow, export: bool, data: bool, settings: bool) {
 }
 
 /// Brings a file in (Choose what to import, a backup, a transfer); a locked one asks for its password first.
-fn bring_in(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, bytes: Vec<u8>, data: bool, settings: bool) {
+fn bring_in(
+    win: &TodoWindow,
+    st: &mut Ui,
+    phone: &dyn AppPhone,
+    bytes: Vec<u8>,
+    data: bool,
+    settings: bool,
+) {
     if todo_logic::data::is_locked(&bytes) {
         st.locked_file = Some(bytes);
         st.pass_for = format!("unlock:{}{}", u8::from(data), u8::from(settings));
-        ask_password(win, &w("ta_password_title"), "", &w("plenty_everything_import"));
+        ask_password(
+            win,
+            &w("ta_password_title"),
+            "",
+            &w("plenty_everything_import"),
+        );
         return;
     }
     let said = {
@@ -1269,7 +1491,11 @@ pub fn back_up(
         result = into(tree, &bytes, &name, &local_stamp(phone), keep);
     }
     if let (true, Some(c)) = (to_connect, client) {
-        if let Err(e) = c.upload(&format!("/api/v1/backups?app=todo&name={name}"), &bytes, "application/json") {
+        if let Err(e) = c.upload(
+            &format!("/api/v1/backups?app=todo&name={name}"),
+            &bytes,
+            "application/json",
+        ) {
             if result.is_ok() && folder.is_none() {
                 result = Err(e.message);
             }
@@ -1283,8 +1509,19 @@ pub fn back_up(
 
 // ---------------------------------------------------------------- Plenty Connect
 
-fn show_join(win: &TodoWindow, link: &plenty_sync::link::JoinLink, person: Option<&str>, state: &plenty_ui::join::State) {
-    let v = plenty_ui::join::view(link.home.as_deref(), link.away.as_deref(), link.fingerprint.is_some(), person, state);
+fn show_join(
+    win: &TodoWindow,
+    link: &plenty_sync::link::JoinLink,
+    person: Option<&str>,
+    state: &plenty_ui::join::State,
+) {
+    let v = plenty_ui::join::view(
+        link.home.as_deref(),
+        link.away.as_deref(),
+        link.fingerprint.is_some(),
+        person,
+        state,
+    );
     win.set_j_bar(w("plenty_connect").into());
     win.set_j_title(v.title.into());
     win.set_j_house(v.house.into());
@@ -1303,7 +1540,10 @@ fn show_join(win: &TodoWindow, link: &plenty_sync::link::JoinLink, person: Optio
     win.set_j_show_name(v.show_name);
     win.set_j_button(v.button.into());
     win.set_j_enabled(v.enabled);
-    win.set_j_busy(matches!(state, plenty_ui::join::State::Joining | plenty_ui::join::State::Checking));
+    win.set_j_busy(matches!(
+        state,
+        plenty_ui::join::State::Joining | plenty_ui::join::State::Checking
+    ));
     win.set_j_status(v.status.into());
 }
 
@@ -1337,7 +1577,13 @@ fn start_join(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, text: &str) {
 }
 
 /// Joins with the link (the join screen's button, or Use Plenty Connect?'s yes), then the first sync runs.
-fn join(win: &TodoWindow, phone: &dyn AppPhone, link: plenty_sync::link::JoinLink, name: Option<String>, first_open: bool) {
+fn join(
+    win: &TodoWindow,
+    phone: &dyn AppPhone,
+    link: plenty_sync::link::JoinLink,
+    name: Option<String>,
+    first_open: bool,
+) {
     let Some(c) = phone.client() else {
         say(win, Some(w("ta_join_first")));
         return;
@@ -1428,18 +1674,36 @@ fn open_at(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, place: &str) {
         st.tabs.go("today");
         show_frame(win, st, phone);
     } else if let Some(widget) = plenty_shell::widget::setting_up(place) {
-        let lists: Vec<(String, String)> = st.t().store.lists().into_iter().map(|l| (l.name.clone(), l.name)).collect();
+        let lists: Vec<(String, String)> = st
+            .t()
+            .store
+            .lists()
+            .into_iter()
+            .map(|l| (l.name.clone(), l.name))
+            .collect();
         if lists.is_empty() {
             say(win, Some(w("td_no_lists_title")));
         } else {
             let now = lists.first().map(|(v, _)| v.clone()).unwrap_or_default();
-            choose(win, st, &format!("widget:{widget}"), &w("ta_widget_pick"), lists, &now);
+            choose(
+                win,
+                st,
+                &format!("widget:{widget}"),
+                &w("ta_widget_pick"),
+                lists,
+                &now,
+            );
         }
     }
 }
 
 /// Runs the app in `win`. `files`: the app's files folder (None on a computer); `opened_at`: where it was opened.
-pub fn run(win: &TodoWindow, files: Option<PathBuf>, phone: Rc<dyn AppPhone>, opened_at: Option<String>) {
+pub fn run(
+    win: &TodoWindow,
+    files: Option<PathBuf>,
+    phone: Rc<dyn AppPhone>,
+    opened_at: Option<String>,
+) {
     let k = kept::kept(files.as_deref(), phone.now());
     // reminders planned before first open finishes, so an update from 0.20.4 keeps reminding
     {
@@ -1512,14 +1776,17 @@ pub fn run(win: &TodoWindow, files: Option<PathBuf>, phone: Rc<dyn AppPhone>, op
     win.set_fo_third(fo.third.into());
     win.set_fo_link(fo.link.into());
     if first {
-        let here = phone.joined_here().filter(|_| !phone.client().is_some_and(|c| c.is_joined()));
+        let here = phone
+            .joined_here()
+            .filter(|_| !phone.client().is_some_and(|c| c.is_joined()));
         if let Some((pkg, status)) = here {
             let jh = plenty_ui::first_open::JoinedHere {
                 app: plenty_sync::family::app_id(&pkg).to_string(),
                 house: status.house.clone().unwrap_or_default(),
                 person: status.person.clone(),
             };
-            let uc = plenty_ui::first_open::use_connect(&jh, &w("app_home_name"), &[w("ts_sync_todo")]);
+            let uc =
+                plenty_ui::first_open::use_connect(&jh, &w("app_home_name"), &[w("ts_sync_todo")]);
             win.set_fo_title(uc.title.into());
             win.set_fo_body(uc.body.into());
             win.set_fo_tagline(uc.tagline.into());
@@ -1578,7 +1845,7 @@ fn words(win: &TodoWindow) {
     win.set_w_where_kept(w("ta_where_kept").into());
     win.set_w_ha_list(w("td_ha_list").into());
     win.set_w_ok(w("ta_ok").into());
-    win.set_w_use(w("plenty_use").into());
+    win.set_w_use(w("ta_use").into());
     win.set_lk_title(w("td_pick_look").into());
     win.set_lk_line(w("td_pick_look_line").into());
     win.set_lk_button(w("td_carry_on").into());
@@ -1622,7 +1889,9 @@ fn wire(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
         let phone2 = phone.clone();
         kept::on_hooked(Box::new(move || {
             let Some(win) = w2.upgrade() else { return };
-            let Ok(mut s) = st2.try_borrow_mut() else { return };
+            let Ok(mut s) = st2.try_borrow_mut() else {
+                return;
+            };
             if s.sync_now == SyncNow::Syncing {
                 let problem = s.t().own.last_problem.clone();
                 s.sync_now = match problem {
@@ -1703,7 +1972,11 @@ fn wire_frame(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
         let mut items = vec![(w("td_share_todo"), false, false)];
         if can {
             items.insert(0, (w("td_move"), false, false));
-            if s.open_list.as_deref().is_some_and(|l| Smart::of(l).is_none()) && !item.done {
+            if s.open_list
+                .as_deref()
+                .is_some_and(|l| Smart::of(l).is_none())
+                && !item.done
+            {
                 items.push((w("td_move_earlier"), false, false));
                 items.push((w("td_move_later"), false, false));
             }
@@ -1769,7 +2042,11 @@ fn wire_lists(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
     on!(win, st, phone, on_sort_tapped, || {
         let s = st.borrow();
         let sort = ListSort::parse(&s.t().settings.text("list_sort"));
-        let items: Vec<(String, bool, bool)> = sort.menu().into_iter().map(|(w, on, _)| (w, on, false)).collect();
+        let items: Vec<(String, bool, bool)> = sort
+            .menu()
+            .into_iter()
+            .map(|(w, on, _)| (w, on, false))
+            .collect();
         menu(&win, &items, 1);
     });
     on!(win, st, phone, on_more_tapped, || {
@@ -1778,7 +2055,15 @@ fn wire_lists(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
         menu(
             &win,
             &[
-                (w(if grid { "ta_show_one_column" } else { "ta_show_grid" }), false, false),
+                (
+                    w(if grid {
+                        "ta_show_one_column"
+                    } else {
+                        "ta_show_grid"
+                    }),
+                    false,
+                    false,
+                ),
                 (w("ta_arrange"), false, false),
             ],
             2,
@@ -1786,14 +2071,19 @@ fn wire_lists(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
     });
     on!(win, st, phone, on_card_opened, |i| {
         let mut s = st.borrow_mut();
-        let name = usize::try_from(i).ok().and_then(|i| s.shown.get(i).cloned());
+        let name = usize::try_from(i)
+            .ok()
+            .and_then(|i| s.shown.get(i).cloned());
         if let Some(n) = name {
             open_list(&win, &mut s, phone.as_ref(), &n);
         }
     });
     on!(win, st, phone, on_card_held, |i| {
         let mut s = st.borrow_mut();
-        if let Some(n) = usize::try_from(i).ok().and_then(|i| s.shown.get(i).cloned()) {
+        if let Some(n) = usize::try_from(i)
+            .ok()
+            .and_then(|i| s.shown.get(i).cloned())
+        {
             s.selection.add(&n);
             win.set_announce(SharedString::new());
         }
@@ -1801,14 +2091,20 @@ fn wire_lists(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
     });
     on!(win, st, phone, on_card_toggled, |i| {
         let mut s = st.borrow_mut();
-        if let Some(n) = usize::try_from(i).ok().and_then(|i| s.shown.get(i).cloned()) {
+        if let Some(n) = usize::try_from(i)
+            .ok()
+            .and_then(|i| s.shown.get(i).cloned())
+        {
             s.selection.toggle(&n);
         }
         show_lists(&win, &mut s, phone.as_ref());
     });
     on!(win, st, phone, on_card_pin, |i| {
         let mut s = st.borrow_mut();
-        if let Some(n) = usize::try_from(i).ok().and_then(|i| s.shown.get(i).cloned()) {
+        if let Some(n) = usize::try_from(i)
+            .ok()
+            .and_then(|i| s.shown.get(i).cloned())
+        {
             let mut t = s.t();
             act::pin(phone.as_ref(), &mut t, &[n]);
         }
@@ -1816,7 +2112,10 @@ fn wire_lists(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
     });
     on!(win, st, phone, on_card_moved, |a, b| {
         let mut s = st.borrow_mut();
-        let (a, b) = (usize::try_from(a).unwrap_or(0), usize::try_from(b).unwrap_or(0));
+        let (a, b) = (
+            usize::try_from(a).unwrap_or(0),
+            usize::try_from(b).unwrap_or(0),
+        );
         let groups: Vec<i32> = {
             let t = s.t();
             s.shown
@@ -1854,7 +2153,16 @@ fn wire_lists(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
     });
     on!(win, st, phone, on_drag_refused, || {
         let mut s = st.borrow_mut();
-        confirm(&win, &mut s, "switch_custom", &w("td_switch_to_custom"), "", &w("td_switch_yes"), &w("cancel"), false);
+        confirm(
+            &win,
+            &mut s,
+            "switch_custom",
+            &w("td_switch_to_custom"),
+            "",
+            &w("td_switch_yes"),
+            &w("cancel"),
+            false,
+        );
     });
     on!(win, st, phone, on_select_close, || {
         let mut s = st.borrow_mut();
@@ -1884,7 +2192,10 @@ fn wire_lists(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
     });
     on!(win, st, phone, on_select_colour, || {
         let mut s = st.borrow_mut();
-        let options: Vec<(String, String)> = colour_values().into_iter().map(|(v, n)| (v.to_string(), n)).collect();
+        let options: Vec<(String, String)> = colour_values()
+            .into_iter()
+            .map(|(v, n)| (v.to_string(), n))
+            .collect();
         choose(&win, &mut s, "colour", &w("td_colour"), options, "0");
     });
     on!(win, st, phone, on_select_more, || {
@@ -1917,12 +2228,20 @@ fn wire_list(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
     });
     on!(win, st, phone, on_list_more, || {
         let s = st.borrow();
-        let Some(name) = s.open_list.clone() else { return };
+        let Some(name) = s.open_list.clone() else {
+            return;
+        };
         let t = s.t();
         let list = t.store.list(&name);
         let m = views::list_menu(list.as_ref(), Smart::of(&name).is_some(), &act::me(&t));
-        let mut items = vec![(w("ta_send_once"), false, false), (w("td_share"), false, false)];
-        if m.change_list && todo::access::can_share(list.as_ref(), &act::me(&t)) && list.as_ref().is_some_and(|l| l.ha_list.is_none()) {
+        let mut items = vec![
+            (w("ta_send_once"), false, false),
+            (w("td_share"), false, false),
+        ];
+        if m.change_list
+            && todo::access::can_share(list.as_ref(), &act::me(&t))
+            && list.as_ref().is_some_and(|l| l.ha_list.is_none())
+        {
             items.push((w("ta_share"), false, false));
         }
         if let Some(a) = m.archive {
@@ -1939,7 +2258,9 @@ fn wire_list(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
     });
     on!(win, st, phone, on_added, |text| {
         let mut s = st.borrow_mut();
-        let Some(list) = s.open_list.clone() else { return };
+        let Some(list) = s.open_list.clone() else {
+            return;
+        };
         if text.trim().is_empty() {
             open_form(&win, &mut s, phone.as_ref(), None, Some(list), false);
             return;
@@ -1962,10 +2283,10 @@ fn wire_form(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
     on!(win, st, phone, on_form_back, || {
         let mut s = st.borrow_mut();
         form_from_screen(&win, &mut s);
-        let asks = s
-            .form
-            .as_ref()
-            .is_some_and(|f| f.form.asks_on_leaving(f.item.as_ref(), &f.start, &tz(phone.as_ref())));
+        let asks = s.form.as_ref().is_some_and(|f| {
+            f.form
+                .asks_on_leaving(f.item.as_ref(), &f.start, &tz(phone.as_ref()))
+        });
         if asks {
             win.set_fm_asking(true);
         } else {
@@ -2000,8 +2321,15 @@ fn wire_form(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
         match chips.get(usize::try_from(i).unwrap_or(0)) {
             Some(todo::due::WhenChip::NoDate) => f.form.clear_day(),
             Some(todo::due::WhenChip::PickADate(_)) => {
-                let d = f.form.day.unwrap_or_else(|| todo::due::date_of(phone.now(), &zone));
-                s.pdate = plenty_ui::pick::Date::new(i32::from(d.year()), d.month() as u32, d.day() as u32);
+                let d = f
+                    .form
+                    .day
+                    .unwrap_or_else(|| todo::due::date_of(phone.now(), &zone));
+                s.pdate = plenty_ui::pick::Date::new(
+                    i32::from(d.year()),
+                    d.month() as u32,
+                    d.day() as u32,
+                );
                 show_date(&win, &s);
                 win.set_dp_title(w("td_pick_date").into());
                 win.set_dialog(21);
@@ -2031,7 +2359,11 @@ fn wire_form(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
             }
             "repeat" => {
                 let mut options = vec![(String::new(), w("td_repeat_none"))];
-                options.extend(todo::repeat::Repeat::ALL.iter().map(|r| (r.key().to_string(), r.words())));
+                options.extend(
+                    todo::repeat::Repeat::ALL
+                        .iter()
+                        .map(|r| (r.key().to_string(), r.words())),
+                );
                 let now = form.repeat.clone().unwrap_or_default();
                 choose(&win, &mut s, "repeat", &w("td_repeat"), options, &now);
             }
@@ -2041,7 +2373,8 @@ fn wire_form(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
                     .into_iter()
                     .map(|(v, n)| (v.to_string(), n))
                     .collect();
-                let now = todo::remind::chosen(form.remind, form.remind_before, has_time).to_string();
+                let now =
+                    todo::remind::chosen(form.remind, form.remind_before, has_time).to_string();
                 choose(&win, &mut s, "remind", &w("ts_remind"), options, &now);
             }
             "list" => {
@@ -2083,7 +2416,9 @@ fn menu_picked(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, which: i32, 
             let sort = ListSort::parse(&st.t().settings.text("list_sort"));
             if let Some((_, _, next)) = sort.menu().get(i) {
                 let mut t = st.t();
-                let _ = t.settings.set("list_sort", &serde_json::Value::String(next.key().into()));
+                let _ = t
+                    .settings
+                    .set("list_sort", &serde_json::Value::String(next.key().into()));
                 t.save_app();
             }
             show_lists(win, st, phone);
@@ -2117,7 +2452,11 @@ fn menu_picked(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, which: i32, 
                 if let Some(((said, ids), first)) = r {
                     st.selection.clear();
                     st.undo = ids;
-                    let said = if first { format!("{said}. {}", w("ta_bin_once")) } else { said };
+                    let said = if first {
+                        format!("{said}. {}", w("ta_bin_once"))
+                    } else {
+                        said
+                    };
                     win.set_message(said.into());
                     win.set_can_undo(!st.undo.is_empty());
                 }
@@ -2126,27 +2465,62 @@ fn menu_picked(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, which: i32, 
         }
         4 => list_menu_picked(win, st, phone, i),
         5 => {
-            let Some(id) = st.form.as_ref().and_then(|f| f.item.as_ref()).map(|i| i.id.clone()) else { return };
-            todo_menu(win, st, phone, &id, [0, 1, 4].get(i).copied().unwrap_or(9), true);
+            let Some(id) = st
+                .form
+                .as_ref()
+                .and_then(|f| f.item.as_ref())
+                .map(|i| i.id.clone())
+            else {
+                return;
+            };
+            todo_menu(
+                win,
+                st,
+                phone,
+                &id,
+                [0, 1, 4].get(i).copied().unwrap_or(9),
+                true,
+            );
         }
         6 => {
             let Some(id) = st.held.clone() else { return };
-            let can = st.t().store.item(&id).is_some_and(|it| act::can_change_list(&st.t(), &it.list));
-            let in_list = st.open_list.as_deref().is_some_and(|l| Smart::of(l).is_none())
+            let can = st
+                .t()
+                .store
+                .item(&id)
+                .is_some_and(|it| act::can_change_list(&st.t(), &it.list));
+            let in_list = st
+                .open_list
+                .as_deref()
+                .is_some_and(|l| Smart::of(l).is_none())
                 && st.t().store.item(&id).is_some_and(|it| !it.done);
             let order: Vec<usize> = match (can, in_list) {
                 (false, _) => vec![1],
                 (true, false) => vec![0, 1, 4],
                 (true, true) => vec![0, 1, 2, 3, 4],
             };
-            todo_menu(win, st, phone, &id, order.get(i).copied().unwrap_or(9), false);
+            todo_menu(
+                win,
+                st,
+                phone,
+                &id,
+                order.get(i).copied().unwrap_or(9),
+                false,
+            );
         }
         _ => {}
     }
 }
 
 /// A to-do's menu: 0 Move to list, 1 Share this to-do, 2 Move earlier, 3 Move later, 4 Delete.
-fn todo_menu(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str, what: usize, in_form: bool) {
+fn todo_menu(
+    win: &TodoWindow,
+    st: &mut Ui,
+    phone: &dyn AppPhone,
+    id: &str,
+    what: usize,
+    in_form: bool,
+) {
     match what {
         0 => {
             let (lists, now) = {
@@ -2161,7 +2535,14 @@ fn todo_menu(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str, what
                 )
             };
             st.held = Some(id.to_string());
-            choose(win, st, if in_form { "form_list" } else { "move" }, &w("td_move"), lists, &now);
+            choose(
+                win,
+                st,
+                if in_form { "form_list" } else { "move" },
+                &w("td_move"),
+                lists,
+                &now,
+            );
         }
         1 => {
             let text = {
@@ -2175,7 +2556,9 @@ fn todo_menu(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str, what
             }
         }
         2 | 3 => {
-            let Some(list) = st.open_list.clone() else { return };
+            let Some(list) = st.open_list.clone() else {
+                return;
+            };
             let mut ids: Vec<String> = st
                 .t()
                 .store
@@ -2185,7 +2568,11 @@ fn todo_menu(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str, what
                 .map(|i| i.id)
                 .collect();
             if let Some(at) = ids.iter().position(|x| x == id) {
-                let to = if what == 2 { at.saturating_sub(1) } else { (at + 1).min(ids.len().saturating_sub(1)) };
+                let to = if what == 2 {
+                    at.saturating_sub(1)
+                } else {
+                    (at + 1).min(ids.len().saturating_sub(1))
+                };
                 plenty_ui::arrange::move_item(&mut ids, at, to);
                 let mut t = st.t();
                 act::order_items(phone, &mut t, &ids);
@@ -2198,7 +2585,7 @@ fn todo_menu(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str, what
                 act::delete_item(phone, &mut t, id)
             };
             st.undo = bin.into_iter().collect();
-            win.set_message(w("plenty_bin_moved").into());
+            win.set_message(w("ta_bin_moved").into());
             win.set_can_undo(!st.undo.is_empty());
             if in_form {
                 close_form(win, st, phone);
@@ -2211,13 +2598,17 @@ fn todo_menu(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str, what
 }
 
 fn list_menu_picked(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, i: usize) {
-    let Some(name) = st.open_list.clone() else { return };
+    let Some(name) = st.open_list.clone() else {
+        return;
+    };
     let (list, m, share) = {
         let t = st.t();
         let list = t.store.list(&name);
         let me = act::me(&t);
         let m = views::list_menu(list.as_ref(), Smart::of(&name).is_some(), &me);
-        let share = m.change_list && todo::access::can_share(list.as_ref(), &me) && list.as_ref().is_some_and(|l| l.ha_list.is_none());
+        let share = m.change_list
+            && todo::access::can_share(list.as_ref(), &me)
+            && list.as_ref().is_some_and(|l| l.ha_list.is_none());
         (list, m, share)
     };
     let mut items: Vec<&str> = vec!["send_once", "share_text"];
@@ -2233,7 +2624,11 @@ fn list_menu_picked(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, i: usiz
     if m.delete {
         items.push("delete");
     }
-    let title = list.as_ref().map(|l| l.name.clone()).or_else(|| Smart::of(&name).map(Smart::title)).unwrap_or_default();
+    let title = list
+        .as_ref()
+        .map(|l| l.name.clone())
+        .or_else(|| Smart::of(&name).map(Smart::title))
+        .unwrap_or_default();
     let text = {
         let t = st.t();
         let zone = tz(phone);
@@ -2267,7 +2662,7 @@ fn list_menu_picked(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, i: usiz
             };
             st.undo = bin.into_iter().collect();
             if !st.undo.is_empty() {
-                win.set_message(w("plenty_bin_moved").into());
+                win.set_message(w("ta_bin_moved").into());
                 win.set_can_undo(true);
             }
             show_list(win, st, phone);
@@ -2295,7 +2690,8 @@ fn send_once(win: &TodoWindow, phone: &dyn AppPhone, title: &str, text: &str) {
     let t2 = title.to_string();
     let plan = plenty_ui::send_once::plan(title, text, move || {
         let (host, package) = nearby?;
-        let (offer, sender) = plenty_backup::lan::send(&host, &package, &t2, body.into_bytes()).ok()?;
+        let (offer, sender) =
+            plenty_backup::lan::send(&host, &package, &t2, body.into_bytes()).ok()?;
         std::thread::spawn(move || {
             let _ = sender.join();
         });
@@ -2330,7 +2726,13 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
         let which = win.get_menu_was();
         win.set_menu(0);
         let mut s = st.borrow_mut();
-        menu_picked(&win, &mut s, phone.as_ref(), which, usize::try_from(i).unwrap_or(99));
+        menu_picked(
+            &win,
+            &mut s,
+            phone.as_ref(),
+            which,
+            usize::try_from(i).unwrap_or(99),
+        );
     });
     on!(win, st, phone, on_chose, |i| {
         let mut s = st.borrow_mut();
@@ -2434,8 +2836,18 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
         let mut s = st.borrow_mut();
         ld_from_screen(&win, &mut s);
         let mut options = vec![(String::new(), w("td_ha_none"))];
-        options.extend(s.t().own.hello.ha_lists.iter().map(|(e, n)| (e.clone(), n.clone())));
-        let now = s.ld.as_ref().and_then(|l| l.form.ha_list.clone()).unwrap_or_default();
+        options.extend(
+            s.t()
+                .own
+                .hello
+                .ha_lists
+                .iter()
+                .map(|(e, n)| (e.clone(), n.clone())),
+        );
+        let now =
+            s.ld.as_ref()
+                .and_then(|l| l.form.ha_list.clone())
+                .unwrap_or_default();
         choose(&win, &mut s, "ld_ha", &w("td_ha_list"), options, &now);
     });
     on!(win, st, phone, on_sh_place, |i| {
@@ -2460,7 +2872,11 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
             let (share, place) = sheet.result();
             if let Some(ld) = s.ld.as_mut() {
                 ld.form.local = place == plenty_ui::share::Place::Device;
-                ld.form.share = if place == plenty_ui::share::Place::Family { share } else { todo::record::PRIVATE.into() };
+                ld.form.share = if place == plenty_ui::share::Place::Family {
+                    share
+                } else {
+                    todo::record::PRIVATE.into()
+                };
             }
         }
         show_ld(&win, &s);
@@ -2468,10 +2884,18 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
     });
     on!(win, st, phone, on_so_another_way, || {
         let s = st.borrow();
-        let Some(name) = s.open_list.clone() else { return };
+        let Some(name) = s.open_list.clone() else {
+            return;
+        };
         let t = s.t();
         let items = t.store.items(Some(&name));
-        let text = todo::text::as_text(&name, &items, phone.now(), &tz(phone.as_ref()), s.style(phone.as_ref()));
+        let text = todo::text::as_text(
+            &name,
+            &items,
+            phone.now(),
+            &tz(phone.as_ref()),
+            s.style(phone.as_ref()),
+        );
         drop(t);
         win.set_dialog(0);
         phone.share_text(&name, &text);
@@ -2485,7 +2909,14 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
                 let f = todo_logic::data::format_of(usize::try_from(format).unwrap_or(0));
                 let out = {
                     let t = s.t();
-                    todo_logic::data::export(&t, f, data, settings, local_now(phone.as_ref()), phone.now())
+                    todo_logic::data::export(
+                        &t,
+                        f,
+                        data,
+                        settings,
+                        local_now(phone.as_ref()),
+                        phone.now(),
+                    )
                 };
                 if let Some((name, mime, bytes)) = out {
                     let w3 = win.as_weak();
@@ -2512,7 +2943,7 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
         let what = s.pass_for.clone();
         if what == "backup_password" {
             if text.trim().is_empty() {
-                win.set_pw_problem(w("plenty_password_empty").into());
+                win.set_pw_problem(w("ta_password_empty").into());
                 return;
             }
             win.set_dialog(0);
@@ -2520,7 +2951,9 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
             say(&win, Some(r.map(|_| w("ta_saved")).unwrap_or_else(|e| e)));
             show_settings(&win, &s, phone.as_ref());
         } else if let Some(flags) = what.strip_prefix("unlock:") {
-            let Some(bytes) = s.locked_file.clone() else { return };
+            let Some(bytes) = s.locked_file.clone() else {
+                return;
+            };
             match plenty_crypto::locked::unlock(&bytes, &text) {
                 Ok(plain) => {
                     win.set_dialog(0);
@@ -2532,7 +2965,13 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
             }
         } else if let Some(kind) = what.strip_prefix("copy:") {
             win.set_dialog(0);
-            take_copy(&win, &s, phone.as_ref(), kind, Some(text.to_string()).filter(|p| !p.is_empty()));
+            take_copy(
+                &win,
+                &s,
+                phone.as_ref(),
+                kind,
+                Some(text.to_string()).filter(|p| !p.is_empty()),
+            );
         }
     });
     on!(win, st, phone, on_pw_cancelled, || {
@@ -2548,12 +2987,27 @@ fn wire_dialogs(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
 }
 
 /// Transfer between devices' copy: to a file, or through the share sheet; locked when a password was given.
-fn take_copy(win: &TodoWindow, st: &Ui, phone: &dyn AppPhone, kind: &str, password: Option<String>) {
+fn take_copy(
+    win: &TodoWindow,
+    st: &Ui,
+    phone: &dyn AppPhone,
+    kind: &str,
+    password: Option<String>,
+) {
     let out = {
         let t = st.t();
-        todo_logic::data::export(&t, todo::data::Format::Plenty, true, true, local_now(phone), phone.now())
+        todo_logic::data::export(
+            &t,
+            todo::data::Format::Plenty,
+            true,
+            true,
+            local_now(phone),
+            phone.now(),
+        )
     };
-    let Some((mut name, mime, plain)) = out else { return };
+    let Some((mut name, mime, plain)) = out else {
+        return;
+    };
     let bytes = match password {
         Some(p) => match plenty_crypto::locked::lock(&p, &plain, plenty_crypto::locked::ROUNDS) {
             Ok(b) => {
@@ -2646,7 +3100,10 @@ fn chose_own(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str, v:
         }
         "ha_open" => open_list(win, st, phone, v),
         _ => {
-            if let Some(widget) = what.strip_prefix("widget:").and_then(|x| x.parse::<i32>().ok()) {
+            if let Some(widget) = what
+                .strip_prefix("widget:")
+                .and_then(|x| x.parse::<i32>().ok())
+            {
                 let mut t = st.t();
                 todo_logic::widgets::set_list(&mut t, widget, v);
                 drop(t);
@@ -2661,13 +3118,17 @@ fn confirmed(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str) {
     match what {
         "switch_custom" => {
             let mut t = st.t();
-            let _ = t.settings.set("list_sort", &serde_json::Value::String("custom".into()));
+            let _ = t
+                .settings
+                .set("list_sort", &serde_json::Value::String("custom".into()));
             t.save_app();
             drop(t);
             show_lists(win, st, phone);
         }
         "delete_list" => {
-            let Some(name) = st.open_list.clone() else { return };
+            let Some(name) = st.open_list.clone() else {
+                return;
+            };
             let r = {
                 let mut t = st.t();
                 act::delete_lists(phone, &mut t, std::slice::from_ref(&name))
@@ -2732,14 +3193,20 @@ fn do_action(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, d: plenty_ui::
         Do::Open(url) => phone.open_link(&url),
         Do::Copy(text) => {
             phone.copy(&text);
-            say(win, Some(fill("plenty_copied", &[&text])));
+            say(win, Some(fill("ta_copied", &[&text])));
         }
         Do::System(s) => phone.open_system(match s {
             System::Accessibility => "accessibility",
             System::Notifications => "notifications",
             System::AppDetails => "app",
         }),
-        Do::Confirm { title, body, button, danger, then } => {
+        Do::Confirm {
+            title,
+            body,
+            button,
+            danger,
+            then,
+        } => {
             confirm(win, st, &then, &title, &body, &button, &w("cancel"), danger);
         }
         Do::ResetSettings => {
@@ -2758,7 +3225,13 @@ fn do_action(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, d: plenty_ui::
     }
 }
 
-fn settings_action(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str, row: Option<&Row>) {
+fn settings_action(
+    win: &TodoWindow,
+    st: &mut Ui,
+    phone: &dyn AppPhone,
+    id: &str,
+    row: Option<&Row>,
+) {
     match id {
         "scan" | "move_scan" | "connect_scan" => {
             let w3 = win.as_weak();
@@ -2767,12 +3240,15 @@ fn settings_action(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
                 phone.ask("camera");
             }
             phone.scan_code(
-                &w("plenty_scan_prompt"),
+                &w("ta_scan_prompt"),
                 Box::new(move |code| {
                     let Some(code) = code else { return };
                     let _ = slint::invoke_from_event_loop(move || {
                         if let Some(win) = w3.upgrade() {
-                            win.invoke_file_in(format!("{}{code}", if scan_move { "move:" } else { "join:" }).into());
+                            win.invoke_file_in(
+                                format!("{}{code}", if scan_move { "move:" } else { "join:" })
+                                    .into(),
+                            );
                         }
                     });
                 }),
@@ -2798,8 +3274,26 @@ fn settings_action(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
             st.sync_now = SyncNow::Syncing;
             phone.run_job(act::SYNC_JOB, true);
         }
-        "leave" => confirm(win, st, "leave", &w("plenty_connect_leave"), &w("plenty_connect_leave_info"), &w("plenty_connect_leave"), &w("cancel"), true),
-        "leave_all" => confirm(win, st, "leave_all", &w("plenty_connect_leave_all"), &w("plenty_connect_leave_all_info"), &w("plenty_connect_leave_all"), &w("cancel"), true),
+        "leave" => confirm(
+            win,
+            st,
+            "leave",
+            &w("plenty_connect_leave"),
+            &w("ta_leave_info"),
+            &w("plenty_connect_leave"),
+            &w("cancel"),
+            true,
+        ),
+        "leave_all" => confirm(
+            win,
+            st,
+            "leave_all",
+            &w("plenty_connect_leave_all"),
+            &w("plenty_connect_leave_all_info"),
+            &w("plenty_connect_leave_all"),
+            &w("cancel"),
+            true,
+        ),
         "choose_folder" => {
             let k = st.k.clone();
             let w3 = win.as_weak();
@@ -2848,7 +3342,12 @@ fn settings_action(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
         }
         "move_save" | "move_share" => {
             st.pass_for = format!("copy:{id}");
-            ask_password(win, &w("plenty_protect_title"), &w("plenty_protect_body"), &w("ta_ok"));
+            ask_password(
+                win,
+                &w("plenty_protect_title"),
+                &w("plenty_protect_body"),
+                &w("ta_ok"),
+            );
             win.set_pw_cancel(w("plenty_protect_skip").into());
         }
         "move_nearby" => {
@@ -2858,13 +3357,22 @@ fn settings_action(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
             };
             let out = {
                 let t = st.t();
-                todo_logic::data::export(&t, todo::data::Format::Plenty, true, true, local_now(phone), phone.now())
+                todo_logic::data::export(
+                    &t,
+                    todo::data::Format::Plenty,
+                    true,
+                    true,
+                    local_now(phone),
+                    phone.now(),
+                )
             };
             let Some((_, _, bytes)) = out else { return };
             match plenty_backup::lan::send(&host, &package, &w("app_name"), bytes) {
                 Ok((offer, sender)) => {
                     if let Some((wd, ht, px)) = plenty_ui::qr::rgba(&offer.link(), 6) {
-                        let buf = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(&px, wd, ht);
+                        let buf = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(
+                            &px, wd, ht,
+                        );
                         win.set_qr(slint::Image::from_rgba8(buf));
                     }
                     win.set_qr_title(w("plenty_move_nearby").into());
@@ -2891,7 +3399,16 @@ fn settings_action(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
         }
         "whats_stored" => {
             let body = todo_logic::data::whats_stored(&st.t());
-            confirm(win, st, "", &w("plenty_whats_stored"), &body, &w("ta_ok"), "", false);
+            confirm(
+                win,
+                st,
+                "",
+                &w("plenty_whats_stored"),
+                &body,
+                &w("ta_ok"),
+                "",
+                false,
+            );
         }
         "backup_folder" => {
             let k = st.k.clone();
@@ -2914,8 +3431,16 @@ fn settings_action(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
             }));
         }
         "backup_now" => {
-            let r = back_up(phone, phone.client(), &|t, b, n, l, keep| phone.backup_into(t, b, n, l, keep), &st.k);
-            say(win, Some(r.map(|_| w("ta_backup_made")).unwrap_or_else(|e| e)));
+            let r = back_up(
+                phone,
+                phone.client(),
+                &|t, b, n, l, keep| phone.backup_into(t, b, n, l, keep),
+                &st.k,
+            );
+            say(
+                win,
+                Some(r.map(|_| w("ta_backup_made")).unwrap_or_else(|e| e)),
+            );
         }
         "td_day_reminder" => {
             let m = st.t().settings.day_reminder_at();
@@ -2955,7 +3480,11 @@ fn settings_action(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str
         "android_permissions" => phone.open_system("app"),
         "app_lock" => {
             let lock = st.t().lock.clone();
-            let purpose = if lock.on { plenty_ui::lock::Purpose::TurnOff } else { plenty_ui::lock::Purpose::TurnOn };
+            let purpose = if lock.on {
+                plenty_ui::lock::Purpose::TurnOff
+            } else {
+                plenty_ui::lock::Purpose::TurnOn
+            };
             open_lock(win, purpose, &lock);
         }
         "bin" => {
@@ -2996,7 +3525,13 @@ fn wire_settings(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
         let row = {
             let sh = s.t().shared.clone();
             let s2 = &*s;
-            s2.nav.row(&sh, &cx, &|id| own_page(s2, phone.as_ref(), id), sec as usize, r as usize)
+            s2.nav.row(
+                &sh,
+                &cx,
+                &|id| own_page(s2, phone.as_ref(), id),
+                sec as usize,
+                r as usize,
+            )
         };
         if let Some(row) = row {
             if let Tapped::Set(k, v) = s.nav.tap(&row) {
@@ -3011,27 +3546,49 @@ fn wire_settings(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
         let row = {
             let sh = s.t().shared.clone();
             let s2 = &*s;
-            s2.nav.row(&sh, &cx, &|id| own_page(s2, phone.as_ref(), id), sec as usize, r as usize)
+            s2.nav.row(
+                &sh,
+                &cx,
+                &|id| own_page(s2, phone.as_ref(), id),
+                sec as usize,
+                r as usize,
+            )
         };
         let Some(row) = row else { return };
         match s.nav.tap(&row) {
             Tapped::Opened => {
                 let privacy = s.nav.stack.last().map(String::as_str) == Some(ids::PRIVACY);
-                if privacy && s.t().shared.ask_about_screenshots() && !phone.can_notice_screenshots() {
+                if privacy
+                    && s.t().shared.ask_about_screenshots()
+                    && !phone.can_notice_screenshots()
+                {
                     s.ss_back = 1;
                     win.set_screen(9);
                 }
             }
-            Tapped::Choose { title, options, chosen } => {
+            Tapped::Choose {
+                title,
+                options,
+                chosen,
+            } => {
                 win.set_choice_title(title.into());
                 win.set_choice_index(chosen as i32);
                 win.set_choice_options(strings(options));
                 win.set_dialog(1);
             }
             Tapped::Set(k, v) => set_value(&win, &mut s, phone.as_ref(), &k, &v, Some(&row)),
-            Tapped::Action(id) => settings_action(&win, &mut s, phone.as_ref(), &id, Some(row.base())),
+            Tapped::Action(id) => {
+                settings_action(&win, &mut s, phone.as_ref(), &id, Some(row.base()))
+            }
             Tapped::Colour => {
-                if let Row::Colour { title, key, palette, chosen, .. } = row.base().clone() {
+                if let Row::Colour {
+                    title,
+                    key,
+                    palette,
+                    chosen,
+                    ..
+                } = row.base().clone()
+                {
                     open_colour(&win, &title, key, &palette, chosen);
                 }
             }
@@ -3048,7 +3605,14 @@ fn wire_settings(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
         wire_colour(win, move |key, c| {
             if let Some(win) = w2.upgrade() {
                 let mut s = st2.borrow_mut();
-                set_value(&win, &mut s, phone2.as_ref(), key, &Value::Int(i64::from(c)), None);
+                set_value(
+                    &win,
+                    &mut s,
+                    phone2.as_ref(),
+                    key,
+                    &Value::Int(i64::from(c)),
+                    None,
+                );
                 show_settings(&win, &s, phone2.as_ref());
             }
         });
@@ -3056,7 +3620,11 @@ fn wire_settings(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
     // the bin
     on!(win, st, phone, on_bin_restored, |i| {
         let s = st.borrow();
-        let id = s.t().bin.get(usize::try_from(i).unwrap_or(usize::MAX)).map(|b| b.id.clone());
+        let id = s
+            .t()
+            .bin
+            .get(usize::try_from(i).unwrap_or(usize::MAX))
+            .map(|b| b.id.clone());
         if let Some(id) = id {
             let mut t = s.t();
             act::undo(phone.as_ref(), &mut t, &[id]);
@@ -3065,7 +3633,16 @@ fn wire_settings(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
     });
     on!(win, st, phone, on_bin_emptied, || {
         let mut s = st.borrow_mut();
-        confirm(&win, &mut s, "empty_bin", &w("plenty_bin_empty"), &w("plenty_bin_empty_sure"), &w("plenty_bin_empty"), &w("cancel"), true);
+        confirm(
+            &win,
+            &mut s,
+            "empty_bin",
+            &w("plenty_bin_empty"),
+            &w("plenty_bin_empty_sure"),
+            &w("plenty_bin_empty"),
+            &w("cancel"),
+            true,
+        );
     });
     on!(win, st, phone, on_bin_use_toggled, |on| {
         let mut s = st.borrow_mut();
@@ -3077,7 +3654,9 @@ fn wire_settings(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
             show_bin(&win, &s, phone.as_ref());
         } else {
             let (title, body, button, cancel) = plenty_ui::bin::turn_off();
-            confirm(&win, &mut s, "bin_off", &title, &body, &button, &cancel, true);
+            confirm(
+                &win, &mut s, "bin_off", &title, &body, &button, &cancel, true,
+            );
             win.set_bin_use(true);
         }
     });
@@ -3090,7 +3669,12 @@ fn wire_settings(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
                 .collect(),
         )
         .to_string();
-        phone.save_file("plenty-to-do-bin.json", "application/json", text.into_bytes(), Box::new(|_| {}));
+        phone.save_file(
+            "plenty-to-do-bin.json",
+            "application/json",
+            text.into_bytes(),
+            Box::new(|_| {}),
+        );
     });
     // a file or a code handed back from a picker
     on!(win, st, phone, on_file_in, |tag| {
@@ -3123,7 +3707,9 @@ fn wire_settings(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
             });
             return;
         }
-        let Some(bytes) = FILE_IN.with(|f| f.borrow_mut().take()) else { return };
+        let Some(bytes) = FILE_IN.with(|f| f.borrow_mut().take()) else {
+            return;
+        };
         match tag.as_str() {
             "import:" => {
                 let (data, settings) = todo_logic::data::holds(&bytes);
@@ -3173,13 +3759,15 @@ fn wire_start(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
     });
     on!(win, st, phone, on_uc_yes, || {
         let s = st.borrow();
-        let Some((pkg, _)) = s.welcome.clone() else { return };
+        let Some((pkg, _)) = s.welcome.clone() else {
+            return;
+        };
         match phone.code_from(&pkg) {
             Ok(link) => {
                 drop(s);
                 st.borrow_mut().join_link = Some(link.clone());
                 join(&win, phone.as_ref(), link, None, true);
-                win.set_j_status(w("plenty_connect_joining").into());
+                win.set_j_status(w("ta_joining").into());
             }
             Err(e) => {
                 say(&win, Some(e));
@@ -3202,7 +3790,11 @@ fn wire_start(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
         let mut s = st.borrow_mut();
         {
             let mut t = s.t();
-            let look = if win.get_lk_chosen() == 1 { Look::Planner } else { Look::Sticky };
+            let look = if win.get_lk_chosen() == 1 {
+                Look::Planner
+            } else {
+                Look::Sticky
+            };
             act::pick_look(&mut t, look);
             let _ = t.settings.set("welcomed", &serde_json::Value::Bool(true));
             t.save_app();
@@ -3226,7 +3818,9 @@ fn wire_start(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
     });
     on!(win, st, phone, on_join_pressed, || {
         let mut s = st.borrow_mut();
-        let Some(link) = s.join_link.clone() else { return };
+        let Some(link) = s.join_link.clone() else {
+            return;
+        };
         if win.get_j_button() == plenty_ui::words::word("plenty_got_it") {
             let welcomed = s.t().welcomed();
             if welcomed {
@@ -3240,7 +3834,11 @@ fn wire_start(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
             return;
         }
         let name = win.get_j_name().trim().to_string();
-        let given = if win.get_j_locked() || name.is_empty() { None } else { Some(name) };
+        let given = if win.get_j_locked() || name.is_empty() {
+            None
+        } else {
+            Some(name)
+        };
         show_join(&win, &link, None, &plenty_ui::join::State::Joining);
         join(&win, phone.as_ref(), link, given, false);
     });
@@ -3282,7 +3880,9 @@ fn wire_start(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
             *l.borrow_mut() = Some(Box::new(move |back| {
                 let Some(win) = w2.upgrade() else { return };
                 let now = now_ms();
-                let Ok(mut s) = st_life.try_borrow_mut() else { return };
+                let Ok(mut s) = st_life.try_borrow_mut() else {
+                    return;
+                };
                 if back {
                     let lock = s.t().lock.clone();
                     if !win.get_lock_shown() && lock.locks(now) {
@@ -3339,7 +3939,11 @@ fn wire_start(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
 
 /// Words a test can check without a window: what each tab's search box says.
 pub fn search_hint(shopping: bool) -> String {
-    w(if shopping { "td_search_shopping" } else { "td_search_lists" })
+    w(if shopping {
+        "td_search_shopping"
+    } else {
+        "td_search_lists"
+    })
 }
 
 /// How many to-dos a list widget's line says.

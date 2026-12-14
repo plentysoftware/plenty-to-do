@@ -42,7 +42,11 @@ fn client(p: &ShellPhone) -> Option<Arc<Client>> {
                     p.log(&format!("connect: took over {n} details"));
                 }
             }
-            let key = plenty_shell::android::KeystoreKey::for_phone(p, &plenty_shell::key_alias(todo_logic::APP)).ok()?;
+            let key = plenty_shell::android::KeystoreKey::for_phone(
+                p,
+                &plenty_shell::key_alias(todo_logic::APP),
+            )
+            .ok()?;
             let info = AppInfo {
                 app: todo_logic::APP.into(),
                 version: todo_logic::VERSION.into(),
@@ -142,7 +146,14 @@ struct Android<'a>(&'a ShellPhone);
 shell_phone!(Android<'_>);
 use Android as Hook;
 
-fn backup_into(p: &ShellPhone, tree: &str, bytes: &[u8], name: &str, local: &str, keep: usize) -> Result<(), String> {
+fn backup_into(
+    p: &ShellPhone,
+    tree: &str,
+    bytes: &[u8],
+    name: &str,
+    local: &str,
+    keep: usize,
+) -> Result<(), String> {
     use plenty_sync::phone::folder::Folder;
     let folder = plenty_shell::files::TreeFolder::new(p, tree);
     let password = plenty_shell::secret::backup_password(p);
@@ -154,7 +165,11 @@ fn backup_into(p: &ShellPhone, tree: &str, bytes: &[u8], name: &str, local: &str
         password.as_deref(),
         keep,
         |n| folder.write(None, n),
-        || folder.list(None).map(|l| l.into_iter().map(|f| f.name).collect()),
+        || {
+            folder
+                .list(None)
+                .map(|l| l.into_iter().map(|f| f.name).collect())
+        },
         |n| folder.remove(None, n),
     )
     .map(|_| ())
@@ -196,28 +211,45 @@ impl crate::AppPhone for Android<'static> {
         let _ = plenty_shell::files::share_text(self.0, title, words);
     }
     fn share_file(&self, name: &str, mime: &str, bytes: &[u8]) -> Result<(), String> {
-        let path = plenty_shell::files::shared_file(self.0, name).ok_or_else(|| todo_logic::w("plenty_move_failed"))?;
+        let path = plenty_shell::files::shared_file(self.0, name)
+            .ok_or_else(|| todo_logic::w("plenty_move_failed"))?;
         std::fs::write(&path, bytes).map_err(|_| todo_logic::w("plenty_move_failed"))?;
         plenty_shell::files::share_file(self.0, &path, mime, "Plenty To Do")
     }
-    fn save_file(&self, name: &str, mime: &str, bytes: Vec<u8>, then: Box<dyn FnOnce(bool) + Send>) {
+    fn save_file(
+        &self,
+        name: &str,
+        mime: &str,
+        bytes: Vec<u8>,
+        then: Box<dyn FnOnce(bool) + Send>,
+    ) {
         let p = self.0;
         let pick = plenty_shell::files::Pick::Create(mime.into(), name.into());
         let _ = plenty_shell::files::pick(p, &pick, move |got| {
-            then(got.is_some_and(|address| plenty_shell::files::write(p, &address, &bytes).is_ok()));
+            then(
+                got.is_some_and(|address| plenty_shell::files::write(p, &address, &bytes).is_ok()),
+            );
         });
     }
     fn open_file(&self, then: crate::GotFile) {
         let p = self.0;
-        let _ = plenty_shell::files::pick(p, &plenty_shell::files::Pick::Open("*/*".into()), move |got| {
-            then(got.and_then(|address| plenty_shell::files::read(p, &address).ok()));
-        });
+        let _ = plenty_shell::files::pick(
+            p,
+            &plenty_shell::files::Pick::Open("*/*".into()),
+            move |got| {
+                then(got.and_then(|address| plenty_shell::files::read(p, &address).ok()));
+            },
+        );
     }
     fn pick_folder(&self, then: crate::GotText) {
         let _ = plenty_shell::files::pick(self.0, &plenty_shell::files::Pick::Folder, then);
     }
     fn scan_code(&self, prompt: &str, then: crate::GotText) {
-        let _ = plenty_shell::files::pick(self.0, &plenty_shell::files::Pick::Code(prompt.into()), then);
+        let _ = plenty_shell::files::pick(
+            self.0,
+            &plenty_shell::files::Pick::Code(prompt.into()),
+            then,
+        );
     }
     fn ask_fingerprint(&self, then: Box<dyn FnOnce(i32) + Send>) {
         let title = plenty_ui::words::word("plenty_core_lock_fingerprint").to_string();
@@ -247,7 +279,14 @@ impl crate::AppPhone for Android<'static> {
     fn set_backup_password(&self, password: Option<&str>) -> Result<(), String> {
         plenty_shell::secret::set_backup_password(self.0, password)
     }
-    fn backup_into(&self, tree: &str, bytes: &[u8], name: &str, local: &str, keep: usize) -> Result<(), String> {
+    fn backup_into(
+        &self,
+        tree: &str,
+        bytes: &[u8],
+        name: &str,
+        local: &str,
+        keep: usize,
+    ) -> Result<(), String> {
         backup_into(self.0, tree, bytes, name, local, keep)
     }
     fn nearby(&self) -> Option<(String, String)> {
@@ -276,9 +315,24 @@ fn folder_round(p: &ShellPhone, k: &Arc<std::sync::Mutex<todo_logic::keep::Todo>
     };
     let folder = plenty_shell::files::TreeFolder::new(p, &tree);
     let me = plenty_shell::phone::install(p);
-    let me: String = me.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-' || *c == '_').take(40).collect();
-    let me = if me.len() < 8 { format!("todo-{me:0>8}") } else { me };
-    let r = todo_logic::devices::folder_round(k, &folder, &me, &plenty_shell::phone::device_name(p), joined, now());
+    let me: String = me
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric() || *c == '-' || *c == '_')
+        .take(40)
+        .collect();
+    let me = if me.len() < 8 {
+        format!("todo-{me:0>8}")
+    } else {
+        me
+    };
+    let r = todo_logic::devices::folder_round(
+        k,
+        &folder,
+        &me,
+        &plenty_shell::phone::device_name(p),
+        joined,
+        now(),
+    );
     let mut t = kept::lock(k);
     match r {
         Ok(_) => {
@@ -304,7 +358,12 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
         folder_round(p, &k, joined);
         let due = todo_logic::data::due(&kept::lock(&k), joined, now());
         if due {
-            let _ = crate::back_up(&phone, client(p), &|t, b, n, l, keep| backup_into(p, t, b, n, l, keep), &k);
+            let _ = crate::back_up(
+                &phone,
+                client(p),
+                &|t, b, n, l, keep| backup_into(p, t, b, n, l, keep),
+                &k,
+            );
         }
         kept::refresh_ui();
     }
@@ -336,7 +395,11 @@ fn reminder_hook(event: &plenty_shell::remind::Event, p: &ShellPhone) {
 }
 
 /// The two widgets.
-fn widget_hook(widget: i32, tap: Option<&str>, p: &ShellPhone) -> Option<plenty_shell::widget::WidgetView> {
+fn widget_hook(
+    widget: i32,
+    tap: Option<&str>,
+    p: &ShellPhone,
+) -> Option<plenty_shell::widget::WidgetView> {
     let provider = plenty_shell::widget::provider(p, widget).unwrap_or_default();
     let files = p.files();
     let k = kept::kept(files.as_deref(), now());
@@ -356,7 +419,8 @@ fn widget_hook(widget: i32, tap: Option<&str>, p: &ShellPhone) -> Option<plenty_
 fn table_hook(path: &str, p: &ShellPhone) -> Option<plenty_shell::table::Table> {
     let files = p.files();
     let k = kept::kept(files.as_deref(), now());
-    let zone = jiff::tz::TimeZone::get(&plenty_shell::zone::PhoneZone::new(p).id()).unwrap_or(jiff::tz::TimeZone::UTC);
+    let zone = jiff::tz::TimeZone::get(&plenty_shell::zone::PhoneZone::new(p).id())
+        .unwrap_or(jiff::tz::TimeZone::UTC);
     let t = kept::lock(&k);
     todo_logic::door::table(&t, path, now(), &zone)
 }
@@ -397,9 +461,18 @@ impl plenty_sync::family::Door for TodoDoor<'_> {
         let codes = c.join_codes(&[app]).map_err(|e| e.message)?;
         Ok(codes.into_iter().find(|(a, _)| a == app).map(|(_, l)| l))
     }
-    fn join(&self, link: &plenty_sync::link::JoinLink, device: &str, interval: Option<i32>) -> Result<(), String> {
+    fn join(
+        &self,
+        link: &plenty_sync::link::JoinLink,
+        device: &str,
+        interval: Option<i32>,
+    ) -> Result<(), String> {
         let c = client(self.0).ok_or_else(|| "no client".to_string())?;
-        let name = if device.is_empty() { plenty_shell::phone::device_name(self.0) } else { device.to_string() };
+        let name = if device.is_empty() {
+            plenty_shell::phone::device_name(self.0)
+        } else {
+            device.to_string()
+        };
         c.join(link, &name, None).map_err(|e| e.message)?;
         if let Some(m) = interval {
             self.interval(m);
