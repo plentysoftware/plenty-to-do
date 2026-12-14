@@ -46,6 +46,12 @@ pub fn same_name(a: &str, b: &str) -> bool {
     a == b || a.to_lowercase() == b.to_lowercase()
 }
 
+/// "Your phone is full, so your latest changes aren't saved yet. Free up some space and they will be." (the
+/// store keeps changes in memory until a write fits).
+pub fn phone_full_words() -> String {
+    crate::words::w("td_phone_full")
+}
+
 /// The file couldn't be read: keep it aside as [`unreadable_name`] and start again with [`Store::fresh`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Unreadable;
@@ -895,6 +901,8 @@ impl Store {
     pub fn import_store(&mut self, imported: &Store, now_ms: i64) -> usize {
         let ids: HashSet<String> = self.items.iter().map(|i| i.id.clone()).collect();
         let mut any_from_server = false;
+        // a list that comes in under another name (its suffix dropped) takes its to-dos along
+        let mut renamed: HashMap<String, String> = HashMap::new();
         for l in imported
             .lists
             .iter()
@@ -920,6 +928,7 @@ impl Store {
             let free = !self.lists.iter().any(|h| same_name(&h.name, &plain));
             let mut new = l.clone();
             if !l.name_suffix.is_empty() && free {
+                renamed.insert(l.name.clone(), plain.clone());
                 new.name = plain;
             }
             if free {
@@ -952,7 +961,8 @@ impl Store {
                 && !i.list.trim().is_empty()
         }) {
             let mut new = i.clone();
-            if let Some(n) = names.get(&i.list.to_lowercase()) {
+            let list = renamed.get(&i.list).unwrap_or(&i.list);
+            if let Some(n) = names.get(&list.to_lowercase()) {
                 new.list = n.clone();
             }
             new.list_id = None;
@@ -1331,6 +1341,7 @@ mod tests {
         assert_eq!(Store::read("{not json", NOW), Err(Unreadable));
         assert_eq!(Store::read("[]", NOW), Err(Unreadable));
         assert_eq!(unreadable_name(5), "todo.json.unreadable-5");
+        assert!(phone_full_words().starts_with("Your phone is full"));
         // a readable file with odd parts: those parts are left out, nothing crashes
         let s = Store::read(
             r#"{"lists":[3,{"color":1},{"name":"Ok"}],"items":[{"list":"Ok"}],"since":"7"}"#,

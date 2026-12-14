@@ -25,13 +25,25 @@
 
 pub mod access;
 pub mod bin;
+pub mod data;
 pub mod due;
+pub mod form;
+pub mod ics;
 pub mod ids;
 pub mod json;
+pub mod look;
+pub mod markdown;
+pub mod notify;
+pub mod phone;
 pub mod record;
 pub mod remind;
 pub mod repeat;
 pub mod settings;
+pub mod shopping;
 pub mod store;
+pub mod sync;
+pub mod text;
+pub mod today;
 pub mod views;
+pub mod widget;
 pub mod words;

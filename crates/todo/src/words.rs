@@ -124,4 +124,87 @@ mod tests {
         assert_eq!(fill_text("%s %s", &["one"]), "one %s");
         assert_eq!(w("no_such_word"), "no_such_word");
     }
+
+    #[test]
+    fn every_word_the_engine_asks_for_is_there() {
+        let sources = [
+            include_str!("access.rs"),
+            include_str!("bin.rs"),
+            include_str!("data.rs"),
+            include_str!("due.rs"),
+            include_str!("form.rs"),
+            include_str!("ics.rs"),
+            include_str!("look.rs"),
+            include_str!("markdown.rs"),
+            include_str!("notify.rs"),
+            include_str!("phone.rs"),
+            include_str!("record.rs"),
+            include_str!("remind.rs"),
+            include_str!("repeat.rs"),
+            include_str!("settings.rs"),
+            include_str!("shopping.rs"),
+            include_str!("store.rs"),
+            include_str!("sync.rs"),
+            include_str!("text.rs"),
+            include_str!("today.rs"),
+            include_str!("views.rs"),
+            include_str!("widget.rs"),
+        ];
+        let mut asked = 0;
+        for src in sources {
+            for (call, plural) in [
+                ("w(\"", false),
+                ("fill(\"", false),
+                ("count(\"", true),
+                ("\"td_", false),
+                ("\"ts_", false),
+                ("\"tb_", false),
+            ] {
+                let mut rest = src;
+                while let Some(p) = rest.find(call) {
+                    let after = &rest[p + call.len()..];
+                    let before = rest[..p].chars().last().unwrap_or(' ');
+                    let start = if call.starts_with('"') {
+                        &rest[p + 1..]
+                    } else {
+                        after
+                    };
+                    if !call.starts_with('"')
+                        && (before.is_ascii_alphanumeric() || before == '_' || before == '.')
+                    {
+                        rest = after;
+                        continue;
+                    }
+                    let key: String = start
+                        .chars()
+                        .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+                        .collect();
+                    rest = after;
+                    if key.is_empty()
+                        || key.ends_with('_')
+                        || key.starts_with("td_wd")
+                        || key.starts_with("td_mon")
+                    {
+                        continue;
+                    }
+                    asked += 1;
+                    if plural || (!has(&key) && has(&format!("{key}#one"))) {
+                        assert!(
+                            has(&format!("{key}#one")) && has(&format!("{key}#other")),
+                            "{key}"
+                        );
+                    } else {
+                        assert!(has(&key), "{key}");
+                    }
+                }
+            }
+        }
+        assert!(asked > 150);
+        for n in 1..=7 {
+            assert!(has(&format!("td_wd_{n}")) && has(&format!("td_wd_full_{n}")));
+        }
+        for n in 1..=12 {
+            assert!(has(&format!("td_mon_{n}")) && has(&format!("td_mon_full_{n}")));
+        }
+    }
 }
