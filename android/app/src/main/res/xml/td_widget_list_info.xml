@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/td_widget_list" android:initialLayout="@layout/td_widget_list"
+    android:minWidth="110dp" android:minHeight="110dp" android:targetCellWidth="2" android:targetCellHeight="2"
+    android:resizeMode="horizontal|vertical" android:updatePeriodMillis="0" android:widgetCategory="home_screen"
+    android:configure="org.plentysoftware.shell.PlentyWidgetSetup"
+    android:widgetFeatures="reconfigurable|configuration_optional" />

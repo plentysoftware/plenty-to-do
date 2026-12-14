@@ -214,7 +214,6 @@ struct Ui {
     sync_now: SyncNow,
     welcome: Option<(String, plenty_sync::family::Status)>,
     people: Vec<(String, String)>,
-    files: Option<PathBuf>,
 }
 
 /// New to-do or Change to-do.
@@ -1489,7 +1488,6 @@ pub fn run(win: &TodoWindow, files: Option<PathBuf>, phone: Rc<dyn AppPhone>, op
         sync_now: SyncNow::Idle,
         welcome: None,
         people: phone.client().map(|c| c.people()).unwrap_or_default(),
-        files,
     }));
     {
         let s = st.borrow();
@@ -3057,7 +3055,7 @@ fn wire_settings(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
     }
     // the bin
     on!(win, st, phone, on_bin_restored, |i| {
-        let mut s = st.borrow_mut();
+        let s = st.borrow();
         let id = s.t().bin.get(usize::try_from(i).unwrap_or(usize::MAX)).map(|b| b.id.clone());
         if let Some(id) = id {
             let mut t = s.t();
@@ -3178,7 +3176,6 @@ fn wire_start(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
         let Some((pkg, _)) = s.welcome.clone() else { return };
         match phone.code_from(&pkg) {
             Ok(link) => {
-                st.borrow().join_link.clone();
                 drop(s);
                 st.borrow_mut().join_link = Some(link.clone());
                 join(&win, phone.as_ref(), link, None, true);
