@@ -1,0 +1,13 @@
+[package]
+name = "todo"
+description = "Plenty To Do's engine: the lists and to-dos, settings, due dates, repeats, reminders, sorting, the shopping list, search, import and export, sharing as text, sync kinds, and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[lints]
+workspace = true
