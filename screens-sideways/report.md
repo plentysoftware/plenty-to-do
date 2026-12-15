@@ -580,10 +580,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/14/2026](shots/114-settings-format-date-format-region-default-12-14-2026.png)  
-Settings > Format > Date format, Region default: 12/14/2026
+![Settings > Format > Date format, Region default: 12/15/2026](shots/114-settings-format-date-format-region-default-12-15-2026.png)  
+Settings > Format > Date format, Region default: 12/15/2026
 
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/115-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -775,7 +775,7 @@ Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
-- Settings > Help: opened another app (com.android.chrome)
+- Settings > Help: opened a web page in the browser
 
 ![Settings > About](shots/153-settings-about.png)  
 Settings > About

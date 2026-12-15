@@ -1,9 +1,9 @@
 # screens-sideways: success
 
-- commit: 976eb3280ad4ddaca4721f5bc48a762f5e34f152
+- commit: 3d80c77fd3e504831bb409ea2e796f69c1a3f91f
 - ref: main
-- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/49313157925
-- time: 2026-12-14T15:39:50Z
+- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/49510170278
+- time: 2026-12-15T11:34:04Z
 
 ## Errors
 ```
@@ -84,7 +84,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -124,7 +124,7 @@
 - Settings > Language and region: opened a new screen
 - Settings > Format: opened a new screen
 - Settings > Privacy and security: opened a new screen
-- Settings > Help: opened another app (com.android.chrome)
+- Settings > Help: opened a web page in the browser
 - Settings > About: opened a new screen
 
 ## The icon on the home screen
