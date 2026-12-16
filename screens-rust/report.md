@@ -2,9 +2,146 @@
 
 ## Problems
 
-- normal: no Settings button on the main screen
+None.
 
 ## normal
 
-- `001.png` normal: first open 1
-- `002.png` normal: main screen
+- `001.png` normal: main screen
+- `002.png` normal: Settings
+- `003.png` normal: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `004.png` normal: Settings › Plenty Connect › OK (over the page)
+  - OK: changed the page
+- `005.png` normal: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `006.png` normal: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `007.png` normal: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `008.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `009.png` normal: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `010.png` normal: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `011.png` normal: Settings › Your data
+  - Your data: opened Your data
+- `012.png` normal: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+  - Choose what to import: opened another app or Android's own screen
+- `013.png` normal: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `014.png` normal: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `015.png` normal: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+- `016.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: opened another app or Android's own screen
+- `017.png` normal: Settings › Your data › Transfer between devices › OK (over the page)
+  - OK: changed the page
+- `018.png` normal: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `019.png` normal: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `020.png` normal: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `021.png` normal: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `022.png` normal: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `023.png` normal: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `024.png` normal: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+  - Restore from a backup: opened another app or Android's own screen
+- `025.png` normal: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `026.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `027.png` normal: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `028.png` normal: Settings › Lists and look
+  - Lists and look: opened Lists and look
+- `029.png` normal: Settings › Lists and look › Look, Sticky notes (over the page)
+  - Look, Sticky notes: opened a dialog
+- `030.png` normal: Settings › Lists and look › Sort, Custom (over the page)
+  - Sort, Custom: opened a dialog
+- `031.png` normal: Settings › Lists and look › View, Grid (over the page)
+  - View, Grid: opened a dialog
+- `032.png` normal: Settings › Lists and look › New to-dos go, At the top (over the page)
+  - New to-dos go, At the top: opened a dialog
+- `033.png` normal: Settings › Lists and look › Move ticked to-dos to the bottom (switched)
+  - Move ticked to-dos to the bottom: switched on, then back
+- `034.png` normal: Settings › Lists and look › Always show the Shopping tab. It shows by itself once there's a shopping list (switched)
+  - Always show the Shopping tab. It shows by itself once there's a shopping list: switched (no change shown), then back
+- `035.png` normal: Settings › Lists and look › Always show the Shopping tab (switched)
+  - Always show the Shopping tab: switched (no change shown), then back
+- `036.png` normal: Settings › Home Assistant
+  - Home Assistant: opened Home Assistant
+- `037.png` normal: Settings › Home Assistant › Home Assistant, Needs Plenty Connect
+  - Home Assistant, Needs Plenty Connect: opened Plenty Connect
+- `038.png` normal: Settings › Notifications
+  - Notifications: opened Notifications
+- `039.png` normal: Settings › Notifications › Remind me (switched)
+  - Remind me: switched on, then back
+- `040.png` normal: Settings › Notifications › Reminder time for a day, 9:00 am (over the page)
+  - Reminder time for a day, 9:00 am: opened a dialog
+- `041.png` normal: Settings › Notifications › When someone changes a list (switched)
+  - When someone changes a list: switched on, then back
+- `042.png` normal: Settings › Notifications › When a new list is added (switched)
+  - When a new list is added: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `043.png` normal: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. Reminders when a to-do is due, and a quiet note when someone changes one of your lists.: did nothing on screen
+  - Alarms and reminders, Not allowed. Android may hold reminders back a few minutes to save battery. Allowing alarms and reminders makes them arrive on the minute.: did nothing on screen
+  - Camera, Not allowed. Only to scan a QR code: moving your data, sending a list once, joining Plenty Connect or pairing your other phone. No photos are taken or kept.: did nothing on screen
+  - App permissions: opened another app or Android's own screen
+- `044.png` normal: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `045.png` normal: Settings › Make it yours › Add a list widget (over the page)
+  - Add a list widget: changed the page
+- `046.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `047.png` normal: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `048.png` normal: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `049.png` normal: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `050.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `051.png` normal: Settings › Make it yours › Home Assistant colour (over the page)
+  - Home Assistant colour: opened a dialog
+- `052.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `053.png` normal: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `054.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `055.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `056.png` normal: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `057.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `058.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `059.png` normal: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `060.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `061.png` normal: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `062.png` normal: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `063.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `064.png` normal: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
