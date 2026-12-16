@@ -26,6 +26,7 @@
 - 15 Dec: widgets are drawn by a background job, never while what's kept is held; nothing reads the clock style while holding it (both were hangs).
 - 15 Dec: turning Hide from screenshots off counts as answering the one-time question (else it came back on at the next start). For the Plenty Core chat: the same in `Shared::set`.
 - 15 Dec: Use Plenty Connect? names the other app and lists To Do's three kinds (0.20.4 said "To-dos"). A repeat chosen on a day with no time takes 9:00 am.
+- 17 Dec: the old Kotlin app/ removed on rust; main gets it at the next release. Screens and Household now check the Rust app: android/'s :app:checkDebug and :app:checkRelease build the Rust library for the emulator first (tools/build-rust.sh), as Files and Music do. The root settings.gradle.kts, build.gradle.kts and gradle/libs.versions.toml went with it (the Rust build uses android/'s own); gradlew, gradle/wrapper and gradle.properties stay. tools/words.py read app/'s strings once, and the icons were converted once from app/'s drawables (crates/app/ui/icons/README.md); to run either again, take them from the old tag.
 
 ## Held (waiting for Declan's go): nothing
 
