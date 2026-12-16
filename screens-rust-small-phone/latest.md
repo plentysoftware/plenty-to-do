@@ -1,20 +1,21 @@
 # screens-rust-small-phone: failure
 
-- commit: 96df13935c0b1bd2750409b9de11d4cb4f545032
+- commit: da2093e308ebdd33b806646258b877f3d7fafb60
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/49868711701
-- time: 2026-12-16T18:20:30Z
+- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/49877162214
+- time: 2026-12-16T18:57:57Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+   Compiling todo v0.21.0 (/home/runner/work/plenty-to-do/plenty-to-do/crates/todo)
+   Compiling plenty-store v0.13.0 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-store)
    Compiling plenty-backup v0.13.0 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-backup)
-   Compiling slint-macros v1.20.0 (/home/runner/work/_temp/slint/api/rs/macros)
    Compiling slint v1.20.0 (/home/runner/work/_temp/slint/api/rs/slint)
    Compiling todo-logic v0.21.0 (/home/runner/work/plenty-to-do/plenty-to-do/crates/logic)
-    Finished `release` profile [optimized] target(s) in 2m 47s
+    Finished `release` profile [optimized] target(s) in 1m 22s
      Copying libraries to /home/runner/work/plenty-to-do/plenty-to-do/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -36,8 +37,8 @@ Daemon will be stopped at the end of the build
 > Task :shell:parseDebugLocalResources
 > Task :app:parseDebugLocalResources
 > Task :shell:mergeDebugAssets
-> Task :app:generateDebugRFile
 > Task :shell:generateDebugRFile
+> Task :app:generateDebugRFile
 > Task :app:mergeDebugAssets
 > Task :shell:compileDebugKotlin NO-SOURCE
 
@@ -55,9 +56,9 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:mergeDebugJavaResource
 > Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
+> Task :shell:bundleLibRuntimeToDirDebug
 > Task :shell:writeDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
-> Task :shell:bundleLibRuntimeToDirDebug
 > Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
@@ -82,27 +83,27 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :app:processDebugManifest
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :app:processDebugManifestForPackage
 > Task :shell:copyDebugJniLibsProjectOnly
 > Task :app:mergeExtDexDebug
-> Task :app:mergeDebugNativeLibs
-> Task :app:processDebugResources
 > Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
 > Task :app:writeDebugAppMetadata
-> Task :app:mergeProjectDexDebug
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugNativeLibs
 > Task :app:writeDebugSigningConfigVersions
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:checkDebugAarMetadata
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libplenty_to_do.so. Run with --info option to learn more.
 
+> Task :app:processDebugResources
 > Task :shell:extractDebugAnnotations
+> Task :app:dexBuilderDebug
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
 > Task :shell:mergeDebugConsumerProguardFiles
+> Task :app:mergeProjectDexDebug
 > Task :shell:prepareDebugArtProfile
 > Task :shell:prepareLintJarForPublish
 > Task :shell:mergeDebugJavaResource
@@ -111,12 +112,12 @@ Unable to strip the following libraries, packaging them as they are: libplenty_t
 > Task :shell:assembleDebug
 
 > Task :app:packageDebug
-There are no .so files available to package in the APK for arm64-v8a.
 There are no .so files available to package in the APK for armeabi-v7a.
+There are no .so files available to package in the APK for arm64-v8a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797444975378.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797447266037.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-to-do/plenty-to-do/android/build/reports/problems/problems-report.html
 
@@ -126,8 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 53s
+BUILD SUCCESSFUL in 1m 12s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-2 screenshots, 1 problems: out/report.md
 ```
