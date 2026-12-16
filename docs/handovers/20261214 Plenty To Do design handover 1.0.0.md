@@ -2,7 +2,7 @@
 
 # Plenty To Do: design handover for the Rust rewrite
 
-**For:** Claude Code, building Plenty To Do again in Rust on Plenty Core. **From:** the Plenty To Do design chat, 14 December 2026, after reading the repo (`main` at c33d46f, 0.20.4, and the screenshots on `ci-results` in `screens/` and `household/`), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, Plenty Core's look changes 1.2.0 and the app's card. **Replaces:** `20261212 Plenty To Do rewrite handover 1.1.0.md`; move that one to `9-Old/`.
+**For:** the build session, building Plenty To Do again in Rust on Plenty Core. **From:** the Plenty To Do design chat, 14 December 2026, after reading the repo (`main` at c33d46f, 0.20.4, and the screenshots on `ci-results` in `screens/` and `household/`), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, Plenty Core's look changes 1.2.0 and the app's card. **Replaces:** `20261212 Plenty To Do rewrite handover 1.1.0.md`; move that one to `9-Old/`.
 
 Plenty To Do is turn 3 of 14. It's the first rewrite that syncs (Plenty Connect, phone to phone, folder), shares and talks to Home Assistant, so the pieces it needs from Plenty Core (§12) are pieces later apps need too. Where this handover and `plenty-ui` disagree, fix `plenty-ui` first (Standard §17 rule 9), not the app.
 
@@ -29,7 +29,7 @@ Plenty To Do is turn 3 of 14. It's the first rewrite that syncs (Plenty Connect,
 
 ## 1. Read this first
 
-- **Rules that never bend:** no Claude credit anywhere (no `Co-Authored-By`, no `Claude-Session`, nothing in commits, PRs, notes, files or comments); commits as `Declan Plenty <support@plentysoftware.org>`; hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go"; plain Australian English, "people" never "users"; every document for Declan named `YYYYMMDD Title X.Y.Z` with the same as its first line; exact copy-paste commands with real values.
+- **Rules that never bend:** commits as `Declan Plenty <support@plentysoftware.org>`; hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go"; plain Australian English, "people" never "users"; every document for Declan named `YYYYMMDD Title X.Y.Z` with the same as its first line; exact copy-paste commands with real values.
 - **Outline first.** Before writing code, give Declan the rewrite outline (Standard §17 rule 7): what you'll build, in what order, the crates, how long. Wait for his go. This handover is what the outline is built from.
 - **Our own code.** Today's Kotlin is a guide to what the app does. Don't copy it, Fossify's or any other project's code. Record shapes, settings keys, file names and notification ids are facts the takeover and sync need, and must stay exactly as listed in §9.
 - **Android first.** No iPhone work, designs or documents.
@@ -402,7 +402,7 @@ These are candidates. Test each on the Pixel 9a, run `cargo deny`, credit each i
 - The pictures → `/srv/plenty-inbox/4-Apps/To-Do/Designs/`
 - `20261212 Plenty To Do rewrite handover 1.1.0.md` → `/srv/plenty-inbox/9-Old/`
 
-Claude Code then updates the card (`README.md`) and adds a line to `Inbox-log.md`.
+The build session then updates the card (`README.md`) and adds a line to `Inbox-log.md`.
 
 **The pictures** (390 px wide at 2×, true black theme):
 
@@ -426,4 +426,4 @@ Claude Code then updates the card (`README.md`) and adds a line to `Inbox-log.md
 | `20261214 Plenty To Do Settings Make it yours.png` | Make it yours with Widgets first (§7.6) |
 | `20261214 Plenty To Do Settings Recycle bin.png` | The bin in the sub-page style (§7.7) |
 
-The live design canvas these came from is Declan's, in Claude ("Plenty To Do design").
+The live design canvas these came from is Declan's ("Plenty To Do design").
