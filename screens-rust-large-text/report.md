@@ -2,9 +2,101 @@
 
 ## Problems
 
-- large-text: no Settings button on the main screen
+None.
 
 ## large-text
 
-- `001.png` large-text: first open 1
-- `002.png` large-text: main screen
+- `001.png` large-text: main screen
+- `002.png` large-text: Settings
+- `003.png` large-text: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `004.png` large-text: Settings › Plenty Connect › OK (over the page)
+  - OK: changed the page
+- `005.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `006.png` large-text: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `007.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `008.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `009.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `010.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `011.png` large-text: Settings › Your data
+  - Your data: opened Your data
+- `012.png` large-text: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+  - Choose what to import: opened another app or Android's own screen
+- `013.png` large-text: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `014.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `015.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+- `016.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: opened another app or Android's own screen
+- `017.png` large-text: Settings › Your data › Transfer between devices › OK (over the page)
+  - OK: changed the page
+- `018.png` large-text: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `019.png` large-text: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `020.png` large-text: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `021.png` large-text: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `022.png` large-text: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `023.png` large-text: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `024.png` large-text: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+  - Restore from a backup: opened another app or Android's own screen
+- `025.png` large-text: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `026.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `027.png` large-text: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `028.png` large-text: Settings › Lists and look
+  - Lists and look: opened Lists and look
+- `029.png` large-text: Settings › Lists and look › Look, Sticky notes (over the page)
+  - Look, Sticky notes: opened a dialog
+- `030.png` large-text: Settings › Lists and look › Sort, Custom (over the page)
+  - Sort, Custom: opened a dialog
+- `031.png` large-text: Settings › Lists and look › View, Grid (over the page)
+  - View, Grid: opened a dialog
+- `032.png` large-text: Settings › Lists and look › New to-dos go, At the top (over the page)
+  - New to-dos go, At the top: opened a dialog
+- `033.png` large-text: Settings › Lists and look › Move ticked to-dos to the bottom (switched)
+  - Move ticked to-dos to the bottom: switched on, then back
+- `034.png` large-text: Settings › Lists and look › Always show the Shopping tab. It shows by itself once there's a shopping list (switched)
+  - Always show the Shopping tab. It shows by itself once there's a shopping list: switched (no change shown), then back
+- `035.png` large-text: Settings › Lists and look › Always show the Shopping tab (switched)
+  - Always show the Shopping tab: switched (no change shown), then back
+- `036.png` large-text: Settings › Home Assistant
+  - Home Assistant: opened Home Assistant
+- `037.png` large-text: Settings › Home Assistant › Home Assistant, Needs Plenty Connect
+  - Home Assistant, Needs Plenty Connect: opened Plenty Connect
+- `038.png` large-text: Settings › Notifications
+  - Notifications: opened Notifications
+- `039.png` large-text: Settings › Notifications › Reminder time for a day, 9:00 am (over the page)
+  - Reminder time for a day, 9:00 am: opened a dialog
+- `040.png` large-text: Settings › Notifications › When someone changes a list (switched)
+  - When someone changes a list: switched on, then back
+- `041.png` large-text: Settings › Notifications › When a new list is added (switched)
+  - When a new list is added: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `042.png` large-text: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. Reminders when a to-do is due, and a quiet note when someone changes one of your lists.: did nothing on screen
+  - Alarms and reminders, Not allowed. Android may hold reminders back a few minutes to save battery. Allowing alarms and reminders makes them arrive on the minute.: did nothing on screen
+  - Camera, Not allowed. Only to scan a QR code: moving your data, sending a list once, joining Plenty Connect or pairing your other phone. No photos are taken or kept.: did nothing on screen
+  - App permissions: opened another app or Android's own screen

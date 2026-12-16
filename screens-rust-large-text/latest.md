@@ -1,16 +1,15 @@
-# screens-rust-large-text: failure
+# screens-rust-large-text: success
 
 - commit: f5bb0c4706bd3648e954c26f122e457b85dfad16
 - ref: rust
 - run: https://github.com/plentysoftware/plenty-to-do/actions/runs/49879012844
-- time: 2026-12-16T19:07:21Z
+- time: 2026-12-16T19:49:33Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-   Compiling plenty-store v0.13.0 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-store)
    Compiling plenty-backup v0.13.0 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-backup)
    Compiling todo v0.21.0 (/home/runner/work/plenty-to-do/plenty-to-do/crates/todo)
    Compiling slint v1.20.0 (/home/runner/work/_temp/slint/api/rs/slint)
@@ -130,4 +129,5 @@ For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/comman
 BUILD SUCCESSFUL in 1m 5s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+42 screenshots, 0 problems: out/report.md
 ```
