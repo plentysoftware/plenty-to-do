@@ -8,10 +8,12 @@
 //! - **Backups**: the Plenty To Do file, daily or weekly, to a folder (the newest 7 or 4 kept, or the person's
 //!   choice) and a copy on Plenty Connect; locked with the backup password when one is set.
 
+use std::collections::HashSet;
 use std::io::Cursor;
 
 use plenty_backup::everything::{self, Entry, Info, Part};
 use plenty_backup::schedule::{self, Every};
+use plenty_store::takeover;
 use serde_json::{json, Map, Value};
 use todo::data::Format;
 
@@ -82,7 +84,10 @@ pub fn export(
     local: jiff::civil::DateTime,
     now_ms: i64,
 ) -> Option<(String, String, Vec<u8>)> {
-    let file = todo::data::export(&t.store, format, local);
+    let mut file = todo::data::export(&t.store, format, local);
+    if format == Format::Plenty {
+        file.text = with_bin(t, file.text);
+    }
     if format != Format::Plenty || !with_settings {
         if !with_data {
             if with_settings {
@@ -170,9 +175,7 @@ pub fn import(
     if let Ok(Some(o)) = everything::open(Cursor::new(bytes), &mut data) {
         let mut said = Vec::new();
         if with_data && !data.is_empty() {
-            said.push(
-                todo::data::import(&mut t.store, &data, now_ms, zone).map_err(|e| e.words())?,
-            );
+            said.push(import_data(t, &data, now_ms, zone)?);
         }
         if with_settings {
             if let Some(s) = o
@@ -206,7 +209,7 @@ pub fn import(
     if !with_data {
         return Ok(plenty_ui::words::word("plenty_everything_nothing").to_string());
     }
-    todo::data::import(&mut t.store, bytes, now_ms, zone).map_err(|e| e.words())
+    import_data(t, bytes, now_ms, zone)
 }
 
 /// Whether a file is locked with a password (a backup or a copy).
@@ -242,7 +245,98 @@ pub fn due(t: &Todo, joined: bool, now_ms: i64) -> bool {
 /// A backup: (name, bytes), the Plenty To Do file.
 pub fn backup(t: &Todo, local: jiff::civil::DateTime) -> (String, Vec<u8>) {
     let f = todo::data::export(&t.store, Format::Plenty, local);
-    (f.file_name, f.text.into_bytes())
+    (f.file_name, with_bin(t, f.text).into_bytes())
+}
+
+/// The Plenty To Do file with the recycle bin in it (Declan, 17 December 2026: every app's backup carries the bin),
+/// as an extra `bin` list that 0.20.4 and older builds leave out. With nothing in the bin it's 0.20.4's file byte
+/// for byte.
+fn with_bin(t: &Todo, text: String) -> String {
+    if t.bin.is_empty() {
+        return text;
+    }
+    let bin = Value::Array(t.bin.iter().map(crate::keep::bin_json).collect());
+    match text.trim_end().strip_suffix('}') {
+        Some(head) if head.trim_end().ends_with('{') => format!("{head}\"bin\":{bin}}}"),
+        Some(head) => format!("{head},\"bin\":{bin}}}"),
+        None => text,
+    }
+}
+
+/// Lists and to-dos waiting in this phone's bin, by to-do id and list name, so bringing a file in never makes them
+/// live again.
+fn binned(t: &Todo, now_ms: i64) -> (HashSet<String>, HashSet<String>) {
+    let mut items = HashSet::new();
+    let mut lists = HashSet::new();
+    for e in &t.bin {
+        if let Some(c) = todo::bin::BinCopy::from_text(&e.data, now_ms) {
+            items.extend(c.items.into_iter().map(|i| i.id));
+            lists.extend(c.list.map(|l| l.name));
+        }
+    }
+    (items, lists)
+}
+
+/// Brings a file's lists and to-dos in, leaving out what's in this phone's bin; then the file's bin goes back to
+/// the bin.
+fn import_data(
+    t: &mut Todo,
+    bytes: &[u8],
+    now_ms: i64,
+    zone: &jiff::tz::TimeZone,
+) -> Result<String, String> {
+    let file = (bytes.len() <= todo::data::MAX_IMPORT_BYTES)
+        .then(|| serde_json::from_slice::<Value>(bytes).ok())
+        .flatten()
+        .filter(Value::is_object);
+    let Some(mut v) = file else {
+        return todo::data::import(&mut t.store, bytes, now_ms, zone).map_err(|e| e.words());
+    };
+    let (items, lists) = binned(t, now_ms);
+    if let Some(a) = v.get_mut("items").and_then(Value::as_array_mut) {
+        a.retain(|i| {
+            !i.get("id")
+                .and_then(Value::as_str)
+                .is_some_and(|id| items.contains(id))
+        });
+    }
+    if let Some(a) = v.get_mut("lists").and_then(Value::as_array_mut) {
+        a.retain(|l| {
+            !l.get("name")
+                .and_then(Value::as_str)
+                .is_some_and(|n| lists.contains(n) && t.store.list(n).is_none())
+        });
+    }
+    let said = todo::data::import(&mut t.store, v.to_string().as_bytes(), now_ms, zone)
+        .map_err(|e| e.words())?;
+    bin_back(t, &v, now_ms);
+    Ok(said)
+}
+
+/// Puts a file's bin entries back in the bin with the time each was deleted: never live, never twice (one with the
+/// same id in the bin, or whose to-dos or list are live here, stays out), and not once it has waited 30 days. How
+/// many.
+fn bin_back(t: &mut Todo, file: &Value, now_ms: i64) -> usize {
+    let Some(b) = file.get("bin").filter(|_| t.shared.use_bin) else {
+        return 0;
+    };
+    let mut n = 0;
+    for e in takeover::read_bin(&b.to_string()).unwrap_or_default() {
+        let here = t.bin.iter().any(|h| h.id == e.id);
+        let live = todo::bin::BinCopy::from_text(&e.data, now_ms).is_some_and(|c| {
+            c.items.iter().any(|i| t.store.item(&i.id).is_some())
+                || c.list
+                    .is_some_and(|l| !l.key.is_empty() && t.store.list_by_key(&l.key).is_some())
+        });
+        let ours = e.kind == todo::bin::BIN_LIST || e.kind == todo::bin::BIN_ITEM;
+        if here || live || !ours || now_ms - e.at >= 30 * 86_400_000 {
+            continue;
+        }
+        t.bin.push(e);
+        n += 1;
+    }
+    t.bin.sort_by(|a, b| b.at.cmp(&a.at));
+    n
 }
 
 /// Notes how a backup went: its time, or its problem.
@@ -352,6 +446,48 @@ mod tests {
         let mut only = Todo::default();
         import(&mut only, &bytes, true, false, MONDAY_8AM, &zone).unwrap();
         assert_eq!(only.settings.text("look"), "sticky");
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let zone = jiff::tz::TimeZone::UTC;
+        let mut t = Todo::default();
+        t.store.add_item("To do", "Bins", true, MONDAY_8AM);
+        let milk = t.store.add_item("To do", "Milk", true, MONDAY_8AM);
+        let e = t.store.delete(&milk.id, MONDAY_8AM + 1000).unwrap();
+        let id = t.to_bin(e, MONDAY_8AM + 1000).unwrap();
+        let (_, bytes) = backup(&t, at());
+        let mut back = Todo::default();
+        import(&mut back, &bytes, true, false, MONDAY_8AM + 2000, &zone).unwrap();
+        let live: Vec<String> = back
+            .store
+            .items(None)
+            .into_iter()
+            .map(|i| i.title)
+            .collect();
+        assert_eq!(live, vec!["Bins".to_string()], "the binned one isn't live");
+        assert_eq!(back.bin.len(), 1, "back in the bin");
+        assert_eq!(back.bin[0].id, id);
+        assert_eq!(
+            back.bin[0].at,
+            MONDAY_8AM + 1000,
+            "with the time it was deleted"
+        );
+        import(&mut back, &bytes, true, false, MONDAY_8AM + 3000, &zone).unwrap();
+        assert_eq!(back.store.items(None).len(), 1);
+        assert_eq!(back.bin.len(), 1, "never twice");
+        // a month on, it stays out
+        let mut late = Todo::default();
+        import(
+            &mut late,
+            &bytes,
+            true,
+            false,
+            MONDAY_8AM + 1000 + 30 * 86_400_000,
+            &zone,
+        )
+        .unwrap();
+        assert!(late.bin.is_empty());
     }
 
     #[test]
