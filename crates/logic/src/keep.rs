@@ -117,7 +117,8 @@ fn plain(prefs: &BTreeMap<String, Pref>) -> Map<String, Value> {
     prefs.iter().map(|(k, v)| (k.clone(), v.plain())).collect()
 }
 
-fn bin_json(b: &BinEntry) -> Value {
+/// A bin entry as `todo-app.json` keeps it (and the Plenty To Do file's `bin` list).
+pub(crate) fn bin_json(b: &BinEntry) -> Value {
     json!({"id": b.id, "kind": b.kind, "title": b.title, "detail": b.detail, "at": b.at, "data": b.data})
 }
 
