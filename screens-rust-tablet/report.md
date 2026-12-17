@@ -175,8 +175,8 @@ None.
   - Currency, Region default: USD: opened a list of 14 choices
 - `079.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `080.png` tablet: Settings › Language and region › Format › Date format, Region default: 12/16/2026 (a list of 10)
-  - Date format, Region default: 12/16/2026: opened a list of 10 choices
+- `080.png` tablet: Settings › Language and region › Format › Date format, Region default: 12/17/2026 (a list of 10)
+  - Date format, Region default: 12/17/2026: opened a list of 10 choices
 - `081.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
 - `082.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Sunday (over the page)
@@ -191,11 +191,10 @@ None.
   - Hide from screenshots: switched on, then back
 - `087.png` tablet: Settings › Privacy and security › Share what's due today (switched)
   - Share what's due today: switched on, then back
-- `088.png` tablet: Settings › Help (over the page)
-  - Help: changed the page
-- `089.png` tablet: Settings › About
+  - Help: did nothing on screen
+- `088.png` tablet: Settings › About
   - About: opened About
-- `090.png` tablet: Settings › About › Version, 0.21.0 (over the page)
+- `089.png` tablet: Settings › About › Version, 0.21.0 (over the page)
   - Version, 0.21.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - Privacy: opened another app or Android's own screen
