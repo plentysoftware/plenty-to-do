@@ -113,12 +113,13 @@ None.
   - Match the app: switched (no change shown), then back
 - `048.png` sideways: Settings › Make it yours › Light (switched)
   - Light: switched on, then back
-- `049.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
-  - Theme, Follow phone: changed the page
-- `050.png` sideways: Settings › Make it yours › Dark (switched)
-  - Dark: switched (no change shown), then back
-- `051.png` sideways: Settings › Make it yours › App colour (over the page)
-  - App colour: changed the page
+- `049.png` sideways: Settings › Make it yours › Dark (switched)
+  - Dark: switched on, then back
+  - Theme, Follow phone: did nothing on screen
+- `050.png` sideways: Settings › Make it yours › Cancel (over the page)
+  - Cancel: changed the page
+- `051.png` sideways: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
 - `052.png` sideways: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
 - `053.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
