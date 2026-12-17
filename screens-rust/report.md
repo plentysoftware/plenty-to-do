@@ -104,44 +104,51 @@ None.
   - App permissions: opened another app or Android's own screen
 - `044.png` normal: Settings › Make it yours
   - Make it yours: opened Make it yours
+  - Add the Today widget: did nothing on screen
 - `045.png` normal: Settings › Make it yours › Add a list widget (over the page)
   - Add a list widget: changed the page
 - `046.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `047.png` normal: Settings › Make it yours › Theme, Follow phone (over the page)
-  - Theme, Follow phone: opened a dialog
-- `048.png` normal: Settings › Make it yours › App colour (a list of 10)
-  - App colour: opened a list of 10 choices
-- `049.png` normal: Settings › Make it yours › Accent (a list of 10)
+- `047.png` normal: Settings › Make it yours › Match the app (switched)
+  - Match the app: switched (no change shown), then back
+- `048.png` normal: Settings › Make it yours › Light (switched)
+  - Light: switched on, then back
+- `049.png` normal: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: changed the page
+- `050.png` normal: Settings › Make it yours › Dark (switched)
+  - Dark: switched (no change shown), then back
+- `051.png` normal: Settings › Make it yours › App colour (over the page)
+  - App colour: changed the page
+- `052.png` normal: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `050.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `053.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `051.png` normal: Settings › Make it yours › Home Assistant colour (over the page)
+- `054.png` normal: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `052.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+- `055.png` normal: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `053.png` normal: Settings › Make it yours › Corners, Round (over the page)
+- `056.png` normal: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `054.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+- `057.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `055.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `058.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `056.png` normal: Settings › Accessibility
+- `059.png` normal: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `057.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+- `060.png` normal: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `058.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `061.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `059.png` normal: Settings › Accessibility › Bigger buttons (switched)
+- `062.png` normal: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `060.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `063.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `061.png` normal: Settings › Accessibility › No swiping (switched)
+- `064.png` normal: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `062.png` normal: Settings › Accessibility › Less motion (switched)
+- `065.png` normal: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `063.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `066.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `064.png` normal: Settings › Accessibility › Messages stay longer (switched)
+- `067.png` normal: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
