@@ -77,6 +77,11 @@ pub type GotText = Box<dyn FnOnce(Option<String>) + Send>;
 
 /// What the screens need from the phone besides what To Do's logic needs (the shell on Android).
 pub trait AppPhone: Phone {
+    /// Android handed the open app a new intent (a shortcut, a widget, a join link) since this was last asked:
+    /// where it asks to open (or None for a plain open). None when nothing new came.
+    fn new_opening(&self) -> Option<Option<String>> {
+        None
+    }
     /// Opens a link (the privacy policy, feedback, Help).
     fn open_link(&self, _url: &str) {}
     /// One of Android's own settings pages (`notifications`, `exact_alarms`, `app`, `accessibility`).
@@ -347,13 +352,14 @@ impl Ui {
             accent: ACCENT,
             phone_country: self.country.clone(),
             today: today(),
-            licence: "GPL-3.0".into(),
+            licence: "GPL-3.0-only".into(),
             credits: pages::credits(),
             internet: true,
             your_data: vec![],
             lock: (t.lock.on, t.lock.after_ms),
             online: vec![],
             phone_first_day: self.first_day.get(),
+            privacy: Default::default(),
         }
     }
 }
@@ -3697,6 +3703,10 @@ fn wire_settings(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
                     open_colour(&win, &title, key, &palette, chosen);
                 }
             }
+            // Transfer between devices' buttons and What's stored (Plenty Core 0.32.0): To Do's own answers
+            Tapped::Move(m) => settings_action(&win, &mut s, phone.as_ref(), m.id(), Some(row.base())),
+            // Help and About's links (Plenty Software, Help, the privacy policy)
+            Tapped::Open(url) => phone.open_link(&url),
             Tapped::Nothing => {}
         }
         if win.get_screen() == 1 {
@@ -3995,6 +4005,17 @@ fn wire_start(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) 
                         return;
                     }
                     todo_logic::connect::clear_change_notes(phone2.as_ref(), &s.t());
+                    // something new from Android while To Do was open (a shortcut, a widget, a join link): handled
+                    // as at start, once first open is done
+                    let first_open = matches!(win.get_screen(), 2 | 8);
+                    if let Some(Some(place)) = phone2.new_opening().filter(|_| !first_open) {
+                        if let Some(link) = place.strip_prefix(JOIN_PLACE) {
+                            start_join(&win, &mut s, phone2.as_ref(), link);
+                        } else {
+                            open_at(&win, &mut s, phone2.as_ref(), &place);
+                        }
+                        return;
+                    }
                     if win.get_dialog() == 0 && win.get_menu() == 0 {
                         refresh(&win, &mut s, phone2.as_ref());
                     }

@@ -1,19 +1,21 @@
-**Plenty To Do 0.21.0 (beta)**
+**Plenty To Do 0.22.0 (beta)**
 
-Rewritten in Rust on Plenty Core. Everything is where it was, and your lists, to-dos, settings, look, App lock, recycle bin, Plenty Connect, sync folder and pairings come across by themselves when you update. Reminders keep coming, even before you open the app.
+A fix-up release, on the same shared code as every other Plenty app. Your lists, to-dos, reminders and settings stay as they are when you update.
+
+Fixed:
+
+- **Settings rows that did nothing now work**: Permissions' Notifications, Alarms and reminders and Camera ask Android again, and Make it yours › Add the Today widget adds it.
+- **Rows no longer overlap** in Permissions and elsewhere, at any text size, and pages no longer run under the gesture bar on small phones.
+- **Transfer between devices**: Save to a folder, Share, Send to a device nearby, From a file, Scan another device's code and What's stored all do what they say.
+- **Help, Plenty Software and the privacy policy** in Settings open their pages.
+- **A shortcut, a widget or a Plenty Connect link** opens the right place even while To Do is already open.
+- Swiping over a text box no longer brings up the keyboard; tap it to type.
+
+Changed:
+
+- Settings' own section is called **To Do**, like the other apps' sections.
 
 New:
 
-- **Home-screen widgets**: Today, and any one list, with ticks you can tap.
-- **Shortcuts and a tile**: New to-do and Shopping when you hold the icon, and a New to-do tile in Quick Settings.
-- **Delete when you've selected lists**, with Undo.
-- **.ics and Markdown**: export your lists to a calendar file or Markdown, and bring them in again.
-- **Choose what To Do sends to Plenty Connect**: lists and their to-dos, shopping lists, and To Do's settings, each with its own switch (Settings › Plenty Connect), with a note of what stays on this phone.
-
-You may also notice:
-
-- Today and the smart lists leave out shopping lists, and Coming up is the next 7 days.
-- A time on a day the clocks change stays the time you picked.
-- Backups keep the newest 7 daily ones or 4 weekly ones (or as many as you choose).
-- Sync with another device and Sync through a folder keep working with phones still on 0.20.4.
-- Moving a to-do inside a list is Move earlier and Move later (hold the to-do), not dragging.
+- **About** shows the version of the shared Plenty code, and Privacy is the last row.
+- **Backups** keep the recycle bin, so a to-do brought back from a backup goes back to the bin if that's where it was.

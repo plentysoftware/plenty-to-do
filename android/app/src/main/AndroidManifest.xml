@@ -16,14 +16,16 @@
         android:allowBackup="false" android:extractNativeLibs="false" android:appCategory="productivity">
         <!-- the Rust library plenty-shell loads when the app isn't open (reminders, widgets, the door, sync) -->
         <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_to_do" />
-        <activity android:name="android.app.NativeActivity" android:exported="true" android:label="@string/app_home_name"
+        <!-- plenty-shell's PlentyActivity (Android's NativeActivity, keeping a new intent handed to the open screen, so a
+             shortcut, widget or share while To Do is open isn't lost; Plenty Core 0.16.0) -->
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
             android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
             <meta-data android:name="android.app.lib_name" android:value="plenty_to_do" />
         </activity>
         <!-- 0.20.4's main activity's name, kept so home-screen icons keep working -->
         <activity-alias android:name="org.plentysoftware.todo.MainActivity" android:exported="true"
-            android:label="@string/app_home_name" android:targetActivity="android.app.NativeActivity">
+            android:label="@string/app_home_name" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
             <meta-data android:name="android.app.lib_name" android:value="plenty_to_do" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
