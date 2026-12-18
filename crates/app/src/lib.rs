@@ -3704,7 +3704,9 @@ fn wire_settings(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
                 }
             }
             // Transfer between devices' buttons and What's stored (Plenty Core 0.32.0): To Do's own answers
-            Tapped::Move(m) => settings_action(&win, &mut s, phone.as_ref(), m.id(), Some(row.base())),
+            Tapped::Move(m) => {
+                settings_action(&win, &mut s, phone.as_ref(), m.id(), Some(row.base()))
+            }
             // Help and About's links (Plenty Software, Help, the privacy policy)
             Tapped::Open(url) => phone.open_link(&url),
             Tapped::Nothing => {}
