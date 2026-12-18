@@ -1,9 +1,9 @@
 # household-rust: success
 
-- commit: 4d9a5c0a3e4de897070ac3544642e88d7de1e45c
+- commit: 1dd3b48399ef620bce00fde4d4ea2d1b151be6ca
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/50252792233
-- time: 2026-12-18T08:56:18Z
+- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/50262233545
+- time: 2026-12-18T09:34:08Z
 
 ## Errors
 ```
@@ -84,7 +84,7 @@ w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797583394796.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797585636235.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -94,7 +94,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 48s
+BUILD SUCCESSFUL in 2m 1s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.todo.debug before its first start (run-as)
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:rs_eipBtaBimwWwjvsM3KivNTHjlKOpGJg6Uv7Nq8XRiC_eQIw", "dev_1198Y6Ed.", "removed", null], ["s1:eCrrCkPQDGO6tdggqYGgNXs8XkzwFDXYHnOx-8mDuzO0w_ZpUd0", "dev__f97xlN0.", "on", null], ["s1:CE--YQCCzj1eEt2IPC5f5w70RpHxrZGQ6FQQnUH_mj-m4UIA37S0UbRFGLfly3tzo6G7DZwF", "dev_JQtijLYG.", "on", null]], "records": {"todo": {"dev_JQtijLYG.": 2, "dev__f97xlN0.": 2, "(other)": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:z-oidLIm6ZwF2W0WIBOPnpB4PvPL_MyEoFVC8KsYHQCEOLbN6w", "dev_mJxjWr-D.", "removed", null], ["s1:gkEaRo-dH3sdo5coXCWQU4wpGuUW99h3okK1dYz2uN4oD9j7WVM", "dev_cD3fg60_.", "on", null], ["s1:uqNIMTm-i0JdgwIqz8iIFHAWO1dNbRKt0P1p4hWZ04VXBtwFq2J8trz6xkXhWIATtMVUbYkf", "dev_Uxvavil3.", "on", null]], "records": {"todo": {"dev_Uxvavil3.": 2, "dev_cD3fg60_.": 2, "(other)": 1}}}
 - screenshots allowed in org.plentysoftware.todo.debug before its first start (run-as)
-- uninstalled and installed again: {"devices": [["s1:rs_eipBtaBimwWwjvsM3KivNTHjlKOpGJg6Uv7Nq8XRiC_eQIw", "dev_1198Y6Ed.", "removed", null], ["s1:eCrrCkPQDGO6tdggqYGgNXs8XkzwFDXYHnOx-8mDuzO0w_ZpUd0", "dev__f97xlN0.", "on", null], ["s1:CE--YQCCzj1eEt2IPC5f5w70RpHxrZGQ6FQQnUH_mj-m4UIA37S0UbRFGLfly3tzo6G7DZwF", "dev_JQtijLYG.", "on", null]], "records": {"todo": {"dev_JQtijLYG.": 2, "dev__f97xlN0.": 2, "(other)": 1}}}
+- uninstalled and installed again: {"devices": [["s1:z-oidLIm6ZwF2W0WIBOPnpB4PvPL_MyEoFVC8KsYHQCEOLbN6w", "dev_mJxjWr-D.", "removed", null], ["s1:gkEaRo-dH3sdo5coXCWQU4wpGuUW99h3okK1dYz2uN4oD9j7WVM", "dev_cD3fg60_.", "on", null], ["s1:uqNIMTm-i0JdgwIqz8iIFHAWO1dNbRKt0P1p4hWZ04VXBtwFq2J8trz6xkXhWIATtMVUbYkf", "dev_Uxvavil3.", "on", null]], "records": {"todo": {"dev_Uxvavil3.": 2, "dev_cD3fg60_.": 2, "(other)": 1}}}
 3 problems
 ```
