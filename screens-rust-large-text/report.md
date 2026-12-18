@@ -4,99 +4,195 @@
 
 None.
 
+The app's language: en-AU.
+
 ## large-text
 
 - `001.png` large-text: main screen
 - `002.png` large-text: Settings
 - `003.png` large-text: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `004.png` large-text: Settings › Plenty Connect › OK (over the page)
-  - OK: changed the page
-- `005.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
+- `004.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `006.png` large-text: Settings › Other ways to sync
+- `005.png` large-text: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `007.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+- `006.png` large-text: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `008.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `007.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `009.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
+- `008.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `010.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `009.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `011.png` large-text: Settings › Your data
+- `010.png` large-text: Settings › Your data
   - Your data: opened Your data
-- `012.png` large-text: Settings › Your data › Choose what to export (over the page)
+- `011.png` large-text: Settings › Your data › Choose what to export (over the page)
   - Choose what to export: opened a dialog
   - Choose what to import: opened another app or Android's own screen
-- `013.png` large-text: Settings › Your data › Transfer between devices
+- `012.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `014.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+- `013.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
   - Save to a folder: opened a dialog
-- `015.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
+- `014.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
   - Share: opened a dialog
-- `016.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `015.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
   - Scan another device's code: opened another app or Android's own screen
-- `017.png` large-text: Settings › Your data › Transfer between devices › OK (over the page)
+- `016.png` large-text: Settings › Your data › Transfer between devices › OK (over the page)
   - OK: changed the page
-- `018.png` large-text: Settings › Your data › What's stored (over the page)
+- `017.png` large-text: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `019.png` large-text: Settings › Backups
+- `018.png` large-text: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `020.png` large-text: Settings › Backups › How often, Off (over the page)
+- `019.png` large-text: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `021.png` large-text: Settings › Backups › Keep, The newest 7 (a list of 9)
+- `020.png` large-text: Settings › Backups › Keep, The newest 7 (a list of 9)
   - Keep, The newest 7: opened a list of 9 choices
-- `022.png` large-text: Settings › Backups › Password for backups (switched)
-  - Password for backups: switched on, then back
-- `023.png` large-text: Settings › Backups › Cancel (over the page)
-  - Cancel: changed the page
-- `024.png` large-text: Settings › Backups › Back up now, Never (over the page)
+- `021.png` large-text: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched (no change shown), then back
+- `022.png` large-text: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
   - Restore from a backup: opened another app or Android's own screen
-- `025.png` large-text: Settings › Recycle bin
+- `023.png` large-text: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `026.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+- `024.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `027.png` large-text: Settings › Recycle bin › Cancel (over the page)
+- `025.png` large-text: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `028.png` large-text: Settings › Lists and look
+- `026.png` large-text: Settings › Lists and look
   - Lists and look: opened Lists and look
-- `029.png` large-text: Settings › Lists and look › Look, Sticky notes (over the page)
+- `027.png` large-text: Settings › Lists and look › Look, Sticky notes (over the page)
   - Look, Sticky notes: opened a dialog
-- `030.png` large-text: Settings › Lists and look › Sort, Custom (over the page)
+- `028.png` large-text: Settings › Lists and look › Sort, Custom (over the page)
   - Sort, Custom: opened a dialog
-- `031.png` large-text: Settings › Lists and look › View, Grid (over the page)
+- `029.png` large-text: Settings › Lists and look › View, Grid (over the page)
   - View, Grid: opened a dialog
-- `032.png` large-text: Settings › Lists and look › New to-dos go, At the top (over the page)
+- `030.png` large-text: Settings › Lists and look › New to-dos go, At the top (over the page)
   - New to-dos go, At the top: opened a dialog
-- `033.png` large-text: Settings › Lists and look › Move ticked to-dos to the bottom (switched)
+- `031.png` large-text: Settings › Lists and look › Move ticked to-dos to the bottom (switched)
   - Move ticked to-dos to the bottom: switched on, then back
-- `034.png` large-text: Settings › Lists and look › Always show the Shopping tab. It shows by itself once there's a shopping list (switched)
-  - Always show the Shopping tab. It shows by itself once there's a shopping list: switched (no change shown), then back
-- `035.png` large-text: Settings › Lists and look › Always show the Shopping tab (switched)
-  - Always show the Shopping tab: switched (no change shown), then back
-- `036.png` large-text: Settings › Home Assistant
-  - Home Assistant: opened Home Assistant
-- `037.png` large-text: Settings › Home Assistant › Home Assistant, Needs Plenty Connect
-  - Home Assistant, Needs Plenty Connect: opened Plenty Connect
-- `038.png` large-text: Settings › Notifications
+- `032.png` large-text: Settings › Lists and look › Always show the Shopping tab. It shows by itself once there's a shopping list (switched)
+  - Always show the Shopping tab. It shows by itself once there's a shopping list: switched on, then back
+- `033.png` large-text: Settings › Lists and look › Always show the Shopping tab (switched)
+  - Always show the Shopping tab: switched on, then back
+  - Home Assistant: did nothing on screen
+- `034.png` large-text: Settings › Notifications
   - Notifications: opened Notifications
-- `039.png` large-text: Settings › Notifications › Reminder time for a day, 9:00 am (over the page)
+- `035.png` large-text: Settings › Notifications › Remind me (switched)
+  - Remind me: switched on, then back
+- `036.png` large-text: Settings › Notifications › Reminder time for a day, 9:00 am (over the page)
   - Reminder time for a day, 9:00 am: opened a dialog
-- `040.png` large-text: Settings › Notifications › When someone changes a list (switched)
+- `037.png` large-text: Settings › Notifications › When someone changes a list (switched)
   - When someone changes a list: switched on, then back
-- `041.png` large-text: Settings › Notifications › When a new list is added (switched)
+- `038.png` large-text: Settings › Notifications › When a new list is added (switched)
   - When a new list is added: switched on, then back
   - Notification settings: opened another app or Android's own screen
-- `042.png` large-text: Settings › Permissions
+- `039.png` large-text: Settings › Permissions
   - Permissions: opened Permissions
-  - Notifications, Allowed. Reminders when a to-do is due, and a quiet note when someone changes one of your lists.: did nothing on screen
-  - Alarms and reminders, Not allowed. Android may hold reminders back a few minutes to save battery. Allowing alarms and reminders makes them arrive on the minute.: did nothing on screen
-  - Camera, Not allowed. Only to scan a QR code: moving your data, sending a list once, joining Plenty Connect or pairing your other phone. No photos are taken or kept.: did nothing on screen
+  - Notifications, Allowed. Reminders when a to-do is due, and a quiet note when someone changes one of your lists.: opened another app or Android's own screen
+  - Alarms and reminders, Not allowed. Android may hold reminders back a few minutes to save battery. Allowing alarms and reminders makes them arrive on the minute.: opened another app or Android's own screen
+  - Camera, Not allowed. Only to scan a QR code: moving your data, sending a list once, joining Plenty Connect or pairing your other phone. No photos are taken or kept.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
+- `040.png` large-text: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `041.png` large-text: Settings › Make it yours › Add the Today widget (over the page)
+  - Add the Today widget: changed the page
+- `042.png` large-text: Settings › Make it yours › Add a list widget (over the page)
+  - Add a list widget: changed the page
+- `043.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `044.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `045.png` large-text: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+  - Accent: did nothing on screen
+- `046.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `047.png` large-text: Settings › Make it yours › Home Assistant colour (over the page)
+  - Home Assistant colour: opened a dialog
+- `048.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `049.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `050.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+  - Names under the tabs, Always: did nothing on screen
+- `051.png` large-text: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `052.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `053.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `054.png` large-text: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `055.png` large-text: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `056.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `057.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `058.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `059.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `060.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `061.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `062.png` large-text: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `063.png` large-text: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `064.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `065.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `066.png` large-text: Settings › Language and region
+  - Language and region: opened Language and region
+- `067.png` large-text: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `068.png` large-text: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+  - Region, As the phone: Australia: opened a list of 9 choices
+- `069.png` large-text: Settings › Language and region › Format
+  - Format: opened Format
+- `070.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `071.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `072.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `073.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `074.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `075.png` large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
+  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `076.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `077.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `078.png` large-text: Settings › Format
+  - Format: opened Format
+- `079.png` large-text: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `080.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `081.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `082.png` large-text: Settings › Privacy and security › Share what's due today (switched)
+  - Share what's due today: switched on, then back
+  - Help: opened another app or Android's own screen
+- `083.png` large-text: Settings › About
+  - About: opened About
+- `084.png` large-text: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `085.png` large-text: Settings › About › Core version, 0.31.2 (over the page)
+  - Core version, 0.31.2: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
