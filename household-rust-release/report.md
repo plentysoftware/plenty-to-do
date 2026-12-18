@@ -2,44 +2,18 @@
 
 ## Problems
 
-- The screenshot for **light: first open 1** came out empty
-- The screenshot for **light: first open 2** came out empty
-- The screenshot for **light: first open 3** came out empty
-- The screenshot for **light: first open 4** came out empty
-- The screenshot for **light: first open 5** came out empty
-- The screenshot for **light: first open 6** came out empty
-- The screenshot for **light: first open 7** came out empty
-- The screenshot for **light: first open 8** came out empty
-- The screenshot for **light: main screen** came out empty
-- The screenshot for **light: main screen: Planner. Plain cards with a progress bar, on plum and lavender** came out empty
-- The screenshot for **light: main screen: Planner. Plain cards with a progress bar, on plum and lavender > Sticky notes. Each list a coloured sticky note, on charcoal and yellow (changed)** came out empty
-- The screenshot for **light: settings** came out empty
-- The screenshot for **Settings > Start fresh** came out empty
-- Nothing happened after tapping **Settings > Start fresh > Sticky notes. Each list a coloured sticky note, on charcoal and yellow. Selected**
-- The screenshot for **Settings > Start fresh > Planner. Plain cards with a progress bar, on plum and lavender (changed)** came out empty
-- The screenshot for **Settings > Start fresh > Carry on** came out empty
-- The screenshot for **Settings > Start fresh > Carry on > Settings** came out empty
-- The screenshot for **Settings > Start fresh > Carry on > New to-do** came out empty
-- Nothing happened after tapping **Settings > Start fresh > Carry on > Today**
-- The screenshot for **Settings > Start fresh > Carry on > Lists** came out empty
-- The screenshot for **Settings > Start fresh > Carry on > Shopping** came out empty
-- The screenshot for **reinstalled: first open 1** came out empty
-- The screenshot for **reinstalled: after Use Plenty Connect** came out empty
-- The screenshot for **reinstalled: first open 2** came out empty
-- The screenshot for **reinstalled: first open 3** came out empty
-- The screenshot for **reinstalled: first open 4** came out empty
-- The screenshot for **reinstalled: first open 5** came out empty
-- The screenshot for **reinstalled: first open 6** came out empty
-- The screenshot for **reinstalled: first open 7** came out empty
-- The screenshot for **reinstalled: first open 8** came out empty
-- The screenshot for **reinstalled: main screen** came out empty
-- The screenshot for **Plenty Connect page: no Disconnect this app** came out empty
-- Leave and join again: no "Disconnect this app" on the Plenty Connect page (see the picture)
+- Nothing happened after tapping **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes**
+- Reinstall: the new install didn't get a device of its own (it would write over the old install's things)
+- Leave and join again: the app wasn't joined to Plenty Connect after the reinstall (its Plenty Connect page offers to join)
+- screenshots allowed in org.plentysoftware.todo before its first start (su)
+
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 
 ## Plenty Connect app first
 
+
+- screenshots allowed in org.plentysoftware.connect before its first start (su)
 
 ![Plenty Connect app: joined](shots/001-plenty-connect-app-joined.png)  
 Plenty Connect app: joined
@@ -50,125 +24,136 @@ Plenty Connect app: joined
 ## light
 
 
-![light: first open 1](shots/002-light-first-open-1.png)  
-light: first open 1
-
-![light: first open 2](shots/003-light-first-open-2.png)  
-light: first open 2
-
-![light: first open 3](shots/004-light-first-open-3.png)  
-light: first open 3
-
-![light: first open 4](shots/005-light-first-open-4.png)  
-light: first open 4
-
-![light: first open 5](shots/006-light-first-open-5.png)  
-light: first open 5
-
-![light: first open 6](shots/007-light-first-open-6.png)  
-light: first open 6
-
-![light: first open 7](shots/008-light-first-open-7.png)  
-light: first open 7
-
-![light: first open 8](shots/009-light-first-open-8.png)  
-light: first open 8
-
-![light: main screen](shots/010-light-main-screen.png)  
+![light: main screen](shots/002-light-main-screen.png)  
 light: main screen
 
-![light: main screen: Planner. Plain cards with a progress bar, on plum and lavender](shots/011-light-main-screen-planner-plain-cards-with-a-progress-bar-on.png)  
-light: main screen: Planner. Plain cards with a progress bar, on plum and lavender
+![light: tab Today](shots/003-light-tab-today.png)  
+light: tab Today
 
-- light: main screen: opened Planner. Plain cards with a progress bar, on plum and lavender
+![light: tab Lists](shots/004-light-tab-lists.png)  
+light: tab Lists
 
-![light: main screen: Planner. Plain cards with a progress bar, on plum and lavender > Sticky notes. Each list a coloured sticky note, on charcoal and yellow (changed)](shots/012-light-main-screen-planner-plain-cards-with-a-progress-bar-on.png)  
-light: main screen: Planner. Plain cards with a progress bar, on plum and lavender > Sticky notes. Each list a coloured sticky note, on charcoal and yellow (changed)
+![light: tab Lists: To do, Nothing on it yet](shots/005-light-tab-lists-to-do-nothing-on-it-yet.png)  
+light: tab Lists: To do, Nothing on it yet
 
-![light: settings](shots/013-light-settings.png)  
+- light: tab Lists: opened To do, Nothing on it yet
+
+![light: tab Lists: To do, Nothing on it yet > Change list (changed)](shots/006-light-tab-lists-to-do-nothing-on-it-yet-change-list-changed.png)  
+light: tab Lists: To do, Nothing on it yet > Change list (changed)
+
+![light: tab Lists: To do, Nothing on it yet > More options (changed)](shots/007-light-tab-lists-to-do-nothing-on-it-yet-more-options-changed.png)  
+light: tab Lists: To do, Nothing on it yet > More options (changed)
+
+![light: tab Shopping](shots/008-light-tab-shopping.png)  
+light: tab Shopping
+
+![light: tab Shopping: Groceries, Household, Nothing on it yet](shots/009-light-tab-shopping-groceries-household-nothing-on-it-yet.png)  
+light: tab Shopping: Groceries, Household, Nothing on it yet
+
+- light: tab Shopping: opened Groceries, Household, Nothing on it yet
+
+![light: tab Shopping: Groceries, Household, Nothing on it yet > Change list (changed)](shots/010-light-tab-shopping-groceries-household-nothing-on-it-yet-cha.png)  
+light: tab Shopping: Groceries, Household, Nothing on it yet > Change list (changed)
+
+![light: tab Shopping: Groceries, Household, Nothing on it yet > More options (changed)](shots/011-light-tab-shopping-groceries-household-nothing-on-it-yet-mor.png)  
+light: tab Shopping: Groceries, Household, Nothing on it yet > More options (changed)
+
+![light: top bar Sort](shots/012-light-top-bar-sort.png)  
+light: top bar Sort
+
+![light: top bar More options](shots/013-light-top-bar-more-options.png)  
+light: top bar More options
+
+![light: top bar Pinned](shots/014-light-top-bar-pinned.png)  
+light: top bar Pinned
+
+![light: settings](shots/015-light-settings.png)  
 light: settings
 
-![Settings > Start fresh](shots/014-settings-start-fresh.png)  
-Settings > Start fresh
+![Settings > Plenty Connect](shots/016-settings-plenty-connect.png)  
+Settings > Plenty Connect
 
-- Settings > Start fresh: opened a new screen
+- Settings > Plenty Connect: opened a new screen
 
-- Settings > Start fresh > Sticky notes. Each list a coloured sticky note, on charcoal and yellow. Selected: **nothing happened**
+- Settings > Plenty Connect > Sync now: changed something on the page
 
-- Settings > Start fresh > Planner. Plain cards with a progress bar, on plum and lavender: changed something on the page
+![Settings > Plenty Connect > Sync now (changed)](shots/017-settings-plenty-connect-sync-now-changed.png)  
+Settings > Plenty Connect > Sync now (changed)
 
-![Settings > Start fresh > Planner. Plain cards with a progress bar, on plum and lavender (changed)](shots/015-settings-start-fresh-planner-plain-cards-with-a-progress-bar.png)  
-Settings > Start fresh > Planner. Plain cards with a progress bar, on plum and lavender (changed)
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/018-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes
 
-![Settings > Start fresh > Carry on](shots/016-settings-start-fresh-carry-on.png)  
-Settings > Start fresh > Carry on
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
 
-- Settings > Start fresh > Carry on: opened a new screen
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
 
-![Settings > Start fresh > Carry on > Settings](shots/017-settings-start-fresh-carry-on-settings.png)  
-Settings > Start fresh > Carry on > Settings
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
 
-- Settings > Start fresh > Carry on > Settings: opened a new screen
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)](shots/019-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)
 
-![Settings > Start fresh > Carry on > New to-do](shots/018-settings-start-fresh-carry-on-new-to-do.png)  
-Settings > Start fresh > Carry on > New to-do
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
 
-- Settings > Start fresh > Carry on > New to-do: opened a new screen
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)](shots/020-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)
 
-- Settings > Start fresh > Carry on > Today: **nothing happened**
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
 
-![Settings > Start fresh > Carry on > Lists](shots/019-settings-start-fresh-carry-on-lists.png)  
-Settings > Start fresh > Carry on > Lists
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)](shots/021-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)
 
-- Settings > Start fresh > Carry on > Lists: opened a new screen
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
 
-![Settings > Start fresh > Carry on > Shopping](shots/020-settings-start-fresh-carry-on-shopping.png)  
-Settings > Start fresh > Carry on > Shopping
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)](shots/022-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)
 
-- Settings > Start fresh > Carry on > Shopping: opened a new screen
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
+
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)](shots/023-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)
+
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
+
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)](shots/024-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)
+
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
+
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)](shots/025-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)
+
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
+
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)](shots/026-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)
+
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
+
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)](shots/027-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)
+
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Lists and their to-dos](shots/028-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Lists and their to-dos
+
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Lists and their to-dos: opened a new screen
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:KIJSUW3u4A2DODDNN5TcvN04VYrM70kiMc-LSPZGmxN6U9Wxig", "dev_voMHQ0w0.", "removed", null], ["s1:8kvWZ4_BxY7Q4jMt8DDmG-dplGOUtZqBVCWCHM6F7aQUSVb1Q0s", "dev_jFiJGKOW.", "on", null], ["s1:q2TzWoeSwsuCfJdsbPYO7rQ_EqU9P4Hbay4fRCTgXPc8ZnYN3E7Qw2ZzgwefthVQ2a20YsTg", "dev_9gO-nO4m.", "on", null]], "records": {"todo": {"dev_9gO-nO4m.": 2, "dev_jFiJGKOW.": 2, "(other)": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:72iv3maOx6Lv8jzxZ3e2PVbDxlwjkbgvvCskkxoUbccql6QQRQ", "dev_IVZBaXrv.", "removed", null], ["s1:trCXmIqWkxkSgHZBY1bPkq-DJmFZlfwj19Nc5s9LJocfQtTJs2s", "dev_LlfLLpcl.", "on", null], ["s1:zitV2rl2KM88hCSYen5Q0tzqQZMtNf5PinmXJn6ZlnwU14IknDA3qov3w0xZ-I52V5l5zAEo", "dev_lywcB2W_.", "on", null]], "records": {"todo": {"dev_LlfLLpcl.": 2, "dev_lywcB2W_.": 2, "(other)": 1}}}
 
-![reinstalled: first open 1](shots/021-reinstalled-first-open-1.png)  
-reinstalled: first open 1
+- screenshots allowed in org.plentysoftware.todo before its first start (su)
 
-![reinstalled: after Use Plenty Connect](shots/022-reinstalled-after-use-plenty-connect.png)  
-reinstalled: after Use Plenty Connect
+- uninstalled and installed again: {"devices": [["s1:72iv3maOx6Lv8jzxZ3e2PVbDxlwjkbgvvCskkxoUbccql6QQRQ", "dev_IVZBaXrv.", "removed", null], ["s1:trCXmIqWkxkSgHZBY1bPkq-DJmFZlfwj19Nc5s9LJocfQtTJs2s", "dev_LlfLLpcl.", "on", null], ["s1:zitV2rl2KM88hCSYen5Q0tzqQZMtNf5PinmXJn6ZlnwU14IknDA3qov3w0xZ-I52V5l5zAEo", "dev_lywcB2W_.", "on", null]], "records": {"todo": {"dev_LlfLLpcl.": 2, "dev_lywcB2W_.": 2, "(other)": 1}}}
 
-![reinstalled: first open 2](shots/023-reinstalled-first-open-2.png)  
-reinstalled: first open 2
-
-![reinstalled: first open 3](shots/024-reinstalled-first-open-3.png)  
-reinstalled: first open 3
-
-![reinstalled: first open 4](shots/025-reinstalled-first-open-4.png)  
-reinstalled: first open 4
-
-![reinstalled: first open 5](shots/026-reinstalled-first-open-5.png)  
-reinstalled: first open 5
-
-![reinstalled: first open 6](shots/027-reinstalled-first-open-6.png)  
-reinstalled: first open 6
-
-![reinstalled: first open 7](shots/028-reinstalled-first-open-7.png)  
-reinstalled: first open 7
-
-![reinstalled: first open 8](shots/029-reinstalled-first-open-8.png)  
-reinstalled: first open 8
-
-- uninstalled and installed again: {"devices": [["s1:KIJSUW3u4A2DODDNN5TcvN04VYrM70kiMc-LSPZGmxN6U9Wxig", "dev_voMHQ0w0.", "removed", null], ["s1:8kvWZ4_BxY7Q4jMt8DDmG-dplGOUtZqBVCWCHM6F7aQUSVb1Q0s", "dev_jFiJGKOW.", "on", null], ["s1:q2TzWoeSwsuCfJdsbPYO7rQ_EqU9P4Hbay4fRCTgXPc8ZnYN3E7Qw2ZzgwefthVQ2a20YsTg", "dev_9gO-nO4m.", "removed", "dev_rxZOIIb2UTdR"], ["s1:q2TzWoeSwsuCfJdsbPYO7rQ_EqU9P4Hbay4fRCTgXPc8ZnYN3E7Qw2ZzgwefthVQ2a20YsTg", "dev_rxZOIIb2.", "on", null]], "records": {"todo": {"dev_jFiJGKOW.": 2, "dev_rxZOIIb2.": 2, "(other)": 1}}}
-
-![reinstalled: main screen](shots/030-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/029-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/031-plenty-connect-page.png)  
+![Plenty Connect page](shots/030-plenty-connect-page.png)  
 Plenty Connect page
 
-![Plenty Connect page: no Disconnect this app](shots/032-plenty-connect-page-no-disconnect-this-app.png)  
+![Plenty Connect page: no Disconnect this app](shots/031-plenty-connect-page-no-disconnect-this-app.png)  
 Plenty Connect page: no Disconnect this app
 # The test household
 
@@ -187,5 +172,5 @@ Plenty Connect page: no Disconnect this app
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.33.0 on port 8787, data in /tmp/household-sUztUE
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-Kvp9Wx
 ```
