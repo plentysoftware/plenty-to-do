@@ -195,6 +195,13 @@ fn backup_into(
 }
 
 impl crate::AppPhone for Android<'static> {
+    fn genuine(&self) -> Option<bool> {
+        match plenty_privacy::genuine::verdict(&plenty_shell::signer::digests(self.0)) {
+            plenty_privacy::genuine::Genuine::Yes => Some(true),
+            plenty_privacy::genuine::Genuine::NotOurs => Some(false),
+            plenty_privacy::genuine::Genuine::Unknown => None,
+        }
+    }
     fn new_opening(&self) -> Option<Option<String>> {
         plenty_shell::widget::took_new_intent(self.0).then(|| opened_place(self.0))
     }
@@ -477,6 +484,9 @@ fn other_sync_here(
 
 /// To Do's background jobs: a sync (Plenty Connect, then the sync folder), and a backup when one is due.
 fn background_hook(job: &str, p: &ShellPhone) -> bool {
+    // offline mode, the proxy and What this app sent hold for a job run without the app open too
+    crate::sent_dir(p.files());
+    let _ = crate::apply_outside(&kept::lock(&kept::kept(p.files().as_deref(), now())).shared);
     let files = p.files();
     let k = kept::kept(files.as_deref(), now());
     let phone = Hook(p);
@@ -700,6 +710,7 @@ fn android_main(app: slint::android::AndroidApp) {
     let Ok(phone) = ShellPhone::kept(&app2) else {
         return;
     };
+    crate::sent_dir(phone.files());
     OPEN.store(true, Ordering::Relaxed);
     let files = phone.files();
     let opened = opened_place(phone);
