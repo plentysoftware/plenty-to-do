@@ -732,6 +732,8 @@ fn open_list(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, name: &str) {
     win.set_add_text(SharedString::new());
     show_list(win, st, phone);
     win.set_screen(4);
+    // two columns: the list opened beside the others is where Back goes
+    win.invoke_take_back_focus();
 }
 
 fn share_words(st: &Ui, share: &str) -> String {
@@ -1921,7 +1923,7 @@ pub fn run(
         let app = move || st2.borrow().ctx().app;
         let p2 = phone.clone();
         let open_link = move |u: &str| {
-            let _ = p2.open_link(u);
+            p2.open_link(u);
         };
         help::wire(win, app, open_link, |w: &TodoWindow, t: String| {
             say(w, Some(t))
