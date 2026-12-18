@@ -141,11 +141,11 @@ Settings > Plenty Connect > Sync in the background, Every 15 minutes > Lists and
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:72iv3maOx6Lv8jzxZ3e2PVbDxlwjkbgvvCskkxoUbccql6QQRQ", "dev_IVZBaXrv.", "removed", null], ["s1:trCXmIqWkxkSgHZBY1bPkq-DJmFZlfwj19Nc5s9LJocfQtTJs2s", "dev_LlfLLpcl.", "on", null], ["s1:zitV2rl2KM88hCSYen5Q0tzqQZMtNf5PinmXJn6ZlnwU14IknDA3qov3w0xZ-I52V5l5zAEo", "dev_lywcB2W_.", "on", null]], "records": {"todo": {"dev_LlfLLpcl.": 2, "dev_lywcB2W_.": 2, "(other)": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:cqfXq64D_qxoXdKIAD6s7xJHpiIZbZog-3GsxVGs5DAirt2C6Q", "dev_nX50tFKa.", "removed", null], ["s1:a0YXlLOb6NKSphXIgNG1JG2jBMax5CEhQxHA0sh0pmxoDDstT00", "dev_Yg0PgUhk.", "on", null], ["s1:Wr7dt2TJYP22MjXWH14pjS8Q7H8U4N3h-xtVP27Lbwz_JGSCdNeDvScsJ95mxTpnEmHDf6I6", "dev_meje2aBC.", "on", null]], "records": {"todo": {"dev_Yg0PgUhk.": 2, "dev_meje2aBC.": 2, "(other)": 1}}}
 
 - screenshots allowed in org.plentysoftware.todo before its first start (su)
 
-- uninstalled and installed again: {"devices": [["s1:72iv3maOx6Lv8jzxZ3e2PVbDxlwjkbgvvCskkxoUbccql6QQRQ", "dev_IVZBaXrv.", "removed", null], ["s1:trCXmIqWkxkSgHZBY1bPkq-DJmFZlfwj19Nc5s9LJocfQtTJs2s", "dev_LlfLLpcl.", "on", null], ["s1:zitV2rl2KM88hCSYen5Q0tzqQZMtNf5PinmXJn6ZlnwU14IknDA3qov3w0xZ-I52V5l5zAEo", "dev_lywcB2W_.", "on", null]], "records": {"todo": {"dev_LlfLLpcl.": 2, "dev_lywcB2W_.": 2, "(other)": 1}}}
+- uninstalled and installed again: {"devices": [["s1:cqfXq64D_qxoXdKIAD6s7xJHpiIZbZog-3GsxVGs5DAirt2C6Q", "dev_nX50tFKa.", "removed", null], ["s1:a0YXlLOb6NKSphXIgNG1JG2jBMax5CEhQxHA0sh0pmxoDDstT00", "dev_Yg0PgUhk.", "on", null], ["s1:Wr7dt2TJYP22MjXWH14pjS8Q7H8U4N3h-xtVP27Lbwz_JGSCdNeDvScsJ95mxTpnEmHDf6I6", "dev_meje2aBC.", "on", null]], "records": {"todo": {"dev_Yg0PgUhk.": 2, "dev_meje2aBC.": 2, "(other)": 1}}}
 
 ![reinstalled: main screen](shots/029-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -172,5 +172,5 @@ Plenty Connect page: no Disconnect this app
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-Kvp9Wx
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-rWUdMv
 ```
