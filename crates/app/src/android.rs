@@ -195,12 +195,24 @@ fn backup_into(
 }
 
 impl crate::AppPhone for Android<'static> {
+    fn join_host(
+        &self,
+        app: &str,
+        joined: Box<dyn Fn() -> bool>,
+        join: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>>,
+        syncs: Vec<String>,
+    ) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
+        let host = plenty_shell::join::ShellJoin::new(
+            self.0,
+            app,
+            move || joined(),
+            move |l, now| join(l, now),
+        )
+        .with_syncs(syncs);
+        Some(Rc::new(host))
+    }
     fn genuine(&self) -> Option<bool> {
-        match plenty_privacy::genuine::verdict(&plenty_shell::signer::digests(self.0)) {
-            plenty_privacy::genuine::Genuine::Yes => Some(true),
-            plenty_privacy::genuine::Genuine::NotOurs => Some(false),
-            plenty_privacy::genuine::Genuine::Unknown => None,
-        }
+        plenty_shell::privacy_round::genuine(self.0)
     }
     fn new_opening(&self) -> Option<Option<String>> {
         plenty_shell::widget::took_new_intent(self.0).then(|| opened_place(self.0))
@@ -485,8 +497,10 @@ fn other_sync_here(
 /// To Do's background jobs: a sync (Plenty Connect, then the sync folder), and a backup when one is due.
 fn background_hook(job: &str, p: &ShellPhone) -> bool {
     // offline mode, the proxy and What this app sent hold for a job run without the app open too
-    crate::sent_dir(p.files());
-    let _ = crate::apply_outside(&kept::lock(&kept::kept(p.files().as_deref(), now())).shared);
+    plenty_shell::privacy_round::start(p.files(), crate::privacy_pieces());
+    let _ = plenty_shell::privacy_round::apply(
+        &kept::lock(&kept::kept(p.files().as_deref(), now())).shared,
+    );
     let files = p.files();
     let k = kept::kept(files.as_deref(), now());
     let phone = Hook(p);
@@ -710,7 +724,7 @@ fn android_main(app: slint::android::AndroidApp) {
     let Ok(phone) = ShellPhone::kept(&app2) else {
         return;
     };
-    crate::sent_dir(phone.files());
+    plenty_shell::privacy_round::start(phone.files(), crate::privacy_pieces());
     OPEN.store(true, Ordering::Relaxed);
     let files = phone.files();
     let opened = opened_place(phone);
