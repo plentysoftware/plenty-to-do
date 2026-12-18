@@ -1,92 +1,140 @@
-# household-rust-release: success
+# household-rust-release: failure
 
-- commit: 1dd3b48399ef620bce00fde4d4ea2d1b151be6ca
+- commit: 2d4a155fca4c316437eeefc0d8168aa603fd2de3
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/50262233545
-- time: 2026-12-18T09:24:35Z
+- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/50377806835
+- time: 2026-12-18T20:16:53Z
 
 ## Errors
 ```
+error: could not compile `plenty-to-do` (lib) due to 1 previous error
+note: If the build failed due to a missing target, you can run this command:
+note: 
+note:     rustup target install x86_64-linux-android
+
+--
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:buildRust' (registered in build file 'app/build.gradle.kts').
+> Process 'command 'bash'' finished with non-zero exit value 101
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:64 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:68:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:88:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:242:34 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:261:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:332:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:221:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:590:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:436:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+   Compiling stringprep v0.1.5
+   Compiling pdf-writer v0.16.0
+   Compiling i-slint-backend-android-activity v1.20.0 (/home/runner/work/plenty-to-do/slint/internal/backends/android-activity)
+   Compiling ureq-proto v0.7.2
+   Compiling scrypt v0.12.0
+   Compiling skia-safe v0.157.0
+   Compiling clru v0.6.3
+   Compiling hashlink v0.10.0
+   Compiling brotli-decompressor v5.0.3
+   Compiling webpki-roots v1.0.12
+   Compiling symphonia-bundle-flac v0.6.1
+   Compiling symphonia-format-isomp4 v0.6.1
+   Compiling symphonia-codec-aac v0.6.1
+   Compiling accesskit_consumer v0.39.3
+   Compiling symphonia-bundle-mp3 v0.6.1
+   Compiling symphonia-codec-pcm v0.6.1
+   Compiling aes v0.9.4
+   Compiling ecb v0.2.1
+   Compiling cbc v0.2.1
+   Compiling md-5 v0.11.0
+   Compiling glow v0.18.0
+   Compiling fallible-iterator v0.3.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling weezl v0.2.1
+   Compiling rangemap v1.9.0
+   Compiling utf8-zero v0.8.1
+   Compiling ureq v3.6.0
+   Compiling lopdf v0.48.0
+   Compiling rusqlite v0.37.0
+   Compiling symphonia v0.6.1
+   Compiling accesskit_android v0.9.1 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/vendor/accesskit_android-0.9.1)
+   Compiling age v0.13.0
+   Compiling plenty-pdf v0.33.0 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-pdf)
+   Compiling i-slint-backend-selector v1.20.0 (/home/runner/work/plenty-to-do/slint/internal/backends/selector)
+   Compiling plenty-protocol v0.33.0 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-protocol)
+   Compiling md-5 v0.10.6
+   Compiling qrcode v0.15.0
+   Compiling jiff-tzdb v0.1.10
+   Compiling plenty-photo v0.33.0 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-photo)
+   Compiling jiff-core v0.1.8
+   Compiling plenty-ui v0.33.0 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-ui)
+   Compiling jiff v0.2.46
+   Compiling plenty-privacy v0.33.0 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-privacy)
+   Compiling plenty-audio v0.33.0 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-audio)
+   Compiling plenty-sync v0.33.0 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-sync)
+   Compiling plenty-store v0.33.0 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-store)
+   Compiling slint-build v1.20.0 (/home/runner/work/plenty-to-do/slint/api/rs/build)
+   Compiling plenty-backup v0.33.0 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-backup)
+warning: i-slint-backend-android-activity@1.20.0: ANDROID_BUILD_TOOLS_VERSION environment variable is not set, using '37.0.0'.
+   Compiling plenty-shell v0.33.0 (/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-shell)
+   Compiling plenty-to-do v0.22.0 (/home/runner/work/plenty-to-do/plenty-to-do/crates/app)
+   Compiling todo v0.22.0 (/home/runner/work/plenty-to-do/plenty-to-do/crates/todo)
+   Compiling slint-macros v1.20.0 (/home/runner/work/plenty-to-do/slint/api/rs/macros)
+   Compiling slint v1.20.0 (/home/runner/work/plenty-to-do/slint/api/rs/slint)
+   Compiling todo-logic v0.22.0 (/home/runner/work/plenty-to-do/plenty-to-do/crates/logic)
+warning: plenty-to-do@0.22.0: The property 'rotation-angle' has been deprecated: Please use 'transform-rotation' instead
+warning: plenty-to-do@0.22.0:     --> /home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-ui/ui/plenty.slint:6304:175
+warning: plenty-to-do@0.22.0:      |
+warning: plenty-to-do@0.22.0: 6304 | ...px; height: 16px; y: (parent.height - self.height) / 2; rotation-angle: 90deg; accessible-role: none; }
+warning: plenty-to-do@0.22.0:      |                                                            ^^^^^^^^^^^^^^
+warning: plenty-to-do@0.22.0:      |
+warning: plenty-to-do@0.22.0: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
+warning: plenty-to-do@0.22.0:     --> /home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-ui/ui/plenty.slint:6377:13
+warning: plenty-to-do@0.22.0:      |
+warning: plenty-to-do@0.22.0: 6377 |             viewport-height: rows.preferred-height;
+warning: plenty-to-do@0.22.0:      |             ^^^^^^^^^^^^^^^
+error[E0599]: no method named `invoke_take_back_focus` found for reference `&slint_generatedTodoWindow::TodoWindow` in the current scope
+   --> src/lib.rs:736:9
+    |
+736 |     win.invoke_take_back_focus();
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `invoke_fo_backup` with a similar name
+    |
+736 -     win.invoke_take_back_focus();
+736 +     win.invoke_fo_backup();
+    |
 
-> Task :plenty-apps:commons:compileReleaseJavaWithJavac
-> Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
-> Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
-> Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
+For more information about this error, try `rustc --explain E0599`.
+warning: plenty-to-do@0.22.0: The property 'rotation-angle' has been deprecated: Please use 'transform-rotation' instead
+warning: plenty-to-do@0.22.0:     --> /home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-ui/ui/plenty.slint:6304:175
+warning: plenty-to-do@0.22.0:      |
+warning: plenty-to-do@0.22.0: 6304 | ...px; height: 16px; y: (parent.height - self.height) / 2; rotation-angle: 90deg; accessible-role: none; }
+warning: plenty-to-do@0.22.0:      |                                                            ^^^^^^^^^^^^^^
+warning: plenty-to-do@0.22.0:      |
+warning: plenty-to-do@0.22.0: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
+warning: plenty-to-do@0.22.0:     --> /home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-ui/ui/plenty.slint:6377:13
+warning: plenty-to-do@0.22.0:      |
+warning: plenty-to-do@0.22.0: 6377 |             viewport-height: rows.preferred-height;
+warning: plenty-to-do@0.22.0:      |             ^^^^^^^^^^^^^^^
+error: could not compile `plenty-to-do` (lib) due to 1 previous error
+note: If the build failed due to a missing target, you can run this command:
+note: 
+note:     rustup target install x86_64-linux-android
 
-> Task :app:compileFossReleaseKotlin
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:116:112 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:124:51 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:127:53 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+> Task :app:buildRust FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797624704929.json
 
-> Task :app:compileFossReleaseJavaWithJavac
-> Task :app:mergeFossReleaseGeneratedProguardFiles
-> Task :app:compressFossReleaseJavaRes
-> Task :app:mergeFossReleaseJavaResource
-> Task :app:expandFossReleaseArtProfileWildcards
-> Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
-> Task :app:convertShrunkResourcesToBinaryFossRelease
-> Task :app:optimizeFossReleaseResources
-> Task :app:packageFossRelease
-> Task :app:createFossReleaseApkListingFileRedirect
-> Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797584983026.json
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-to-do/plenty-to-do/android/build/reports/problems/problems-report.html
 
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/build/reports/problems/problems-report.html
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:buildRust' (registered in build file 'app/build.gradle.kts').
+> Process 'command 'bash'' finished with non-zero exit value 101
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -94,40 +142,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 22s
-69 actionable tasks: 69 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-- screenshots allowed in org.plentysoftware.todo before its first start (su)
-Screen: normal, 1080x2400, text 1x (set up by the workflow)
-
-## Plenty Connect app first
-
-- screenshots allowed in org.plentysoftware.connect before its first start (su)
-- the Plenty Connect app joined the test household
-
-## light
-
-- light: tab Lists: opened To do, Nothing on it yet
-- light: tab Shopping: opened Groceries, Household, Nothing on it yet
-- Settings > Plenty Connect: opened a new screen
-- Settings > Plenty Connect > Sync now: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Lists and their to-dos: opened a new screen
-
-## Scenarios (checked on the server)
-
-- first install, after the Plenty Connect app: {"devices": [["s1:cqfXq64D_qxoXdKIAD6s7xJHpiIZbZog-3GsxVGs5DAirt2C6Q", "dev_nX50tFKa.", "removed", null], ["s1:a0YXlLOb6NKSphXIgNG1JG2jBMax5CEhQxHA0sh0pmxoDDstT00", "dev_Yg0PgUhk.", "on", null], ["s1:Wr7dt2TJYP22MjXWH14pjS8Q7H8U4N3h-xtVP27Lbwz_JGSCdNeDvScsJ95mxTpnEmHDf6I6", "dev_meje2aBC.", "on", null]], "records": {"todo": {"dev_Yg0PgUhk.": 2, "dev_meje2aBC.": 2, "(other)": 1}}}
-- screenshots allowed in org.plentysoftware.todo before its first start (su)
-- uninstalled and installed again: {"devices": [["s1:cqfXq64D_qxoXdKIAD6s7xJHpiIZbZog-3GsxVGs5DAirt2C6Q", "dev_nX50tFKa.", "removed", null], ["s1:a0YXlLOb6NKSphXIgNG1JG2jBMax5CEhQxHA0sh0pmxoDDstT00", "dev_Yg0PgUhk.", "on", null], ["s1:Wr7dt2TJYP22MjXWH14pjS8Q7H8U4N3h-xtVP27Lbwz_JGSCdNeDvScsJ95mxTpnEmHDf6I6", "dev_meje2aBC.", "on", null]], "records": {"todo": {"dev_Yg0PgUhk.": 2, "dev_meje2aBC.": 2, "(other)": 1}}}
-3 problems
+BUILD FAILED in 4m 27s
+1 actionable task: 1 executed
 ```
