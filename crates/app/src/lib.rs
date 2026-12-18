@@ -733,7 +733,7 @@ fn open_list(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, name: &str) {
     show_list(win, st, phone);
     win.set_screen(4);
     // two columns: the list opened beside the others is where Back goes
-    win.invoke_take_back_focus();
+    win.invoke_back_focus();
 }
 
 fn share_words(st: &Ui, share: &str) -> String {
@@ -3919,9 +3919,11 @@ fn wire_settings(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone
 
 fn wire_start(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
     on!(win, st, phone, on_fo_start, || {
-        let s = st.borrow();
-        win.set_lk_chosen(i32::from(s.t().settings.look() == Look::Planner));
-        win.set_screen(3);
+        // Start fresh goes straight to Today in the usual look (the phone check: a full page of look pictures came
+        // first); the look stays in Settings › Lists and look
+        let planner = st.borrow().t().settings.look() == Look::Planner;
+        win.set_lk_chosen(i32::from(planner));
+        win.invoke_lk_carry_on();
     });
     on!(win, st, phone, on_fo_backup, || {
         let w3 = win.as_weak();
