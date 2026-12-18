@@ -1,24 +1,15 @@
 # household-rust: success
 
-- commit: b50b9eecf35e685dc52431dafd9675ea24d1d4c8
+- commit: 4d9a5c0a3e4de897070ac3544642e88d7de1e45c
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/49854198158
-- time: 2026-12-16T17:30:25Z
+- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/50252792233
+- time: 2026-12-18T08:56:18Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:25:26 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
@@ -93,7 +84,7 @@ w: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797441026411.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797583394796.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-to-do/plenty-to-do/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -103,31 +94,40 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 30s
+BUILD SUCCESSFUL in 1m 48s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+- screenshots allowed in org.plentysoftware.todo.debug before its first start (run-as)
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Plenty Connect app first
 
+- screenshots allowed in org.plentysoftware.connect.debug before its first start (run-as)
 - the Plenty Connect app joined the test household
 
 ## light
 
-- light: main screen: opened Planner. Plain cards with a progress bar, on plum and lavender
-- Settings > Start fresh: opened a new screen
-- Settings > Start fresh > Sticky notes. Each list a coloured sticky note, on charcoal and yellow. Selected: **nothing happened**
-- Settings > Start fresh > Planner. Plain cards with a progress bar, on plum and lavender: changed something on the page
-- Settings > Start fresh > Carry on: opened a new screen
-- Settings > Start fresh > Carry on > Settings: opened a new screen
-- Settings > Start fresh > Carry on > New to-do: opened a new screen
-- Settings > Start fresh > Carry on > Today: **nothing happened**
-- Settings > Start fresh > Carry on > Lists: opened a new screen
-- Settings > Start fresh > Carry on > Shopping: opened a new screen
+- light: tab Lists: opened To do, Nothing on it yet
+- light: tab Shopping: opened Groceries, Household, Nothing on it yet
+- Settings > Plenty Connect: opened a new screen
+- Settings > Plenty Connect > Sync now: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Lists and their to-dos: opened a new screen
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:FV4vIiW617AhChrffiKyXpEquJmrPhEbjEfCtAF5MIe-DyM_Wg", "dev_nzKD5uAN.", "removed", null], ["s1:76nKCYuOVIZhBG84HvIvRyBs9LkqFkHc2UxHy5NTHLD4QZo27gE", "dev_phN49uvx.", "on", null], ["s1:9CqyMTWcqNoWkM0bqBM0XABAISGAdkMsOMjnh2Z49on4iusk0SQTY6w82vvjMPCDUUV8vN5B", "dev_vqGF3kXf.", "on", null]], "records": {"todo": {"dev_phN49uvx.": 2, "dev_vqGF3kXf.": 2, "(other)": 1}}}
-- uninstalled and installed again: {"devices": [["s1:FV4vIiW617AhChrffiKyXpEquJmrPhEbjEfCtAF5MIe-DyM_Wg", "dev_nzKD5uAN.", "removed", null], ["s1:76nKCYuOVIZhBG84HvIvRyBs9LkqFkHc2UxHy5NTHLD4QZo27gE", "dev_phN49uvx.", "on", null], ["s1:9CqyMTWcqNoWkM0bqBM0XABAISGAdkMsOMjnh2Z49on4iusk0SQTY6w82vvjMPCDUUV8vN5B", "dev_vqGF3kXf.", "removed", "dev_CKwX9IlWohVV"], ["s1:9CqyMTWcqNoWkM0bqBM0XABAISGAdkMsOMjnh2Z49on4iusk0SQTY6w82vvjMPCDUUV8vN5B", "dev_CKwX9IlW.", "on", null]], "records": {"todo": {"dev_CKwX9IlW.": 2, "dev_phN49uvx.": 2, "(other)": 1}}}
-33 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:rs_eipBtaBimwWwjvsM3KivNTHjlKOpGJg6Uv7Nq8XRiC_eQIw", "dev_1198Y6Ed.", "removed", null], ["s1:eCrrCkPQDGO6tdggqYGgNXs8XkzwFDXYHnOx-8mDuzO0w_ZpUd0", "dev__f97xlN0.", "on", null], ["s1:CE--YQCCzj1eEt2IPC5f5w70RpHxrZGQ6FQQnUH_mj-m4UIA37S0UbRFGLfly3tzo6G7DZwF", "dev_JQtijLYG.", "on", null]], "records": {"todo": {"dev_JQtijLYG.": 2, "dev__f97xlN0.": 2, "(other)": 1}}}
+- screenshots allowed in org.plentysoftware.todo.debug before its first start (run-as)
+- uninstalled and installed again: {"devices": [["s1:rs_eipBtaBimwWwjvsM3KivNTHjlKOpGJg6Uv7Nq8XRiC_eQIw", "dev_1198Y6Ed.", "removed", null], ["s1:eCrrCkPQDGO6tdggqYGgNXs8XkzwFDXYHnOx-8mDuzO0w_ZpUd0", "dev__f97xlN0.", "on", null], ["s1:CE--YQCCzj1eEt2IPC5f5w70RpHxrZGQ6FQQnUH_mj-m4UIA37S0UbRFGLfly3tzo6G7DZwF", "dev_JQtijLYG.", "on", null]], "records": {"todo": {"dev_JQtijLYG.": 2, "dev__f97xlN0.": 2, "(other)": 1}}}
+3 problems
 ```
