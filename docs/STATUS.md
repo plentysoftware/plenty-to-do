@@ -1,5 +1,32 @@
 # Plenty To Do: status
 
+## Alignment round (18 Dec): 0.22.0 ready on `rust` (not released)
+
+**0.22.0 ready:** on Plenty Core 0.32.0 (Core `main` 43bf3ad), `VERSION_CODE` 32, release note `.github/release-note.md`. Runs on `rust`: Build 50252792157 green at 4d9a5c0 (`android/gradle.properties` gives Gradle 4 GB). **Paused (18 Dec, the laptop's drive at 58°C).** Screens and Household queued at 4d9a5c0; they need Core v0.32.0 with the screens check's dialog fix (Plenty Clock's STATUS)..
+
+- **Core 0.32.0 (from 0.13.0):** the manifest names `org.plentysoftware.shell.PlentyActivity` (it named `android.app.NativeActivity`; the alias `MainActivity` keeps the old name), and To Do reads `took_new_intent` on Resume, so a shortcut, a widget or a join link handed to the open app opens its place (Core 0.16.0; alignment part 1 §0.15); Transfer between devices' buttons and What's stored through `Tapped::Move`; Help, Plenty Software and the privacy policy through `Tapped::Open`; licence `GPL-3.0-only`; Slint from `plenty-core/tools/slint.sh`; Household on `rust` too; Screens with 180 minutes a screen. With the move, Permissions' rows (Notifications, Alarms and reminders, Camera) and Make it yours › Add the Today widget work again (rows with a value did nothing before Core 0.16.0; alignment 1), and they're no longer drawn over each other (alignment 2). With the move come Plenty Core's fixes for every app: About shows the Core version and Privacy is last; wrapped rows no longer drawn over the next; scrolling shared pages keep clear of the gesture bar; tap to type (a swipe over a text box no longer opens the keyboard); first open's buttons scroll with the words at large text; bottom-bar labels keep their room; the screens walk reaches Settings' end and reports one that stops early.
+- **Settings' own section** is labelled "To Do" (it said "Your lists"; Standard §8.1, alignment 3).
+
+### Feature parity (0.22.0)
+
+Against 0.20.4 and everything agreed since; REWRITE.md has each line's marks (most lines wait only for a phone check).
+
+- [x] Lists as notes: a grid of colourful lists to pin, archive and arrange; select several; search; chips
+- [x] Due dates and reminders: dates, times, reminders before, repeats, Done on the notification
+- [x] Shared lists (the household or chosen people, edit or view) through Plenty Connect, or this phone only
+- [x] Home Assistant lists through Plenty Connect, both ways
+- [x] Sync with another device and through a folder
+- [x] Plenty Clock reads what's due today (off in Privacy and security)
+- [x] Your data and Backups (the bin in backups, 17 Dec), Make it yours and Accessibility, settings as JSON, What's stored, Send feedback
+- [x] New in 0.21.0: Today and list widgets, Widget style, Delete while selecting with Undo, .ics and Markdown, shortcuts, the tile; What this app sends and the Stays on this phone note
+
+### Left, and why
+
+- Join with the camera denied shows Android's camera error and no paste (findings 1 and 6): the scan is Plenty Core's shell; left for Core 0.33.0's one Join Plenty Connect flow.
+- Pick your look before the first list (finding 2) is 0.20.4's own first step, kept as it was.
+- Notifications are asked for at the first to-do with a reminder, with "To Do needs notifications for reminders" said at the same time (finding 4): kept (asked when needed, with why).
+- Core's list from To Do (a draggable row list, the screenshot switch counting as an answer, ArrangeGrid's gaps, 0.20.4's sync worker after the takeover, the lock screen's keys in the screen-reader tree): reported to the main session.
+
 ## Version
 
 **0.21.0 (beta), released 15 Dec 2026** (tag `v0.21.0` at 66c64ac): rewritten in Rust on Plenty Core 0.13.0 (released); `main` = `rust`. 0.20.4 (Kotlin) is the fallback release. Workflows cache Rust builds. Still Kotlin-era: the Screens and Household workflows.
