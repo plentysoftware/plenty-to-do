@@ -2,9 +2,11 @@
 // a list's screen with its Add a to-do bar, New to-do and Change to-do with Save pinned, Change list, Pick your look,
 // first open, Settings, the recycle bin and the dialogs, made from plenty-ui pieces. The to-do card is To Do's own
 // (no other app has a tick circle with a crossed-out title), drawn only in PlentyTheme's colours and sizes.
+import { PlentyJoin, JoinStart, HelpScreen, HelpItem, FeedbackScreen } from "@plenty/plenty.slint";
 import { PlentyTheme, PlentyWindow, ColourPicker, LockScreen, SwitchRow, SelectBar, BarAction, FirstOpen, TextBox, Chip, Point, SettingsList, SettingsSectionData, SettingsRowData, TopBar, Card, Dialog, Choice, Message, SettingsPage, IconButton, PlentyMenu, MenuItem, RecycleBin, BinItem, ScreenshotBlocked, BottomBar, Tab, Row, Button, MainAction, SectionTitle, TimePicker, DatePicker, EmptyScreen, ArrangeGrid, GridCard, ChoiceCard, ChoiceScreen, FormScreen, ShareSheet, SharePlace, SharePerson, SendOnceDialog, JoinScreen, QrCode } from "@plenty/plenty.slint";
 import { ScrollView } from "std-widgets.slint";
 export { PlentyTheme, SettingsSectionData, SettingsRowData, Point, BinItem, MenuItem, Tab, GridCard, SharePlace, SharePerson }
+export { PlentyJoin, HelpItem }
 
 // One line on Today or inside a list. kind: 0 a to-do's card, 1 a label (late: in the late colour), 2 the Done fold,
 // 3 quiet words (nothing here), 4 the line saying where a list is kept (line: its badge; ha: the badge in the Home
@@ -252,16 +254,30 @@ component ColourDots inherits HorizontalLayout {
     }
 }
 
+// Help and Send feedback (Plenty Core 0.33.0): the app's own Help page and the feedback form, over everything, filled
+// by crate::help (Help opened the GitHub README in another app before)
+export global HelpG {
+    in-out property <bool> help;
+    in-out property <bool> feedback;
+    in property <[HelpItem]> items;
+    in property <string> details;
+    callback web();
+    callback send(bool, string, bool);
+}
+
 export component TodoWindow inherits PlentyWindow {
     title: "Plenty To Do";
     // Back: the lock, the menu or a dialog first, then selecting, then the screen (Settings a page at a time)
-    depth: root.lock-shown ? (root.lock-can-cancel ? 1 : 0)
+    depth: (PlentyJoin.open ? 1 : 0) + (HelpG.help || HelpG.feedback ? 1 : 0) + (root.lock-shown ? (root.lock-can-cancel ? 1 : 0)
         : (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0)
         + (root.screen == 0 && root.selecting ? 1 : 0)
         + (root.screen == 0 && root.tab != root.first-tab ? 1 : 0)
-        + (root.screen != 0 && root.screen != 2 && root.screen != 3 && root.screen != 9 ? 1 : 0);
+        + (root.screen != 0 && root.screen != 2 && root.screen != 3 && root.screen != 9 ? 1 : 0));
     go-back => {
-        if (root.lock-shown) { root.lock-cancel(); }
+        if (PlentyJoin.open) { PlentyJoin.tapped("back"); }
+        else if (HelpG.feedback) { HelpG.feedback = false; HelpG.help = true; }
+        else if (HelpG.help) { HelpG.help = false; }
+        else if (root.lock-shown) { root.lock-cancel(); }
         else if (root.menu != 0) { root.menu = 0; }
         else if (root.dialog != 0) { root.dialog-back(); }
         else if (root.screen == 0 && root.selecting) { root.select-close(); }
@@ -1256,4 +1272,22 @@ export component TodoWindow inherits PlentyWindow {
         fingerprint => { root.lock-fingerprint(); }
         cancel => { root.lock-cancel(); }
     }
+    // Help and Send feedback, then Join Plenty Connect (Plenty Core 0.33.0's one join flow), over everything
+    if HelpG.help: HelpScreen {
+        width: parent.width;
+        height: parent.height;
+        items: HelpG.items;
+        go-back => { HelpG.help = false; }
+        web => { HelpG.web(); }
+        feedback => { HelpG.help = false; HelpG.feedback = true; }
+    }
+    if HelpG.feedback: FeedbackScreen {
+        width: parent.width;
+        height: parent.height;
+        details: HelpG.details;
+        go-back => { HelpG.feedback = false; }
+        email(m, d) => { HelpG.send(true, m, d); }
+        github(m, d) => { HelpG.send(false, m, d); }
+    }
+    if PlentyJoin.open: JoinStart { }
 }
