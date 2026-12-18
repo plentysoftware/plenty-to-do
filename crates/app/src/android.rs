@@ -195,6 +195,9 @@ fn backup_into(
 }
 
 impl crate::AppPhone for Android<'static> {
+    fn new_opening(&self) -> Option<Option<String>> {
+        plenty_shell::widget::took_new_intent(self.0).then(|| opened_place(self.0))
+    }
     fn open_link(&self, url: &str) {
         let _ = plenty_shell::files::open_link(self.0, url);
     }
@@ -656,6 +659,21 @@ fn door_hook(p: &ShellPhone) -> Option<Box<dyn plenty_sync::family::Door + '_>> 
     Some(Box::new(TodoDoor(p)))
 }
 
+/// Where the screen was asked to open: a shortcut's or widget's place, a plentyconnect://join link (the server's QR
+/// code, opened by the camera), or Android's app-settings button.
+fn opened_place(phone: &ShellPhone) -> Option<String> {
+    plenty_shell::widget::opened_at(phone, &[])
+        .or_else(|| {
+            plenty_shell::widget::opened_link(phone, "plentyconnect")
+                .map(|l| format!("{}{l}", crate::JOIN_PLACE))
+        })
+        .or_else(|| {
+            (plenty_shell::widget::opened_action(phone).as_deref()
+                == Some(plenty_shell::widget::SETTINGS_ACTION))
+            .then(|| crate::SETTINGS_PLACE.to_string())
+        })
+}
+
 // The name android-activity's NativeActivity looks for (reviewed: it only starts the app).
 #[allow(unsafe_code)]
 #[no_mangle]
@@ -684,17 +702,7 @@ fn android_main(app: slint::android::AndroidApp) {
     };
     OPEN.store(true, Ordering::Relaxed);
     let files = phone.files();
-    let opened = plenty_shell::widget::opened_at(phone, &[])
-        .or_else(|| {
-            // a plentyconnect://join link (the server's QR code, opened by the camera)
-            plenty_shell::widget::opened_link(phone, "plentyconnect")
-                .map(|l| format!("{}{l}", crate::JOIN_PLACE))
-        })
-        .or_else(|| {
-            (plenty_shell::widget::opened_action(phone).as_deref()
-                == Some(plenty_shell::widget::SETTINGS_ACTION))
-            .then(|| crate::SETTINGS_PLACE.to_string())
-        });
+    let opened = opened_place(phone);
     if let Ok(w) = TodoWindow::new() {
         crate::run(&w, files, Rc::new(Android(phone)), opened);
         let _ = slint::ComponentHandle::run(&w);

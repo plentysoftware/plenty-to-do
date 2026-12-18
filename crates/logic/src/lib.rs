@@ -67,4 +67,4 @@ pub const APP: &str = "todo";
 /// The app's ID.
 pub const APP_ID: &str = "org.plentysoftware.todo";
 /// The version.
-pub const VERSION: &str = "0.21.0";
+pub const VERSION: &str = "0.22.0";

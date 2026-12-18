@@ -23,7 +23,7 @@ pub fn app() -> App {
         backups: true,
         bin: true,
         own: vec![make::section(
-            Some(&w("tsl_lists")),
+            Some(&w("app_home_name")),
             vec![
                 make::opens(&w("ts_lists"), "checklist", LISTS),
                 make::opens(&w("ts_ha"), "home", HA),
@@ -53,6 +53,7 @@ pub fn app() -> App {
             make::note(&w("td_shortcuts_line")),
         ],
         bottom_bar: true,
+        export: Default::default(),
     }
 }
 
