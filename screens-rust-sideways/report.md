@@ -4,152 +4,186 @@
 
 None.
 
+The app's language: en-AU.
+
+(sideways: Android didn't turn the screen; it's made 2400 × 1080 instead)
+
 ## sideways
 
-- `001.png` sideways: main screen
-- `002.png` sideways: Settings
-- `003.png` sideways: Settings › Plenty Connect
+- `001.png` sideways: Join Plenty Connect
+- `002.png` sideways: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` sideways: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` sideways: main screen
+- `005.png` sideways: Settings
+- `006.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `004.png` sideways: Settings › Plenty Connect › OK (over the page)
-  - OK: changed the page
-- `005.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `006.png` sideways: Settings › Other ways to sync
+- `007.png` sideways: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `008.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `007.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+- `009.png` sideways: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `008.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `010.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `009.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
+- `011.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `010.png` sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
-  - Lock the sync files, With the backup password: opened a dialog
-- `011.png` sideways: Settings › Your data
+  - Lock the sync files, With the backup password: did nothing on screen
+- `012.png` sideways: Settings › Your data
   - Your data: opened Your data
-- `012.png` sideways: Settings › Your data › Choose what to export (over the page)
-  - Choose what to export: opened a dialog
+  - Choose what to export: did nothing on screen
   - Choose what to import: opened another app or Android's own screen
 - `013.png` sideways: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
 - `014.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
 - `015.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
 - `016.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
-- `017.png` sideways: Settings › Your data › Transfer between devices › OK (over the page)
-  - OK: changed the page
-- `018.png` sideways: Settings › Your data › What's stored (over the page)
+- `017.png` sideways: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `019.png` sideways: Settings › Backups
+- `018.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `020.png` sideways: Settings › Backups › How often, Off (over the page)
+- `019.png` sideways: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `021.png` sideways: Settings › Backups › Keep, The newest 7 (a list of 9)
-  - Keep, The newest 7: opened a list of 9 choices
-- `022.png` sideways: Settings › Backups › Password for backups (switched)
+- `020.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `021.png` sideways: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `023.png` sideways: Settings › Backups › Cancel (over the page)
+- `022.png` sideways: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `024.png` sideways: Settings › Backups › Back up now, Never (over the page)
-  - Back up now, Never: changed the page
+  - Back up now, Never: did nothing on screen
   - Restore from a backup: opened another app or Android's own screen
-- `025.png` sideways: Settings › Recycle bin
-  - Recycle bin: opened Recycle bin
-- `026.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
-  - Use the recycle bin: switched on, then back
-- `027.png` sideways: Settings › Recycle bin › Cancel (over the page)
-  - Cancel: changed the page
-- `028.png` sideways: Settings › Lists and look
+  - Recycle bin: did nothing on screen
+- `023.png` sideways: Settings › Lists and look
   - Lists and look: opened Lists and look
-- `029.png` sideways: Settings › Lists and look › Look, Sticky notes (over the page)
+- `024.png` sideways: Settings › Lists and look › Look, Sticky notes (over the page)
   - Look, Sticky notes: opened a dialog
-- `030.png` sideways: Settings › Lists and look › Sort, Custom (over the page)
+- `025.png` sideways: Settings › Lists and look › Sort, Custom (over the page)
   - Sort, Custom: opened a dialog
-- `031.png` sideways: Settings › Lists and look › View, Grid (over the page)
+- `026.png` sideways: Settings › Lists and look › View, Grid (over the page)
   - View, Grid: opened a dialog
-- `032.png` sideways: Settings › Lists and look › New to-dos go, At the top (over the page)
+- `027.png` sideways: Settings › Lists and look › New to-dos go, At the top (over the page)
   - New to-dos go, At the top: opened a dialog
-- `033.png` sideways: Settings › Lists and look › Move ticked to-dos to the bottom (switched)
+- `028.png` sideways: Settings › Lists and look › Move ticked to-dos to the bottom (switched)
   - Move ticked to-dos to the bottom: switched on, then back
-- `034.png` sideways: Settings › Lists and look › Always show the Shopping tab. It shows by itself once there's a shopping list (switched)
-  - Always show the Shopping tab. It shows by itself once there's a shopping list: switched (no change shown), then back
-- `035.png` sideways: Settings › Lists and look › Always show the Shopping tab (switched)
-  - Always show the Shopping tab: switched (no change shown), then back
-- `036.png` sideways: Settings › Home Assistant
-  - Home Assistant: opened Home Assistant
-- `037.png` sideways: Settings › Home Assistant › Home Assistant, Needs Plenty Connect
-  - Home Assistant, Needs Plenty Connect: opened Plenty Connect
-- `038.png` sideways: Settings › Notifications
+- `029.png` sideways: Settings › Lists and look › Always show the Shopping tab. It shows by itself once there's a shopping list (switched)
+  - Always show the Shopping tab. It shows by itself once there's a shopping list: switched on, then back
+- `030.png` sideways: Settings › Lists and look › Always show the Shopping tab (switched)
+  - Always show the Shopping tab: switched on, then back
+  - Home Assistant: did nothing on screen
+- `031.png` sideways: Settings › Notifications
   - Notifications: opened Notifications
-- `039.png` sideways: Settings › Notifications › Remind me (switched)
+- `032.png` sideways: Settings › Notifications › Remind me (switched)
   - Remind me: switched on, then back
-- `040.png` sideways: Settings › Notifications › Reminder time for a day, 9:00 am (over the page)
-  - Reminder time for a day, 9:00 am: opened a dialog
-- `041.png` sideways: Settings › Notifications › When someone changes a list (switched)
+  - Reminder time for a day, 9:00 am: did nothing on screen
+- `033.png` sideways: Settings › Notifications › When someone changes a list (switched)
   - When someone changes a list: switched on, then back
-- `042.png` sideways: Settings › Notifications › When a new list is added (switched)
+- `034.png` sideways: Settings › Notifications › When a new list is added (switched)
   - When a new list is added: switched on, then back
-  - Notification settings: opened another app or Android's own screen
-- `043.png` sideways: Settings › Permissions
+  - Notification settings: did nothing on screen
+- `035.png` sideways: Settings › Permissions
   - Permissions: opened Permissions
-  - Notifications, Allowed. Reminders when a to-do is due, and a quiet note when someone changes one of your lists.: did nothing on screen
+  - Notifications, Allowed. Reminders when a to-do is due, and a quiet note when someone changes one of your lists.: opened another app or Android's own screen
   - Alarms and reminders, Not allowed. Android may hold reminders back a few minutes to save battery. Allowing alarms and reminders makes them arrive on the minute.: did nothing on screen
-  - Camera, Not allowed. Only to scan a QR code: moving your data, sending a list once, joining Plenty Connect or pairing your other phone. No photos are taken or kept.: did nothing on screen
+  - Camera, Not allowed. Only to scan a QR code: moving your data, sending a list once, joining Plenty Connect or pairing your other phone. No photos are taken or kept.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `044.png` sideways: Settings › Make it yours
+- `036.png` sideways: Settings › Make it yours
   - Make it yours: opened Make it yours
-  - Add the Today widget: did nothing on screen
-- `045.png` sideways: Settings › Make it yours › Add a list widget (over the page)
-  - Add a list widget: changed the page
-- `046.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+- `037.png` sideways: Settings › Make it yours › Add the Today widget (over the page)
+  - Add the Today widget: changed the page
+  - Add a list widget: did nothing on screen
+- `038.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `047.png` sideways: Settings › Make it yours › Match the app (switched)
-  - Match the app: switched (no change shown), then back
-- `048.png` sideways: Settings › Make it yours › Light (switched)
-  - Light: switched on, then back
-- `049.png` sideways: Settings › Make it yours › Dark (switched)
-  - Dark: switched on, then back
-  - Theme, Follow phone: did nothing on screen
-- `050.png` sideways: Settings › Make it yours › Cancel (over the page)
-  - Cancel: changed the page
-- `051.png` sideways: Settings › Make it yours › App colour (a list of 10)
+- `039.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `040.png` sideways: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `052.png` sideways: Settings › Make it yours › Accent (a list of 10)
-  - Accent: opened a list of 10 choices
-- `053.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Accent: did nothing on screen
+- `041.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `054.png` sideways: Settings › Make it yours › Home Assistant colour (over the page)
+- `042.png` sideways: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `055.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+- `043.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `056.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+- `044.png` sideways: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `057.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+- `045.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `058.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `046.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `059.png` sideways: Settings › Accessibility
+- `047.png` sideways: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `060.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+- `048.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `049.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
+- `050.png` sideways: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched (no change shown), then back
+- `051.png` sideways: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `052.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `053.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `054.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `061.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `055.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `062.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+- `056.png` sideways: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `063.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `057.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `064.png` sideways: Settings › Accessibility › No swiping (switched)
+- `058.png` sideways: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `065.png` sideways: Settings › Accessibility › Less motion (switched)
+- `059.png` sideways: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `066.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `060.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `067.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+- `061.png` sideways: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
+- `062.png` sideways: Settings › Language and region
+  - Language and region: opened Language and region
+- `063.png` sideways: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `064.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `065.png` sideways: Settings › Language and region › Format
+  - Format: opened Format
+- `066.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+  - Temperature, Region default: Celsius (°C): did nothing on screen
+- `067.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `068.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `069.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `070.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+- `071.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `072.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `073.png` sideways: Settings › Format
+  - Format: opened Format
+- `074.png` sideways: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `075.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+  - App lock, Off: opened a list of 12 choices
+- `076.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `077.png` sideways: Settings › Privacy and security › Share what's due today (switched)
+  - Share what's due today: switched on, then back
+- `078.png` sideways: Settings › Help (over the page)
+  - Help: opened a dialog
+  - About: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen
