@@ -1,87 +1,18 @@
-# screens: cancelled
+# screens: success
 
 - commit: c5e8827d7af55c06ec6b8db4752e46a6f8544a8c
 - ref: main
-- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/52193717180
-- time: 2026-12-28T00:46:06Z
+- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/52210569295
+- time: 2026-12-28T03:17:14Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-> Task :app:compressDebugAssets
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:generateDebugGlobalSynthetics
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:writeDebugAarMetadata
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:mapDebugSourceSetPaths
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:108:9-109:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:108 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-to-do/plenty-to-do/android/app/src/main/AndroidManifest.xml:16:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-
-> Task :app:mergeLibDexDebug
-> Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :app:processDebugManifestForPackage
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeDebugNativeLibs
-> Task :shell:checkDebugAarMetadata
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_to_do.so. Run with --info option to learn more.
-
-> Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
-> Task :shell:extractDebugAnnotations
-> Task :app:dexBuilderDebug
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :app:mergeProjectDexDebug
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
-There are no .so files available to package in the APK for arm64-v8a.
-
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798417361425.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798425483421.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-to-do/plenty-to-do/android/build/reports/problems/problems-report.html
 
@@ -91,7 +22,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 55s
+BUILD SUCCESSFUL in 26s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 walk: normal: Settings › Plenty Connect
@@ -130,4 +61,73 @@ walk: normal: Settings › Lists and look › New to-dos go, At the top
 walk: normal: Settings › Lists and look › Move ticked to-dos to the bottom
 walk: normal: Settings › Lists and look › Always show the Shopping tab. It shows by itself once there's a shopping list
 walk: normal: Settings › Lists and look › Always show the Shopping tab
+walk: normal: Settings › Home Assistant
+walk: normal: Settings › Home Assistant › Home Assistant, Needs Plenty Connect
+walk: normal: Settings › Notifications
+walk: normal: Settings › Notifications › Remind me
+walk: normal: Settings › Notifications › Reminder time for a day, 9:00 am
+walk: normal: Settings › Notifications › When someone changes a list
+walk: normal: Settings › Notifications › When a new list is added
+walk: normal: Settings › Notifications › Notification settings
+walk: normal: Settings › Permissions
+walk: normal: Settings › Permissions › Notifications, Allowed. Reminders when a to-do is due, and a quiet note when someone changes one of your lists.
+walk: normal: Settings › Permissions › Alarms and reminders, Not allowed. Android may hold reminders back a few minutes to save battery. Allowing alarms and reminders makes them arrive on the minute.
+walk: normal: Settings › Permissions › Camera, Not allowed. Only to scan a QR code: moving your data, sending a list once, joining Plenty Connect or pairing your other phone. No photos are taken or kept.
+walk: normal: Settings › Permissions › App permissions
+walk: normal: Settings › Make it yours
+walk: normal: Settings › Make it yours › Add the Today widget
+walk: normal: Settings › Make it yours › Add a list widget
+walk: normal: Settings › Make it yours › Widget style, Match the app
+walk: normal: Settings › Make it yours › Theme, Follow phone
+walk: normal: Settings › Make it yours › App colour
+walk: normal: Settings › Make it yours › Accent
+walk: normal: Settings › Make it yours › Same colours in every Plenty app
+walk: normal: Settings › Make it yours › Home Assistant colour
+walk: normal: Settings › Make it yours › Style, Plenty
+walk: normal: Settings › Make it yours › Corners, Round
+walk: normal: Settings › Make it yours › Spacing, Normal
+walk: normal: Settings › Make it yours › Names under the tabs, Always
+walk: normal: Settings › Accessibility
+walk: normal: Settings › Accessibility › Text size, Normal
+walk: normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: normal: Settings › Accessibility › Bold text
+walk: normal: Settings › Accessibility › High contrast
+walk: normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: normal: Settings › Accessibility › Easier reading spacing
+walk: normal: Settings › Accessibility › Show ticks on switches
+walk: normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: normal: Settings › Accessibility › Bigger buttons
+walk: normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: normal: Settings › Accessibility › No swiping
+walk: normal: Settings › Accessibility › Less motion
+walk: normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: normal: Settings › Accessibility › Messages stay longer
+walk: normal: Settings › Accessibility › Phone's accessibility settings
+walk: normal: Settings › Language and region
+walk: normal: Settings › Language and region › Language, English
+walk: normal: Settings › Language and region › Region, As the phone: Australia
+walk: normal: Settings › Language and region › Format
+walk: normal: Settings › Language and region › Format › Units, Region default: Metric
+walk: normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
+walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: normal: Settings › Language and region › Format › Date format, Region default: 28/12/2026
+walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: normal: Settings › Format
+walk: normal: Settings › Privacy and security
+walk: normal: Settings › Privacy and security › App lock, Off
+walk: normal: Settings › Privacy and security › Hide from screenshots
+walk: normal: Settings › Privacy and security › Share what's due today
+walk: normal: Settings › Help
+walk: normal: Settings › About
+walk: normal: Settings › About › App version, 0.22.0
+walk: normal: Settings › About › Core version, 0.33.0
+walk: normal: Settings › About › Made by, Plenty Software
+walk: normal: Settings › About › What's new
+walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: normal: Settings › About › Privacy
+walk: normal: Settings › Plenty Software
+92 screenshots, 0 problems: out/report.md
 ```
