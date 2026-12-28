@@ -1,0 +1,186 @@
+# Screens check: org.plentysoftware.todo.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+
+## tablet
+
+- `001.png` tablet: Join Plenty Connect
+- `002.png` tablet: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` tablet: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` tablet: main screen
+- `005.png` tablet: Settings
+- `006.png` tablet: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `007.png` tablet: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `008.png` tablet: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `009.png` tablet: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `010.png` tablet: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `011.png` tablet: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `012.png` tablet: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `013.png` tablet: Settings › Your data
+  - Your data: opened Your data
+- `014.png` tablet: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+  - Choose what to import: opened another app or Android's own screen
+- `015.png` tablet: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `016.png` tablet: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `017.png` tablet: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `018.png` tablet: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+- `019.png` tablet: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `020.png` tablet: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `021.png` tablet: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `022.png` tablet: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `023.png` tablet: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `024.png` tablet: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `025.png` tablet: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+  - Restore from a backup: opened another app or Android's own screen
+- `026.png` tablet: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `027.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `028.png` tablet: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `029.png` tablet: Settings › Lists and look
+  - Lists and look: opened Lists and look
+- `030.png` tablet: Settings › Lists and look › Look, Sticky notes (over the page)
+  - Look, Sticky notes: opened a dialog
+- `031.png` tablet: Settings › Lists and look › Sort, Custom (over the page)
+  - Sort, Custom: opened a dialog
+- `032.png` tablet: Settings › Lists and look › View, Grid (over the page)
+  - View, Grid: opened a dialog
+- `033.png` tablet: Settings › Lists and look › New to-dos go, At the top (over the page)
+  - New to-dos go, At the top: opened a dialog
+- `034.png` tablet: Settings › Lists and look › Move ticked to-dos to the bottom (switched)
+  - Move ticked to-dos to the bottom: switched on, then back
+- `035.png` tablet: Settings › Lists and look › Always show the Shopping tab. It shows by itself once there's a shopping list (switched)
+  - Always show the Shopping tab. It shows by itself once there's a shopping list: switched on, then back
+- `036.png` tablet: Settings › Lists and look › Always show the Shopping tab (switched)
+  - Always show the Shopping tab: switched on, then back
+- `037.png` tablet: Settings › Home Assistant
+  - Home Assistant: opened Home Assistant
+- `038.png` tablet: Settings › Home Assistant › Home Assistant, Needs Plenty Connect
+  - Home Assistant, Needs Plenty Connect: opened Plenty Connect
+- `039.png` tablet: Settings › Notifications
+  - Notifications: opened Notifications
+- `040.png` tablet: Settings › Notifications › Remind me (switched)
+  - Remind me: switched on, then back
+- `041.png` tablet: Settings › Notifications › Reminder time for a day, 9:00 am (over the page)
+  - Reminder time for a day, 9:00 am: opened a dialog
+- `042.png` tablet: Settings › Notifications › When someone changes a list (switched)
+  - When someone changes a list: switched on, then back
+- `043.png` tablet: Settings › Notifications › When a new list is added (switched)
+  - When a new list is added: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `044.png` tablet: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. Reminders when a to-do is due, and a quiet note when someone changes one of your lists.: opened another app or Android's own screen
+  - Alarms and reminders, Not allowed. Android may hold reminders back a few minutes to save battery. Allowing alarms and reminders makes them arrive on the minute.: opened another app or Android's own screen
+  - Camera, Not allowed. Only to scan a QR code: moving your data, sending a list once, joining Plenty Connect or pairing your other phone. No photos are taken or kept.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+  - Make it yours: did nothing on screen
+- `045.png` tablet: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `046.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `047.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `048.png` tablet: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `049.png` tablet: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `050.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `051.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `052.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `053.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `054.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `055.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `056.png` tablet: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `057.png` tablet: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `058.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `059.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `060.png` tablet: Settings › Language and region
+  - Language and region: opened Language and region
+- `061.png` tablet: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `062.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 14)
+  - Region, As the phone: Australia: opened a list of 14 choices
+- `063.png` tablet: Settings › Language and region › Format
+  - Format: opened Format
+- `064.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `065.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `066.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 14)
+  - Currency, Region default: AUD: opened a list of 14 choices
+- `067.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `068.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `069.png` tablet: Settings › Language and region › Format › Date format, Region default: 28/12/2026 (a list of 10)
+  - Date format, Region default: 28/12/2026: opened a list of 10 choices
+- `070.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `071.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `072.png` tablet: Settings › Format
+  - Format: opened Format
+- `073.png` tablet: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `074.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `075.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `076.png` tablet: Settings › Privacy and security › Share what's due today (switched)
+  - Share what's due today: switched on, then back
+- `077.png` tablet: Settings › Help (over the page)
+  - Help: opened a dialog
+- `078.png` tablet: Settings › About
+  - About: opened About
+- `079.png` tablet: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `080.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
