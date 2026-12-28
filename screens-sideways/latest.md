@@ -1,82 +1,31 @@
-# screens-sideways: cancelled
+# screens-sideways: success
 
 - commit: c5e8827d7af55c06ec6b8db4752e46a6f8544a8c
 - ref: main
-- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/52193717180
-- time: 2026-12-28T00:46:06Z
+- run: https://github.com/plentysoftware/plenty-to-do/actions/runs/52210569295
+- time: 2026-12-28T03:10:39Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:writeDebugAarMetadata
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:mapDebugSourceSetPaths
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-to-do/plenty-to-do/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:108:9-109:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:108 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-to-do/plenty-to-do/android/app/src/main/AndroidManifest.xml:16:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-
-> Task :app:mergeLibDexDebug
-> Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :app:processDebugManifestForPackage
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeDebugNativeLibs
-> Task :shell:checkDebugAarMetadata
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_to_do.so. Run with --info option to learn more.
-
-> Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
-> Task :shell:extractDebugAnnotations
-> Task :app:dexBuilderDebug
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
 > Task :app:mergeProjectDexDebug
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
 > Task :shell:prepareLintJarForPublish
 > Task :shell:mergeDebugJavaResource
 > Task :shell:syncDebugLibJars
 > Task :shell:bundleDebugAar
 > Task :shell:assembleDebug
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
 
 > Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
 There are no .so files available to package in the APK for arm64-v8a.
+There are no .so files available to package in the APK for armeabi-v7a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798417361425.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798425483421.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-to-do/plenty-to-do/android/build/reports/problems/problems-report.html
 
@@ -86,7 +35,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 55s
+BUILD SUCCESSFUL in 26s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 walk: sideways: Settings › Plenty Connect
@@ -120,8 +69,12 @@ walk: sideways: Settings › Lists and look › Move ticked to-dos to the bottom
 walk: sideways: Settings › Lists and look › Always show the Shopping tab. It shows by itself once there's a shopping list
 walk: sideways: Settings › Lists and look › Always show the Shopping tab
 walk: sideways: Settings › Home Assistant
-walk: sideways: Settings › Home Assistant › Home Assistant, Needs Plenty Connect
 walk: sideways: Settings › Notifications
+walk: sideways: Settings › Notifications › Remind me
+walk: sideways: Settings › Notifications › Reminder time for a day, 9:00 am
+walk: sideways: Settings › Notifications › When someone changes a list
+walk: sideways: Settings › Notifications › When a new list is added
+walk: sideways: Settings › Notifications › Notification settings
 walk: sideways: Settings › Permissions
 walk: sideways: Settings › Permissions › Notifications, Allowed. Reminders when a to-do is due, and a quiet note when someone changes one of your lists.
 walk: sideways: Settings › Permissions › Alarms and reminders, Not allowed. Android may hold reminders back a few minutes to save battery. Allowing alarms and reminders makes them arrive on the minute.
@@ -130,4 +83,51 @@ walk: sideways: Settings › Permissions › App permissions
 walk: sideways: Settings › Make it yours
 walk: sideways: Settings › Make it yours › Add the Today widget
 walk: sideways: Settings › Make it yours › Add a list widget
+walk: sideways: Settings › Make it yours › Widget style, Match the app
+walk: sideways: Settings › Make it yours › Theme, Follow phone
+walk: sideways: Settings › Make it yours › App colour
+walk: sideways: Settings › Make it yours › Accent
+walk: sideways: Settings › Make it yours › Same colours in every Plenty app
+walk: sideways: Settings › Make it yours › Home Assistant colour
+walk: sideways: Settings › Make it yours › Style, Plenty
+walk: sideways: Settings › Make it yours › Corners, Round
+walk: sideways: Settings › Make it yours › Spacing, Normal
+walk: sideways: Settings › Make it yours › Names under the tabs, Always
+walk: sideways: Settings › Accessibility
+walk: sideways: Settings › Accessibility › Text size, Normal
+walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: sideways: Settings › Accessibility › Bold text
+walk: sideways: Settings › Accessibility › High contrast
+walk: sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: sideways: Settings › Accessibility › Easier reading spacing
+walk: sideways: Settings › Accessibility › Show ticks on switches
+walk: sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: sideways: Settings › Accessibility › Bigger buttons
+walk: sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: sideways: Settings › Accessibility › No swiping
+walk: sideways: Settings › Accessibility › Less motion
+walk: sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: sideways: Settings › Accessibility › Messages stay longer
+walk: sideways: Settings › Accessibility › Phone's accessibility settings
+walk: sideways: Settings › Language and region
+walk: sideways: Settings › Language and region › Language, English
+walk: sideways: Settings › Language and region › Region, As the phone: Australia
+walk: sideways: Settings › Language and region › Format
+walk: sideways: Settings › Language and region › Format › Units, Region default: Metric
+walk: sideways: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
+walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 28/12/2026
+walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: sideways: Settings › Format
+walk: sideways: Settings › Privacy and security
+walk: sideways: Settings › Privacy and security › App lock, Off
+walk: sideways: Settings › Privacy and security › Hide from screenshots
+walk: sideways: Settings › Privacy and security › Share what's due today
+walk: sideways: Settings › Help
+walk: sideways: Settings › About
+walk: sideways: Settings › Plenty Software
+72 screenshots, 0 problems: out/report.md
 ```
